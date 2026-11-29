@@ -61,7 +61,7 @@ function who(){let n=DEV?(P.get('bn')||'').trim():'',c=DEV?(P.get('bc')||'').tri
 }
 const WHO=who(), NAME=WHO.n, CLS=WHO.c, TEST=!NAME||NAME==='열람';
 function levelOf(c){ if(/초/.test(c)) return '발전'; if(/^M중1/.test(c)) return '심화'; if(/^T중1/.test(c)) return '고교'; return ''; }
-let L=(DEV&&P.get('lv'))||levelOf(CLS)||'', R=0, Q=0, res=[], SO=[], D={}, ROUNDS={};
+let L=P.get('lv')||levelOf(CLS)||'', R=0, Q=0, res=[], SO=[], D={}, ROUNDS={};
 const BOARD='https://nolbada.github.io/board/?back=1';
 function K(r){return 'bq1|'+(NAME||'test')+'|'+L+'|'+r}
 function ld(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
@@ -84,7 +84,7 @@ function home(){
   const lv=document.getElementById('lv'), rd=document.getElementById('rd'), c=document.getElementById('c');
   rd.innerHTML='';
   if(!L||!D[L]){ lv.innerHTML=Object.keys(D).map(x=>`<button class="chip" onclick="L='${x}';home()">${x}</button>`).join(''); c.innerHTML=''; return; }
-  lv.innerHTML= ((DEV&&P.get('lv'))||levelOf(CLS))?'':Object.keys(D).map(x=>`<button class="chip ${x==L?'on':''}" onclick="L='${x}';home()">${x}</button>`).join('');
+  lv.innerHTML= (P.get('lv')||levelOf(CLS))?'':Object.keys(D).map(x=>`<button class="chip ${x==L?'on':''}" onclick="L='${x}';home()">${x}</button>`).join('');
   const tot=D[L].length;
   c.innerHTML=`<div class="head">${L} 퀴즈</div><div class="list">`+D[L].map((row,i)=>{
     const r=i+1; if(!row) return '';
