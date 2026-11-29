@@ -49,7 +49,7 @@
     "③",
     "being",
     "~인 것",
-    "{{due to}}({{~ 때문에}})는 전치사라서 뒤에 동명사가 와요. potassium {{being}} a blocker(칼륨이 방해물인 것)가 맞아요.",
+    "{{due to}}({{~ 때문에}})는 전치사라서 뒤에 동명사가 와요. potassium {{being}}(원형 be ~이다) a blocker(칼륨이 방해물인 것)가 맞아요.",
     false
    ],
    [
@@ -498,7 +498,7 @@
     "⑤",
     "are",
     "~이다 (잘못됨)",
-    "주어의 중심 명사는 {{A general strategy}}(일반적인 전략, 단수)이므로 {{is}}(원형 be ~이다)로 고쳐야 해요. that ~ adults 부분은 strategy를 꾸미는 관계대명사절이에요.",
+    "주어의 중심 명사는 {{A general strategy}}({{일반적인 전략, 단수}})이므로 {{is}}(원형 be ~이다)로 고쳐야 해요. that ~ adults 부분(동물 캐릭터를 아이와 어른 모두에게 더 매력적으로 만들려고 쓰는)은 strategy를 꾸미는 관계대명사절이에요.",
     true
    ]
   ],
@@ -709,7 +709,7 @@
     "④",
     "themselves",
     "그들 자신",
-    "fans ... telling {{themselves}}({{그들 자신에게}}) how to run(어떻게 운영할지): 팬들이 말해 주는 상대는 임원들이라 팬들과 다른 사람이에요. {{them}}({{그들에게}})으로 고쳐야 해요.",
+    "fans ... telling(원형 tell 말하다) {{themselves}}({{그들 자신에게}}) how to run(어떻게 운영할지): 팬들이 말해 주는 상대는 임원들이라 팬들과 다른 사람이에요. {{them}}({{그들에게}})으로 고쳐야 해요.",
     true
    ],
    [
@@ -857,7 +857,7 @@
    },
    {
     "en": "Criteria should be the same as for those for whom immediate burial is intended.",
-    "ko": "기준은 즉시 매장을 의도하는 사람들의 경우와 같아야 한다.",
+    "ko": "기준은 즉시 매장이 의도된 사람들의 경우와 같아야 한다.",
     "pts": [
      "{{those for whom}}({{그 사람들을 위한}}): 전치사 + whom이에요."
     ],
@@ -918,21 +918,21 @@
     "③",
     "showing",
     "보여 주는",
-    "studies {{showing}}({{보여 주는}}) that ~(~라는 것을 보여 주는 연구들): 연구가 보여 주는 쪽이니 능동의 현재분사예요.",
+    "studies {{showing}}({{보여 주는}}) that ~(~라는 것을 보여 주는 연구들): 연구가 보여 주는 쪽이니 능동의 현재분사 showing(원형 show 보여 주다)이에요.",
     false
    ],
    [
     "④",
     "are",
     "~이다",
-    "Those most satisfied ... {{are}}({{~이다}}): 주어 Those(~한 사람들)가 복수라서 are예요.",
+    "Those most satisfied ... {{are}}({{~이다}}): 주어 Those(~한 사람들)가 복수라서 are(원형 be ~이다)예요.",
     false
    ],
    [
     "⑤",
     "finding",
     "발견하며",
-    "a study of 3,000 workers ..., {{finding}}({{발견하며}}) that ~(~라는 것을 발견했다): 분사구문으로 \"그리고 ~를 발견했다\"라는 뜻이에요.",
+    "a study of 3,000 workers ..., {{finding}}({{발견하며}}) that ~(~라는 것을 발견했다): 분사구문 finding(원형 find 발견하다)으로 \"그리고 ~를 발견했다\"라는 뜻이에요.",
     false
    ]
   ],
@@ -1039,7 +1039,7 @@
     "⑤",
     "opening",
     "열면서",
-    "..., {{opening}}({{열면서}}) the way to ~(~로 가는 길을 열면서): 분사구문으로 \"그리고 ~의 길을 열었다\"는 뜻이에요.",
+    "..., {{opening}}({{열면서}}) the way to ~(~로 가는 길을 열면서): 분사구문 opening(원형 open 열다)으로 \"그리고 ~의 길을 열었다\"는 뜻이에요.",
     false
    ]
   ],
@@ -1118,7 +1118,7 @@
     "①",
     "is",
     "~이다",
-    "one of the most fascinating examples ... {{is}}({{~이다}}) to recognize ...(~를 인식하는 것이다): 주어 one(하나)이 단수이고 be동사 뒤 to부정사가 보어예요.",
+    "one of the most fascinating examples ... {{is}}({{~이다}}) to recognize ...(~를 인식하는 것이다): 주어 one(하나)이 단수라서 is(원형 be ~이다)가 맞고, be동사 뒤 to부정사가 보어예요.",
     false
    ],
    [
@@ -1239,7 +1239,7 @@
     "③",
     "changing",
     "바꾸면서",
-    "forcefully {{changing}}({{바꾸면서}}) a user's meaning horizon(사용자의 의미 지평을 강하게 바꾸면서): 분사구문으로 부수 상황을 나타내요.",
+    "forcefully {{changing}}({{바꾸면서}}) a user's meaning horizon(사용자의 의미 지평을 강하게 바꾸면서): 분사구문 changing(원형 change 바꾸다)으로 부수 상황을 나타내요.",
     false
    ],
    [
@@ -1346,7 +1346,7 @@
     "③",
     "based",
     "~에 근거하여",
-    "adjust ... their preparations {{based}} on those evaluations(그 평가에 근거한 준비 상태를 조정하다): 과거분사 based on(~에 근거한)이 preparations를 꾸며 줘요.",
+    "adjust ... their preparations {{based}} on those evaluations(그 평가에 근거한 준비 상태를 조정하다): 과거분사 based on(~에 근거한, 원형 base 근거를 두다)이 preparations를 꾸며 줘요.",
     false
    ],
    [
@@ -1674,7 +1674,7 @@
     "④",
     "made",
     "만들어진",
-    "traditionally {{made}}({{만들어진}}) fatty blood sausages(전통적으로 만들어진 지방 많은 블러드 소시지): 소시지가 만들어지는 쪽이라 과거분사예요.",
+    "traditionally {{made}}({{만들어진}}) fatty blood sausages(전통적으로 만들어진 지방 많은 블러드 소시지): 소시지가 만들어지는 쪽이라 과거분사 made(원형 make 만들다)예요.",
     false
    ],
    [
@@ -1741,9 +1741,9 @@
     "a term that some people still use to describe ...: 선행사 term이 use(원형 use 쓰다)의 목적어라서 뒤에 목적어(it)를 또 쓰지 않아요.",
     "This is a term that people [use / use it].",
     "이것은 사람들이 쓰는 용어이다. 관계대명사 that이 목적어라서 {{use}}(원형 use 쓰다)만 써요.",
-    "People [use / use it] the term.",
-    "관계절이 아니라 일반 문장이라 {{use it}}처럼 목적어가 필요해요.",
-    "A. 이것은 사람들이 쓰는 용어이다.  B. 사람들은 그 용어를 쓴다."
+    "The term is good, so people [use / use it] often.",
+    "앞에 관계대명사 없이 새로 시작하는 문장이라서 목적어가 필요해요. 그래서 {{use it}}(그것을 쓴다)이 맞아요.",
+    "A. 이것은 사람들이 쓰는 용어이다.  B. 그 용어는 좋아서 사람들은 그것을 자주 쓴다."
    ],
    [
     "동명사 주어는 단수",
@@ -2033,7 +2033,7 @@
      [
       "whichever",
       "어떤 ~이든",
-      "{{whichever browser}}(어떤 브라우저이든) it may be: whichever가 명사 browser를 꾸며요.",
+      "{{whichever browser}}({{어떤 브라우저이든}}) it may be: whichever가 명사 browser를 꾸며요.",
       true
      ],
      [
@@ -2180,7 +2180,7 @@
     "④",
     "making",
     "만드는 것",
-    "close to {{making}}({{만드는 것}}) a splash(큰 화제를 만드는 것에 가깝다): 전치사 to 뒤 동명사예요.",
+    "close to {{making}}({{만드는 것}}) a splash(큰 화제를 만드는 것에 가깝다): 전치사 to 뒤 동명사 making(원형 make 만들다)이에요.",
     false
    ],
    [

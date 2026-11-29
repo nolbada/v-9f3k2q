@@ -1060,7 +1060,7 @@
    ],
    [
     "수식어구를 건너뛰고 주어에 수를 맞춘다",
-    "주어 뒤에 that절이나 전치사구가 길게 붙어도 동사는 {{진짜 주어}}에 맞춰요. Animals(복수) that pulled plows ... {{were}}가 그 예예요.",
+    "주어 뒤에 that절이나 전치사구가 길게 붙어도 동사는 {{진짜 주어}}에 맞춰요. Animals(동물들, 복수) that pulled plows ... {{were}}가 그 예예요.",
     "The books on the desk [are / is] mine.",
     "진짜 주어 books가 복수라 {{are}}가 맞다.",
     "The book on the desks [is / are] mine.",
@@ -1101,13 +1101,13 @@
      [
       "were",
       "~이었다",
-      "{{Animals that pulled plows ... were}}(쟁기를 끄는 동물들은 ~했다): 주어는 Animals(복수)이므로 were예요. (원형 pull 끌다)",
+      "{{Animals that pulled plows ... were}}(쟁기를 끄는 동물들은 ~했다): 주어는 Animals(동물들, 복수)이므로 were예요. (원형 pull 끌다)",
       true
      ],
      [
       "was",
       "~이었다(단수)",
-      "plows 또는 earth에 끌려 고르기 쉽지만 주어가 아니에요. 단수 was는 틀려요.",
+      "plows(쟁기들) 또는 earth(땅)에 끌려 고르기 쉽지만 주어가 아니에요. 단수 was는 틀려요.",
       false
      ]
     ]
@@ -1177,7 +1177,7 @@
     "q": "Animals ①that pulled plows ②to turn the earth over ③was far more efficient ④than humans.",
     "ans": "③",
     "kind": "fix",
-    "exp": "③ was를 were로 고쳐요. 주어가 Animals(복수)라서 were예요."
+    "exp": "③ was를 were로 고쳐요. 주어가 Animals(동물들, 복수)라서 were예요."
    },
    {
     "en": "The wheel and the plow were possible because of the availability of animal labor.",
@@ -1450,7 +1450,7 @@
      [
       "interest",
       "흥미를 끈다(-s 없는 형)",
-      "anything이 단수라서 interest(복수형)는 틀려요. kids에 끌리지 않도록 조심해요.",
+      "anything이 단수라서 interest(복수형)는 틀려요. kids(아이들)에 끌리지 않도록 조심해요.",
       false
      ]
     ]
@@ -1504,7 +1504,7 @@
    [
     "④",
     "it(B)",
-    "(A)와 (C)는 맞지만 (B)에서 복수 genres를 it으로 받았어요."
+    "(A)와 (C)는 맞지만 (B)에서 복수 genres(장르들)를 it으로 받았어요."
    ],
    [
     "⑤",
@@ -1672,9 +1672,9 @@
    ],
    [
     "of 뒤 명사에 속지 않는 수 일치",
-    "주어가 His studies of big business이면 진짜 주어는 {{studies(복수)}}예요. of 뒤 단수 명사에 끌리지 않아요.",
+    "주어가 His studies of big business이면 진짜 주어는 {{studies(연구들, 복수)}}예요. of 뒤 단수 명사에 끌리지 않아요.",
     "The studies of the bird [have / has] been done.",
-    "진짜 주어가 studies(복수)라 {{have}}가 맞다.",
+    "진짜 주어가 studies(연구들, 복수)라 {{have}}가 맞다.",
     "The study of birds [has / have] been done.",
     "진짜 주어가 study(단수)라 {{has}}가 맞다.",
     "A. 그 새에 관한 연구들이 이루어졌다.  B. 새들에 관한 연구가 이루어졌다."
@@ -1719,7 +1719,7 @@
      [
       "has",
       "~해 왔다(단수)",
-      "big business에 끌려 고르기 쉽지만 주어는 studies(복수)예요.",
+      "big business(대기업)에 끌려 고르기 쉽지만 주어는 studies(연구들, 복수)예요.",
       false
      ]
     ]
@@ -1746,7 +1746,7 @@
    [
     "②",
     "has(B)",
-    "(A)와 (C)는 맞지만 (B) 주어 studies(복수)에 has를 썼어요."
+    "(A)와 (C)는 맞지만 (B) 주어 studies(연구들, 복수)에 has를 썼어요."
    ],
    [
     "③",

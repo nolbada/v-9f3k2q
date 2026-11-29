@@ -15,7 +15,7 @@
     "비교급을 강하게 꾸밀 때는 much, even, far, still",
     "비교급(more, cheaper 같은 말) 앞에서 \"훨씬\"의 뜻으로 꾸미는 말은 {{much, even, far, still}}이에요. {{very}}는 비교급을 꾸밀 수 없어요.",
     "This bag is [very / much] cheaper than that one.",
-    "이 가방은 저 가방보다 {{훨씬}} 싸다. 비교급 cheaper(더 싼) 앞에는 much를 쓴다.",
+    "이 가방은 저 가방보다 {{훨씬}} 싸다. 비교급 cheaper(더 싼) 앞에는 {{much}}를 쓴다.",
     "This bag is [very / much] cheap.",
     "원급 cheap(싼) 앞에는 {{very}}를 쓴다.",
     "A. 이 가방은 저 가방보다 훨씬 싸다.  B. 이 가방은 매우 싸다."
@@ -100,7 +100,7 @@
     "명령문의 동사는 동사원형",
     "\"~해라\"라고 시키는 문장(명령문)은 {{동사원형}}으로 시작해요. -ing 형태는 동사 역할을 못 해서, When절 뒤에 -ing만 오면 문장이 끝나지 않아요.",
     "When you finish your homework, [cleaning / clean] your desk.",
-    "숙제를 끝내면 책상을 {{치워라}}. 명령문이라서 동사원형 clean(치우다)을 쓴다.",
+    "숙제를 끝내면 책상을 {{치워라}}. 명령문이라서 동사원형 {{clean}}(치우다)을 쓴다.",
     "[Cleaning / Clean] your desk is a good habit.",
     "문장 맨 앞에서 주어 역할을 하면 동명사 {{Cleaning}}(치우는 것)을 쓴다.",
     "A. 숙제를 끝내면 책상을 치워라.  B. 책상을 치우는 것은 좋은 습관이다."
@@ -109,7 +109,7 @@
     "not just because ~ but because ~ 는 같은 모양으로",
     "not A but B처럼 두 부분을 잇는 말은 {{같은 모양}}으로 맞춰요. because절과 짝이면 뒤에도 because절이 와야 해요.",
     "She smiled not just because she was happy but [because / because of] she was proud.",
-    "그녀는 행복해서뿐 아니라 {{자랑스러워서}} 웃었다. 앞이 because + 절이라 뒤도 because + 절이다.",
+    "그녀는 행복해서뿐 아니라 {{자랑스러워서}} 웃었다. 앞이 because + 절이라 뒤도 {{because}} + 절이다.",
     "She smiled not just because of luck but [because / because of] her effort.",
     "앞이 because of + 명사이므로 뒤도 {{because of}} + 명사다.",
     "A. 그녀는 행복해서뿐 아니라 자랑스러워서 웃었다.  B. 그녀는 운 때문만이 아니라 노력 때문에 웃었다."
@@ -194,9 +194,9 @@
     "동명사(-ing) 주어는 단수 동사",
     "\"~하는 것\"이라는 뜻의 동명사가 주어이면 {{단수}}로 보고 단수 동사(is, means)를 써요. 뒤에 복수 명사가 와도 주어는 하나의 행동이에요.",
     "Playing games [is / are] fun.",
-    "게임을 {{하는 것은}} 재미있다. 동명사 주어는 단수라서 is를 쓴다.",
+    "게임을 {{하는 것은}} 재미있다. 동명사 주어는 단수라서 {{is}}를 쓴다.",
     "Games with friends [is / are] fun.",
-    "주어가 복수 명사 {{Games}}이므로 are를 쓴다.",
+    "주어가 복수 명사 {{Games}}이므로 {{are}}를 쓴다.",
     "A. 게임을 하는 것은 재미있다.  B. 친구들과 하는 게임은 재미있다."
    ],
    [
@@ -288,16 +288,16 @@
     "-ing는 본동사가 될 수 없고, and로 이은 동사는 시제를 맞춘다",
     "문장의 진짜 동사(본동사)는 {{시제가 있는 동사}}여야 해요. -ing는 동사 역할을 못 해요. and로 이은 동사들은 같은 시제로 맞춰요.",
     "The rain, by making the road slippery, [caused / causing] many accidents.",
-    "비는 길을 미끄럽게 만들어서 많은 사고를 일으켰다. 본동사 자리라서 caused(원형 cause 일으키다)가 맞다.",
+    "비는 길을 미끄럽게 만들어서 많은 사고를 일으켰다. 본동사 자리라서 {{caused}}(원형 cause 일으키다)가 맞다.",
     "The rain made the road slippery, [causing / caused] many accidents.",
     "이미 본동사 made가 있으므로 뒤는 분사구문 {{causing}}(~을 일으키며)을 쓴다.",
-    "A. 비는 길을 미끄럽게 만들어서 많은 사고를 일으켰다.  B. 비가 길을 미끄럽게 만들어서 많은 사고를 일으켰다."
+    "A. 비는 길을 미끄럽게 만들어서 많은 사고를 일으켰다.  B. 비가 길을 미끄럽게 만들었고, 그러면서 많은 사고를 일으켰다."
    ],
    [
     "one / ones는 앞에 나온 명사를 대신한다",
     "앞에 나온 명사를 다시 쓰기 싫을 때 단수면 {{one}}, 복수면 {{ones}}를 써요.",
     "I lost my pen, so I bought a new [one / ones].",
-    "나는 펜을 잃어버려서 새 {{것}}을 샀다. pen은 단수라서 one이다.",
+    "나는 펜을 잃어버려서 새 {{것}}을 샀다. pen은 단수라서 {{one}}이다.",
     "These shoes are old; I need new [one / ones].",
     "shoes는 복수라서 {{ones}}를 쓴다.",
     "A. 나는 펜을 잃어버려서 새것을 샀다.  B. 이 신발은 낡았다. 나는 새 신발이 필요하다."
@@ -380,7 +380,7 @@
     "that 뒤는 완전한 문장, what 뒤는 빠진 문장",
     "{{that}}은 뒤에 빠진 것 없는 완전한 문장이 오고, {{what}}은 \"~하는 것\"이라는 뜻으로 주어나 목적어가 빠진 문장이 와요.",
     "I understand [what / that] was said.",
-    "나는 말해진 {{것}}을 이해한다. was said의 주어가 비어 있어서 what이 맞다. (원형 say 말하다)",
+    "나는 말해진 {{것}}을 이해한다. was said의 주어가 비어 있어서 {{what}}이 맞다. (원형 say 말하다)",
     "I understand [what / that] he was kind.",
     "he was kind는 완전한 문장이므로 {{that}}을 쓴다.",
     "A. 나는 말해진 것을 이해한다.  B. 나는 그가 친절했다는 것을 이해한다."
@@ -414,7 +414,7 @@
     "③",
     "that",
     "~하는 것",
-    "{{in ③ was shown}}(보여진 것에서도): was shown(원형 show 보여 주다)의 주어가 비어 있어요. {{that}}을 {{what}}으로 고쳐 \"보여진 것\"으로 만들어야 해요. (원형 show 보여 주다)",
+    "{{in that was shown}}(보여진 것에서도): was shown(원형 show 보여 주다)의 주어가 비어 있어요. {{that}}을 {{what}}으로 고쳐 \"보여진 것\"으로 만들어야 해요. (원형 show 보여 주다)",
     true
    ],
    [
@@ -473,7 +473,7 @@
     "and로 이은 동사는 같은 모양으로",
     "A, B, and C처럼 동사를 나열하면 모두 {{같은 시제·같은 모양}}으로 맞춰요. 앞이 waterproofed, attached(과거)이므로 마지막도 과거형이에요.",
     "He washed his hands, dried them, and [sat / sitting] down.",
-    "그는 손을 씻고, 닦고, {{앉았다}}. 앞의 과거 동사들과 같은 sat(원형 sit 앉다)을 쓴다.",
+    "그는 손을 씻고, 닦고, {{앉았다}}. 앞의 과거 동사들과 같은 {{sat}}(원형 sit 앉다)을 쓴다.",
     "He washed his hands, [drying / dried] them with a towel.",
     "주어 He가 동시에 한 동작을 덧붙이면 분사구문 {{drying}}(닦으면서)도 쓸 수 있다.",
     "A. 그는 손을 씻고, 닦고, 앉았다.  B. 그는 손을 씻으면서 수건으로 닦았다."
@@ -491,7 +491,7 @@
     "\"한 번도 ~된 적 없다\"는 has never been p.p.",
     "주어가 보는 쪽이 아니라 \"보이는\" 쪽이면 {{have/has + been + p.p.}}의 수동 완료로 써요.",
     "The song has never [heard / been heard] here.",
-    "그 노래는 여기서 한 번도 {{들려진 적이}} 없다. 노래는 \"들리는\" 쪽이라 been heard(원형 hear 듣다)이다.",
+    "그 노래는 여기서 한 번도 {{들려진 적이}} 없다. 노래는 \"들리는\" 쪽이라 {{been heard}}(원형 hear 듣다)이다.",
     "She has never [seen / been seen] the sea.",
     "그녀는 직접 \"본\" 쪽이라 능동 {{seen}}(원형 see 보다)을 쓴다.",
     "A. 그 노래는 여기서 한 번도 들린 적이 없다.  B. 그녀는 바다를 본 적이 없다."
@@ -593,13 +593,13 @@
     "exp": "④ lowering을 {{lowered}}로 고쳐요. and로 이어진 앞의 과거 동사들과 맞춰야 해요."
    },
    {
-    "en": "At greater depths, photography is the principal way of exploring a mysterious deepsea world, 95 percent of which has never been seen before.",
+    "en": "At greater depths, photography is the principal way of exploring a mysterious deep-sea world, 95 percent of which has never been seen before.",
     "ko": "더 깊은 곳에서는 사진이 신비로운 심해 세계를 탐험하는 주된 방법인데, 그중 95퍼센트는 이전에 한 번도 보여진 적이 없다.",
     "pts": [
      "{{95 percent of which}}: 앞 명사를 받아 문장을 이어 주는 표현이에요.",
      "{{has never been seen}}: 수동 완료예요. (원형 see 보다)"
     ],
-    "q": "..., a mysterious deepsea world, 95 percent of which has never [seen / been seen] before.",
+    "q": "..., a mysterious deep-sea world, 95 percent of which has never [seen / been seen] before.",
     "ans": "been seen",
     "kind": "choose",
     "exp": "심해 세계가 \"보이는\" 쪽이므로 수동 {{been seen}}이 맞아요."
@@ -613,7 +613,7 @@
     "-self는 주어와 같은 대상일 때만",
     "{{재귀대명사(-self)}}는 문장의 주어와 같은 대상을 다시 가리킬 때만 써요. 주어와 다른 대상이면 일반 대명사(them, it)를 써요.",
     "He taught [him / himself] to swim.",
-    "그는 {{스스로}} 수영을 배웠다. 가르친 사람과 배운 사람이 같아서 himself이다. (원형 teach 가르치다)",
+    "그는 {{스스로}} 수영을 배웠다. 가르친 사람과 배운 사람이 같아서 {{himself}}이다. (원형 teach 가르치다)",
     "I bought flowers and put [them / themselves] in a vase.",
     "꽃은 내가 아닌 다른 대상이라서 {{them}}을 쓴다. (원형 put 놓다)",
     "A. 그는 스스로 수영을 배웠다.  B. 나는 꽃을 사서 꽃병에 꽂았다."
@@ -622,7 +622,7 @@
     "콤마 + which는 앞 문장 전체를 받는다",
     "콤마 뒤 {{which}}는 앞 내용 전체를 받아 \"그리고 그것은 ~하다\"로 이어 줘요.",
     "He passed the test, [which / what] made his parents happy.",
-    "그는 시험에 합격했는데, {{그것은}} 부모님을 기쁘게 했다. 앞 문장 전체를 받는 which이다.",
+    "그는 시험에 합격했는데, {{그것은}} 부모님을 기쁘게 했다. 앞 문장 전체를 받는 {{which}}이다.",
     "I know [what / which] made her happy.",
     "선행사 없이 \"~한 것\"이면 {{what}}을 쓴다.",
     "A. 그는 시험에 합격했는데, 그것이 부모님을 기쁘게 했다.  B. 나는 무엇이 그녀를 기쁘게 했는지 안다."
@@ -647,7 +647,7 @@
     "③",
     "themselves",
     "그것들 자신",
-    "{{collect ③}}(그것들을 수거하다): 수거하는 대상은 microplastics(미세 플라스틱)이고, 그물(nets)과는 다른 대상이에요. 주어와 같은 대상이 아니라서 재귀대명사를 쓸 수 없어요. {{themselves}}를 {{them}}으로 고쳐요.",
+    "{{collect themselves}}(그것들을 수거하다): 수거하는 대상은 microplastics(미세 플라스틱)이고, 그물(nets)과는 다른 대상이에요. 주어와 같은 대상이 아니라서 재귀대명사를 쓸 수 없어요. {{themselves}}를 {{them}}으로 고쳐요.",
     true
    ],
    [
@@ -707,16 +707,16 @@
     "꾸며 주는 말은 건너뛰고 진짜 주어를 찾는다",
     "주어 뒤에 길게 붙은 꾸미는 말은 지우고 {{진짜 주어}}를 찾아 수를 맞춰요. Memories는 복수라서 뒤 동사도 복수여야 해요.",
     "The books on the shelf [is / are] mine.",
-    "선반 위에 있는 책들은 내 것이다. 진짜 주어 {{books}}가 복수라서 are이다.",
+    "선반 위에 있는 책들은 내 것이다. 진짜 주어 {{books}}가 복수라서 {{are}}이다.",
     "The book on the shelves [is / are] mine.",
-    "진짜 주어 {{book}}이 단수라서 is이다.",
+    "진짜 주어 {{book}}이 단수라서 {{is}}이다.",
     "A. 선반 위의 책들은 내 것이다.  B. 그 선반들 위에 있는 책은 내 것이다."
    ],
    [
     "명사 뒤 -ing와 p.p.의 구별",
     "명사를 뒤에서 꾸밀 때, 명사가 직접 하는 쪽이면 {{현재분사(-ing)}}, 당하는 쪽이면 {{과거분사(p.p.)}}예요.",
     "The girl [talking / talked] to the teacher is my sister.",
-    "선생님과 이야기하고 있는 소녀는 내 여동생이다. 소녀가 말하는 쪽이라서 talking이다.",
+    "선생님과 이야기하고 있는 소녀는 내 여동생이다. 소녀가 말하는 쪽이라서 {{talking}}이다.",
     "The language [speaking / spoken] in Brazil is Portuguese.",
     "언어는 \"말해지는\" 쪽이라서 {{spoken}}을 쓴다. (원형 speak 말하다)",
     "A. 선생님과 이야기하는 소녀는 내 여동생이다.  B. 브라질에서 쓰이는 언어는 포르투갈어이다."
@@ -800,7 +800,7 @@
     "동사를 꾸미면 부사, 보어이면 형용사",
     "동사를 꾸미는 말은 {{부사(-ly)}}예요. be동사 뒤에서 상태를 설명하는 보어는 {{형용사}}예요.",
     "He [quick / quickly] finished his homework.",
-    "그는 숙제를 {{빠르게}} 끝냈다. 동사 finished(원형 finish 끝내다)를 꾸미니 부사이다.",
+    "그는 숙제를 {{빠르게}} 끝냈다. 동사 finished(원형 finish 끝내다)를 꾸미니 부사 {{quickly}}이다.",
     "His answer was [clear / clearly].",
     "be동사 뒤 보어이므로 형용사 {{clear}}(분명한)를 쓴다.",
     "A. 그는 숙제를 빠르게 끝냈다.  B. 그의 대답은 분명했다."
@@ -809,7 +809,7 @@
     "같은 명사를 설명하는 that은 완전한 문장",
     "\"~라는 가능성, ~라는 소식\"처럼 앞 명사의 내용을 풀어 주는 that 뒤에는 {{완전한 문장}}이 와요.",
     "I heard the news [that / what] he won.",
-    "나는 그가 이겼다는 소식을 들었다. he won은 완전한 문장이라서 that이다. (원형 win 이기다)",
+    "나는 그가 이겼다는 소식을 들었다. he won은 완전한 문장이라서 {{that}}이다. (원형 win 이기다)",
     "I heard [that / what] he said.",
     "said의 목적어가 비어 있어서 {{what}}(그가 한 말)을 쓴다. (원형 say 말하다)",
     "A. 나는 그가 이겼다는 소식을 들었다.  B. 나는 그가 한 말을 들었다."
@@ -893,7 +893,7 @@
     "전치사가 필요한 자리는 in which",
     "관계대명사 뒤 문장에 {{전치사가 붙을 자리}}가 있으면 \"전치사 + which\"를 써요. 완전한 문장 + 전치사 필요이면 in which예요.",
     "This is the city [which / in which] I grew up.",
-    "여기가 내가 {{자란}} 도시이다. grew up in the city(도시에서 자랐다)라서 in which이다. (원형 grow 자라다)",
+    "여기가 내가 {{자란}} 도시이다. grew up in the city(도시에서 자랐다)라서 {{in which}}이다. (원형 grow 자라다)",
     "This is the city [which / in which] I love.",
     "love의 목적어가 비어 있으므로 {{which}}를 쓴다. (원형 love 사랑하다)",
     "A. 여기가 내가 자란 도시이다.  B. 여기가 내가 사랑하는 도시이다."
@@ -902,7 +902,7 @@
     "관계절 앞 선행사의 수에 동사를 맞춘다",
     "관계대명사 뒤 동사는 {{선행사의 수}}에 맞춰요. Clothes(복수)가 선행사이니 복수 동사예요.",
     "Clothes that keep you warm [is / are] useful.",
-    "너를 따뜻하게 해 주는 옷은 유용하다. 주어 Clothes가 복수라서 are이다.",
+    "너를 따뜻하게 해 주는 옷은 유용하다. 주어 Clothes가 복수라서 {{are}}이다.",
     "A coat that keeps you warm [is / are] useful.",
     "주어 coat이 단수라서 {{is}}를 쓴다.",
     "A. 따뜻하게 해 주는 옷들은 유용하다.  B. 따뜻하게 해 주는 외투는 유용하다."
@@ -1033,7 +1033,7 @@
     "사이에 낀 말은 건너뛰고 주어에 맞춘다",
     "주어와 동사 사이에 which절 같은 삽입어구가 있어도 동사는 {{진짜 주어}}에 맞춰요. Artificial light는 단수라서 does예요.",
     "My uncle, who lives in Busan, [is / are] a doctor.",
-    "부산에 사는 우리 삼촌은 의사이다. 진짜 주어 uncle이 단수라서 is이다.",
+    "부산에 사는 우리 삼촌은 의사이다. 진짜 주어 uncle이 단수라서 {{is}}이다.",
     "My uncles, who live in Busan, [is / are] doctors.",
     "진짜 주어 uncles가 복수라서 {{are}}를 쓴다.",
     "A. 부산에 사는 우리 삼촌은 의사이다.  B. 부산에 사는 우리 삼촌들은 의사이다."
@@ -1042,7 +1042,7 @@
     "관계대명사 뒤 동사는 선행사에 맞춘다",
     "관계대명사 who, which, that 뒤 동사의 수는 {{앞의 명사(선행사)}}에 맞춰요.",
     "I know the girls who [likes / like] dance.",
-    "나는 춤을 좋아하는 소녀들을 안다. 선행사 girls가 복수라서 like이다. (원형 like 좋아하다)",
+    "나는 춤을 좋아하는 소녀들을 안다. 선행사 girls가 복수라서 {{like}}이다. (원형 like 좋아하다)",
     "I know the girl who [likes / like] dance.",
     "선행사 girl이 단수라서 {{likes}}를 쓴다.",
     "A. 나는 춤을 좋아하는 소녀들을 안다.  B. 나는 춤을 좋아하는 소녀를 안다."
@@ -1126,7 +1126,7 @@
     "긴 주어에서 핵심 명사를 찾는다",
     "주어가 길 때는 {{핵심 명사 하나}}를 찾아 그 수에 동사를 맞춰요. This way of building ~의 핵심은 way(단수)라서 ensures예요.",
     "The way of making friends [is / are] simple.",
-    "친구를 사귀는 방법은 간단하다. 핵심 명사 way가 단수라서 is이다. (원형 make 만들다)",
+    "친구를 사귀는 방법은 간단하다. 핵심 명사 way가 단수라서 {{is}}이다. (원형 make 만들다)",
     "Ways of making friends [is / are] simple.",
     "핵심 명사 Ways가 복수라서 {{are}}를 쓴다.",
     "A. 친구를 사귀는 방법은 간단하다.  B. 친구를 사귀는 여러 방법은 간단하다."
@@ -1135,7 +1135,7 @@
     "비교급은 much로 강조, 원급은 very로 강조",
     "비교급(easier, hotter)을 강하게 꾸밀 때는 {{much, far, even, still}}을 써요. {{very}}는 원급(easy, hot)만 꾸며요.",
     "The soup is [very / much] hotter than yesterday.",
-    "수프는 어제보다 {{훨씬}} 뜨겁다. 비교급 hotter이므로 much이다.",
+    "수프는 어제보다 {{훨씬}} 뜨겁다. 비교급 hotter이므로 {{much}}이다.",
     "The soup is [very / much] hot.",
     "원급 hot 앞에서는 {{very}}를 쓴다.",
     "A. 수프는 어제보다 훨씬 뜨겁다.  B. 수프는 매우 뜨겁다."
@@ -1219,7 +1219,7 @@
     "be동사 뒤 명사절: 완전한 문장이면 that",
     "be동사 뒤에서 \"~라는 것\"이라고 문장을 이끌 때, 뒤가 {{완전한 문장}}이면 {{that}}, 빠진 문장이면 {{what}}을 써요.",
     "The good thing is [that / what] it is free.",
-    "좋은 점은 그것이 무료라는 것이다. it is free가 완전한 문장이라서 that이다.",
+    "좋은 점은 그것이 무료라는 것이다. it is free가 완전한 문장이라서 {{that}}이다.",
     "This is [that / what] I need.",
     "need(원형 need 필요하다)의 목적어가 비어 있어서 {{what}}을 쓴다.",
     "A. 좋은 점은 그것이 무료라는 것이다.  B. 이것이 내가 필요한 것이다."
@@ -1260,7 +1260,7 @@
     "④",
     "what",
     "~라는 것",
-    "{{is ④ it offers you the opportunity}}(~는 그것이 네게 기회를 준다는 것이다): {{it offers you the opportunity}}(그것이 네게 기회를 준다)는 완전한 문장이에요. {{what}}을 {{that}}으로 고쳐 \"~라는 것\"으로 만들어야 해요. (원형 offer 제공하다)",
+    "{{is what it offers you the opportunity}}(~는 그것이 네게 기회를 준다는 것이다): {{it offers you the opportunity}}(그것이 네게 기회를 준다)는 완전한 문장이에요. {{what}}을 {{that}}으로 고쳐 \"~라는 것\"으로 만들어야 해요. (원형 offer 제공하다)",
     true
    ],
    [
@@ -1309,9 +1309,9 @@
   "strat": [
    [
     "\"너무 ~해서 …하다\"는 so ~ that",
-    "\"너무 ~해서 …하다\"는 {{so + 형용사/명사구 + that + 절}}로 써요. 여기 쓰는 that은 관계대명사가 아니라 {{접속사}}라서 which로 바꿀 수 없어요.",
+    "\"너무 ~해서 …하다\"는 {{so + 형용사/부사 + that + 절}}(명사가 오면 so many/much + 명사 + that)로 써요. 여기 쓰는 that은 관계대명사가 아니라 {{접속사}}라서 which로 바꿀 수 없어요.",
     "The test was so hard [that / which] nobody passed.",
-    "시험이 너무 어려워서 아무도 합격하지 못했다. so hard 뒤 결과를 이끄는 that이다. (원형 pass 합격하다)",
+    "시험이 너무 어려워서 아무도 합격하지 못했다. so hard 뒤 결과를 이끄는 {{that}}이다. (원형 pass 합격하다)",
     "It was [so / such] a hard test that nobody passed.",
     "명사 앞에서는 {{such a}}를 쓴다.",
     "A. 시험이 너무 어려워서 아무도 합격하지 못했다.  B. 너무 어려운 시험이라서 아무도 합격하지 못했다."
@@ -1320,7 +1320,7 @@
     "핵심 주어를 찾아 동사의 수를 맞춘다",
     "The main purpose of food labels처럼 of ~ 가 뒤따르는 주어는 {{purpose}}가 핵심이에요. 단수라서 is예요.",
     "The main purpose of these rules [is / are] safety.",
-    "이 규칙들의 주된 목적은 안전이다. 핵심 명사 purpose가 단수라서 is이다.",
+    "이 규칙들의 주된 목적은 안전이다. 핵심 명사 purpose가 단수라서 {{is}}이다.",
     "The rules of this game [is / are] simple.",
     "핵심 명사 rules가 복수라서 {{are}}를 쓴다.",
     "A. 이 규칙들의 주된 목적은 안전이다.  B. 이 게임의 규칙은 간단하다."
@@ -1338,7 +1338,7 @@
     "②",
     "which",
     "그것",
-    "{{contain so many chemicals ② it is difficult}}(너무 많은 화학물질을 함유해서 ~ 어렵다): so many ~ 뒤에 결과를 이끄는 접속사가 와야 해요. {{which}}를 {{that}}으로 고쳐요. (원형 contain 포함하다)",
+    "{{contain so many chemicals which it is difficult}}(너무 많은 화학물질을 함유해서 ~ 어렵다): so many ~ 뒤에 결과를 이끄는 접속사가 와야 해요. {{which}}를 {{that}}으로 고쳐요. (원형 contain 포함하다)",
     true
    ],
    [
@@ -1366,7 +1366,7 @@
   "more": [
    [
     "be used to V",
-    "\"be used to + V\"는 \"~하는 데 쓰이다\"예요. 같은 모양 \"be used to ~ing\"는 \"~하는 데 익숙하다\"예요.",
+    "\"be used to + V\"는 \"~하는 데 쓰이다\"예요. 모양이 비슷한 \"be used to ~ing\"는 \"~하는 데 익숙하다\"예요.",
     "A knife is used to cut bread.",
     "칼은 빵을 자르는 데 쓰인다."
    ]
@@ -1404,7 +1404,7 @@
     "삽입된 관계절 뒤에는 본동사가 필요",
     "주어 뒤에 \"who is ~\" 같은 말이 끼어 있어도 문장에는 {{시제가 있는 본동사}}가 하나 있어야 해요. -ing만 있으면 문장이 끝나지 않아요.",
     "My teacher, who is kind, [teaching / teaches] us English.",
-    "친절하신 우리 선생님은 우리에게 영어를 가르치신다. 삽입절 뒤에 본동사 teaches(원형 teach 가르치다)가 필요하다.",
+    "친절하신 우리 선생님은 우리에게 영어를 가르치신다. 삽입절 뒤에 본동사 {{teaches}}(원형 teach 가르치다)가 필요하다.",
     "My teacher, [teaching / teaches] us English, is kind.",
     "이미 본동사 is가 뒤에 있으므로 꾸며 주는 {{teaching}}을 쓴다.",
     "A. 친절하신 우리 선생님은 우리에게 영어를 가르치신다.  B. 영어를 가르치시는 우리 선생님은 친절하시다."
@@ -1413,7 +1413,7 @@
     "비교급은 even이나 much로 강조",
     "비교급 앞에 \"훨씬\"의 뜻으로 {{even, much, far, still}}을 써요.",
     "This bag is [very / much] heavier than that one.",
-    "이 가방은 저 가방보다 {{훨씬}} 무겁다. 비교급 heavier 앞에는 much이다.",
+    "이 가방은 저 가방보다 {{훨씬}} 무겁다. 비교급 heavier 앞에는 {{much}}이다.",
     "This bag is [very / much] heavy.",
     "원급 heavy 앞에는 {{very}}를 쓴다.",
     "A. 이 가방은 저 가방보다 훨씬 무겁다.  B. 이 가방은 매우 무겁다."
@@ -1445,7 +1445,7 @@
     "④",
     "arguing",
     "주장하는 중",
-    "{{Judith Rich Harris, who is a developmental psychologist, ④ ...}}(발달 심리학자인 Judith Rich Harris는 ~ 주장한다): 삽입절 뒤에 본동사가 없어요. {{arguing}}을 {{argues}}(원형 argue 주장하다)로 고쳐요.",
+    "{{Judith Rich Harris, who is a developmental psychologist, arguing that ...}}(발달 심리학자인 Judith Rich Harris는 ~ 주장한다): 삽입절 뒤에 본동사가 없어요. {{arguing}}을 {{argues}}(원형 argue 주장하다)로 고쳐요.",
     true
    ],
    [
@@ -1497,7 +1497,7 @@
     "주어가 동작을 받으면 수동태",
     "주어가 동작을 \"하는\" 쪽이면 능동, \"받는\" 쪽이면 {{be + p.p.}}의 수동태예요. they(학생들)가 와인을 \"받는\" 쪽이면 were given이에요.",
     "The students [gave / were given] a gift.",
-    "학생들은 선물을 {{받았다}}. 학생이 받는 쪽이라 수동태이다. (원형 give 주다)",
+    "학생들은 선물을 {{받았다}}. 학생이 받는 쪽이라 수동태 {{were given}}이다. (원형 give 주다)",
     "The teacher [gave / was given] the students a gift.",
     "선생님이 주는 쪽이므로 능동 {{gave}}를 쓴다.",
     "A. 학생들은 선물을 받았다.  B. 선생님은 학생들에게 선물을 주었다."
@@ -1506,7 +1506,7 @@
     "도치된 문장은 뒤에 있는 진짜 주어에 맞춘다",
     "보어가 앞에 나오면 주어가 뒤로 가요. 이때 be동사는 {{뒤의 진짜 주어}}에 맞춰요.",
     "Even more important [is / are] your health.",
-    "훨씬 더 중요한 것은 네 건강이다. 진짜 주어 health가 단수라서 is이다.",
+    "훨씬 더 중요한 것은 네 건강이다. 진짜 주어 health가 단수라서 {{is}}이다.",
     "Even more important [is / are] your friends.",
     "진짜 주어 friends가 복수라서 {{are}}를 쓴다.",
     "A. 훨씬 더 중요한 것은 네 건강이다.  B. 훨씬 더 중요한 것은 네 친구들이다."
@@ -1538,7 +1538,7 @@
     "④",
     "gave",
     "주었다",
-    "{{they chose tasting notes ... when they ④ white wine coloured with a red dye}}(그들은 붉은 색소로 물들인 백포도주를 ④ 때 시음표를 골랐다): 학생들이 와인을 \"받는\" 쪽이에요. {{gave}}를 {{were given}}(원형 give 주다)으로 고쳐요.",
+    "{{they chose tasting notes ... when they gave white wine coloured with a red dye}}(그들은 붉은 색소로 물들인 백포도주를 줄 때 시음표를 골랐다): 학생들이 와인을 \"받는\" 쪽이에요. {{gave}}를 {{were given}}(원형 give 주다)으로 고쳐요.",
     true
    ],
    [
@@ -1589,7 +1589,7 @@
     "seem, look, smell 뒤에는 형용사",
     "{{seem(~처럼 보이다), look, smell, taste}} 같은 말 뒤에는 {{형용사}}가 와요. 부사는 올 수 없어요.",
     "The soup smells [good / well].",
-    "수프는 냄새가 {{좋다}}. smell(원형 smell 냄새가 나다) 뒤에는 형용사 good이다.",
+    "수프는 냄새가 {{좋다}}. smell(원형 smell 냄새가 나다) 뒤에는 형용사 {{good}}이다.",
     "She cooks [good / well].",
     "동사 cooks(원형 cook 요리하다)를 꾸미므로 부사 {{well}}을 쓴다.",
     "A. 수프는 냄새가 좋다.  B. 그녀는 요리를 잘한다."
@@ -1598,7 +1598,7 @@
     "전치사 + 관계대명사: 완전한 문장 뒤",
     "관계대명사 뒤 문장이 완전하고 전치사가 필요하면 {{in which, on which}} 같은 형태를 써요.",
     "This is the house [in which / which] he lives.",
-    "여기가 그가 사는 집이다. lives in the house라서 in which이다. (원형 live 살다)",
+    "여기가 그가 사는 집이다. lives in the house라서 {{in which}}이다. (원형 live 살다)",
     "This is the house [in which / which] he built.",
     "built(원형 build 짓다)의 목적어가 비어 있어서 {{which}}를 쓴다.",
     "A. 여기가 그가 사는 집이다.  B. 여기가 그가 지은 집이다."
@@ -1616,7 +1616,7 @@
     "②",
     "pleasantly",
     "유쾌하게",
-    "{{how ② it seems}}(그것이 얼마나 ~하게 보이는지): seems(원형 seem ~처럼 보이다)는 상태를 나타내서 뒤에 형용사가 와야 해요. {{pleasantly}}를 {{pleasant}}로 고쳐요. (원형 seem ~처럼 보이다)",
+    "{{how pleasantly it seems}}(그것이 얼마나 ~하게 보이는지): seems(원형 seem ~처럼 보이다)는 상태를 나타내서 뒤에 형용사가 와야 해요. {{pleasantly}}를 {{pleasant}}로 고쳐요. (원형 seem ~처럼 보이다)",
     true
    ],
    [
@@ -1681,7 +1681,7 @@
     "동명사 주어는 단수 동사",
     "\"~하는 것\"이라는 동명사가 주어이면 {{단수}}로 보고 is를 써요. 뒤에 복수 명사가 와도 마찬가지예요.",
     "Eating vegetables [is / are] good for you.",
-    "채소를 먹는 것은 네게 좋다. 동명사 주어라서 is이다. (원형 eat 먹다)",
+    "채소를 먹는 것은 네게 좋다. 동명사 주어라서 {{is}}이다. (원형 eat 먹다)",
     "Vegetables [is / are] good for you.",
     "복수 명사 Vegetables가 주어이므로 {{are}}를 쓴다.",
     "A. 채소를 먹는 것은 네게 좋다.  B. 채소는 네게 좋다."
@@ -1690,7 +1690,7 @@
     "형용사 앞에서 꾸미는 말은 부사",
     "형용사를 꾸미는 말은 {{부사}}예요. become 뒤 보어는 형용사이고, 그 앞의 꾸미는 말은 부사예요.",
     "The task becomes [increasing / increasingly] difficult.",
-    "과제는 점점 더 어려워진다. 형용사 difficult를 꾸미는 부사 increasingly이다.",
+    "과제는 점점 더 어려워진다. 형용사 difficult를 꾸미는 부사 {{increasingly}}이다.",
     "The task becomes [easy / easily].",
     "become 뒤 보어이므로 형용사 {{easy}}를 쓴다.",
     "A. 과제는 점점 더 어려워진다.  B. 과제는 쉬워진다."
@@ -1773,7 +1773,7 @@
     "사이에 낀 말을 건너뛰고 주어를 찾는다",
     "주어 뒤에 전치사구(between ~)가 길게 붙어도 {{진짜 주어}}를 찾아 수를 맞춰요. the skin이 단수라서 is lowered예요.",
     "The skin around the eyes [is / are] thin.",
-    "눈 주위의 피부는 얇다. 진짜 주어 skin이 단수라서 is이다.",
+    "눈 주위의 피부는 얇다. 진짜 주어 skin이 단수라서 {{is}}이다.",
     "The muscles around the eyes [is / are] thin.",
     "진짜 주어 muscles가 복수라서 {{are}}를 쓴다.",
     "A. 눈 주위의 피부는 얇다.  B. 눈 주위의 근육은 얇다."
@@ -1782,7 +1782,7 @@
     "시간·상황 뒤 전치사 + 관계대명사",
     "occasions, time, situation 뒤에 완전한 문장이 오면 {{in which}}를 써요.",
     "There was a time [in which / which] we lived here.",
-    "우리가 여기에 살던 때가 있었다. lived here가 완전한 문장이라서 in which이다. (원형 live 살다)",
+    "우리가 여기에 살던 때가 있었다. lived here가 완전한 문장이라서 {{in which}}이다. (원형 live 살다)",
     "There was a time [in which / which] I miss.",
     "miss(원형 miss 그리워하다)의 목적어가 비어 있으므로 {{which}}를 쓴다.",
     "A. 우리가 여기에 살던 때가 있었다.  B. 내가 그리워하는 때가 있었다."
@@ -1875,7 +1875,7 @@
     "and로 이은 -ing와 동사 시제는 짝을 맞춘다",
     "and로 두 동작을 이으면 {{같은 모양}}으로 맞춰요. 앞이 -ing이면 뒤도 -ing, 앞이 과거면 뒤도 과거예요.",
     "He spent the weekend reading books and [watching / watched] movies.",
-    "그는 책을 읽고 영화를 {{보면서}} 주말을 보냈다. 앞이 reading이라서 watching이다. (원형 watch 보다)",
+    "그는 책을 읽고 영화를 {{보면서}} 주말을 보냈다. 앞이 reading이라서 {{watching}}이다. (원형 watch 보다)",
     "He read books and [watched / watching] movies yesterday.",
     "앞이 과거 read(원형 read 읽다)이므로 {{watched}}를 쓴다.",
     "A. 그는 책을 읽고 영화를 보며 주말을 보냈다.  B. 그는 어제 책을 읽고 영화를 보았다."
@@ -1893,7 +1893,7 @@
     "②",
     "which",
     "~하는",
-    "{{There can never be a situation ② a firm finds ...}}(회사가 ~을 알게 되는 상황은 결코 있을 수 없다): a firm finds ...는 완전한 문장이고 장소·상황 안에서의 일이에요. {{which}}를 {{in which}}로 고쳐요.",
+    "{{There can never be a situation which a firm finds ...}}(회사가 ~을 알게 되는 상황은 결코 있을 수 없다): a firm finds ...는 완전한 문장이고 장소·상황 안에서의 일이에요. {{which}}를 {{in which}}로 고쳐요.",
     true
    ],
    [

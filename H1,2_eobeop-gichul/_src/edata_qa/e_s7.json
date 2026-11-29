@@ -15,7 +15,7 @@
     "it is ~ that 강조 구문을 알아본다",
     "it ~ that 사이에 낀 말을 강조하는 문장에서는 that이 와요. 문제의 \"it wasn't with this in mind that ~\"는 {{with this in mind}}를 강조한 문장이에요.",
     "It was the key [that / what] he lost yesterday.",
-    "it was ~ that 사이에 the key를 끼워 강조한 문장이라 {{that}}이 맞다.",
+    "it was ~ that 사이에 the key(그 열쇠)를 끼워 강조한 문장이라 {{that}}이 맞다. (원형 lose 잃다)",
     "I do not know [that / what] he lost yesterday.",
     "know의 목적어 자리에 있는 \"무엇을\"은 {{what}}이에요. (원형 know 알다)",
     "A. 그가 어제 잃어버린 것은 바로 그 열쇠였다.  B. 나는 그가 어제 무엇을 잃어버렸는지 모른다."
@@ -84,7 +84,7 @@
     "en": "A cat in a small box will behave like a fluid, filling up all the space.",
     "ko": "작은 상자 안의 고양이는 모든 공간을 채우면서 유체처럼 행동할 것이다.",
     "pts": [
-     "{{filling}}: 고양이가 채우는 쪽이라 현재분사예요.",
+     "{{filling}}: 고양이가 채우는 쪽이라 현재분사예요. (원형 fill 채우다)",
      "{{behave like}}: like(~처럼)는 전치사라 뒤에 명사 a fluid(유체)가 와요."
     ],
     "q": "A cat in a small box will behave like a fluid, [filling / filled] up all the space.",
@@ -158,7 +158,7 @@
     "end up + -ing",
     "\"결국 ~하게 되다\"는 end up 뒤에 {{동명사}}를 써요. end up to 동사원형은 틀려요.",
     "They ended up {{buying}} a new house.",
-    "그들은 결국 새 집을 사게 되었다."
+    "그들은 결국 새 집을 사게 되었다. (원형 buy 사다, end up 결국 ~하게 되다)"
    ]
   ],
   "pred": [
@@ -252,7 +252,7 @@
     "do move: 동사 강조 do",
     "일반동사 앞에 do/does/did를 쓰면 {{강조}}예요. 이 글에서는 \"정말로 움직일 때\"라는 뜻이에요.",
     "When they {{do}} move, they look slow.",
-    "그것들이 움직일 때, 느려 보인다."
+    "그것들이 움직일 때, 느려 보인다. (원형 move 움직이다, look ~해 보이다)"
    ]
   ],
   "pred": [
@@ -289,7 +289,7 @@
     "and 앞뒤는 같은 모양으로 맞춘다",
     "and, or로 이어진 말은 {{같은 형태}}로 맞춰요. 이 문장은 \"specializes ~ and hires ~\"처럼 주어(doctor)의 두 동사를 이어요. 그래서 hiring이 아니라 {{hires}}가 와요.",
     "The doctor [specializes / specializing] in services and hires an assistant.",
-    "앞의 specializes와 and로 이어진 동사라서 {{hires}}처럼 같은 형태가 맞다. (원형 specialize 전문으로 하다)",
+    "뒤의 hires와 and로 이어진 동사라서 {{specializes}}처럼 같은 형태가 맞다. (원형 specialize 전문으로 하다, hire 고용하다)",
     "The doctor, [hiring / hires] an assistant, saves time.",
     "콤마 사이에 끼운 분사구문은 {{hiring}}이 맞고, hires는 틀려요. (원형 hire 고용하다)",
     "A. 의사는 서비스를 전문으로 하고 조수를 고용한다.  B. 조수를 고용하는 의사는 시간을 절약한다."
@@ -392,7 +392,7 @@
     "not only 뒤에 도치가 온다",
     "not only가 문장 맨 앞에 오면 be동사나 조동사가 주어 앞에 와요. \"Not only are humans unique\"처럼 {{동사 + 주어}} 순서예요.",
     "Not only [are / do] humans unique, but ~",
-    "be동사 문장이라서 {{are}}를 주어 앞에 쓴다.",
+    "be동사 문장이라서 {{are}}를 주어 앞에 쓴다. (원형 be 이다)",
     "Not only [does / is] he sing well, but ~",
     "일반동사 sing(노래하다)이 있으면 {{does}}를 써요. (원형 sing 노래하다)",
     "A. 인간은 독특할 뿐만 아니라 ~.  B. 그는 노래를 잘할 뿐만 아니라 ~."
@@ -417,7 +417,7 @@
     "③",
     "was",
     "~되었다",
-    "some of the energy ... {{was used}}: 주어 some of the energy는 단수 취급이라 was예요.",
+    "some of the energy ... {{was used}}(사용되었다): 주어 some of the energy(에너지의 일부)는 단수 취급이라 was(원형 be 이다)예요. (원형 use 사용하다)",
     false
    ],
    [
@@ -440,7 +440,7 @@
     "thereby + -ing",
     "thereby(그렇게 해서)는 뒤에 {{현재분사}}를 이어요. 결과를 나타내요.",
     "He worked hard, thereby {{earning}} a lot.",
-    "그는 열심히 일해서 많이 벌었다."
+    "그는 열심히 일해서 많이 벌었다. (원형 work 일하다, earn 벌다)"
    ]
   ],
   "pred": [
@@ -534,7 +534,7 @@
     "the way + that/how",
     "the way와 how는 함께 쓰지 않아요. {{the way (that)}} 또는 {{how}} 중 하나만 써요.",
     "This is the way {{that}} I study.",
-    "이것이 내가 공부하는 방식이다."
+    "이것이 내가 공부하는 방식이다. (원형 study 공부하다)"
    ]
   ],
   "pred": [
@@ -573,7 +573,7 @@
     "Crashes due to malfunction [tend / tends] to occur.",
     "주어가 복수 Crashes라서 {{tend}}가 맞다. (원형 tend 경향이 있다)",
     "The crash due to malfunction [tend / tends] to occur.",
-    "주어가 단수 crash면 {{tends}}가 맞아요.",
+    "주어가 단수 crash(사고 하나)면 {{tends}}가 맞아요. (원형 tend 경향이 있다)",
     "A. 고장으로 인한 사고들은 발생하는 경향이 있다.  B. 고장으로 인한 사고는 발생하는 경향이 있다."
    ],
    [
@@ -628,7 +628,7 @@
     "접속사 while + 분사구문",
     "while 뒤에서는 \"주어 + be동사\"를 빼고 {{-ing}}나 {{전치사구}}만 남길 수 있어요. 이 글의 while in the air는 while they are in the air가 줄어든 모양이에요. (원형 be 이다/있다)",
     "{{While}} in the air, pilots watch screens.",
-    "하늘에 있는 동안 조종사들은 화면을 본다."
+    "하늘에 있는 동안 조종사들은 화면을 본다. (원형 watch 보다)"
    ]
   ],
   "pred": [
@@ -722,7 +722,7 @@
     "get + 목적어 + p.p.",
     "get이 \"~하게 하다\"일 때 목적어가 당하는 쪽이면 {{p.p.}}를 써요.",
     "I got my room {{cleaned}}.",
-    "나는 내 방을 청소시켰다."
+    "나는 내 방을 청소시켰다. (원형 get ~하게 하다, clean 청소하다)"
    ]
   ],
   "pred": [
@@ -759,7 +759,7 @@
     "한 문장에는 시제를 가진 동사가 꼭 있어야 한다",
     "문장의 주어 뒤에는 {{동사}}가 있어야 해요. to be는 동사 역할을 못 하는 to부정사라서 틀려요. 이 문장의 주어 morality의 동사는 {{is}}가 맞아요.",
     "Morality [is / to be] always about people.",
-    "주어 Morality의 동사가 필요하니까 {{is}}가 맞다.",
+    "주어 Morality(도덕성)의 동사가 필요하니까 {{is}}가 맞다. (원형 be 이다)",
     "I want morality [is / to be] always about people.",
     "want 뒤에는 to부정사 {{to be}}가 와요. (원형 want 원하다)",
     "A. 도덕성은 늘 사람에 관한 것이다.  B. 나는 도덕성이 늘 사람에 관한 것이길 원한다."
@@ -816,7 +816,7 @@
     "동격 that",
     "agreement, fact, belief 같은 명사 뒤 that은 그 내용을 설명하는 {{동격}}이에요. 뒤는 완전한 문장이에요.",
     "There is agreement {{that}} morality matters.",
-    "도덕성이 중요하다는 합의가 있다."
+    "도덕성이 중요하다는 합의가 있다. (원형 matter 중요하다)"
    ]
   ],
   "pred": [
@@ -910,7 +910,7 @@
     "Instead of + 명사/동명사",
     "instead of(~ 대신에) 뒤에는 명사나 동명사가 와요. 그 명사 뒤에 p.p.를 붙여서 꾸며 줄 수도 있어요. (blood contained in vessels)",
     "Instead of {{eating}} out, we cook.",
-    "외식하는 대신 우리는 요리한다."
+    "외식하는 대신 우리는 요리한다. (원형 eat 먹다, cook 요리하다)"
    ]
   ],
   "pred": [
@@ -967,7 +967,7 @@
     "①",
     "is",
     "~이다",
-    "주어 one of the unique characteristics의 동사로 단수 is가 맞아요.",
+    "주어 one of the unique characteristics(독특한 특성들 중 하나)의 동사로 단수 is(원형 be 이다)가 맞아요.",
     false
    ],
    [
@@ -1004,7 +1004,7 @@
     "one of + 복수명사 + 단수 동사",
     "주어가 one of the + 복수명사면 동사는 {{one}}에 맞춰 단수예요.",
     "One of the students {{is}} late.",
-    "학생들 중 한 명이 늦었다."
+    "학생들 중 한 명이 늦었다. (원형 be 이다)"
    ]
   ],
   "pred": [
@@ -1286,7 +1286,7 @@
     "regardless of ~",
     "regardless of는 \"~에 상관없이\"예요. 뒤에는 명사나 동명사가 와요.",
     "{{Regardless of}} age, everyone can join.",
-    "나이에 상관없이 누구나 참여할 수 있다."
+    "나이에 상관없이 누구나 참여할 수 있다. (원형 join 참여하다)"
    ]
   ],
   "pred": [
@@ -1325,7 +1325,7 @@
     "Comparing yourself with others [risks / risk] envy.",
     "동명사 주어라서 {{risks}}가 맞다. (원형 risk 위험을 무릅쓰다)",
     "People comparing themselves [risk / risks] envy.",
-    "주어가 복수 People이면 {{risk}}예요.",
+    "주어가 복수 People(사람들)이면 {{risk}}예요. (원형 risk 위험을 무릅쓰다)",
     "A. 다른 사람과 자신을 비교하는 것은 질투를 부른다.  B. 자신을 비교하는 사람들은 질투를 부른다."
    ],
    [
@@ -1419,7 +1419,7 @@
     "An awareness indicated more understanding than [did / do] the old attitude.",
     "앞 일반동사 indicated를 대신하고 주어 attitude가 단수·과거라서 {{did}}가 맞다. (원형 indicate 나타내다)",
     "This is more important than the old one [was / did].",
-    "be동사 문장이면 {{was}}처럼 be동사로 받아요.",
+    "be동사 문장이면 {{was}}처럼 be동사(원형 be 이다)로 받아요.",
     "A. 인식은 예전 태도보다 더 많은 이해를 나타낸다.  B. 이것은 예전 것이 그랬던 것보다 더 중요하다."
    ],
    [
@@ -1605,9 +1605,9 @@
     "관계절 동사는 선행사에 수를 맞춘다",
     "관계대명사절의 동사는 앞 {{선행사}}와 수를 맞춰요. \"very little in the way of market demand that ~ not accommodated\"에서 선행사는 little이라 단수이므로 {{is}}가 맞아요.",
     "There is very little that [is / are] left.",
-    "선행사 little이 단수이니 {{is}}가 맞다.",
+    "선행사 little(거의 없는 것)이 단수이니 {{is}}가 맞다. (원형 be 이다)",
     "There are many things that [are / is] left.",
-    "선행사 things가 복수이니 {{are}}예요.",
+    "선행사 things(것들)가 복수이니 {{are}}예요. (원형 be 이다)",
     "A. 남은 것이 거의 없다.  B. 남은 것이 많다."
    ],
    [
@@ -1639,7 +1639,7 @@
     "③",
     "when",
     "~할 때",
-    "before and during {{when}} a new entrant launches: 전치사 during 뒤에 \"~하는 때\"를 뜻하는 when절이 이어진 모양이에요. (원형 launch 시작하다)",
+    "before and during {{when}} a new entrant launches: 전치사 during 뒤에 \"~하는 때\"를 뜻하는 when절이 이어진 모양이에요. (원형 launch 진출하다)",
     false
    ],
    [
@@ -1680,7 +1680,7 @@
    },
    {
     "en": "The idea of pre-emption implies that timing is sometimes very important.",
-    "ko": "선매의 개념은 때때로 타이밍이 매우 중요하다는 것을 의미한다.",
+    "ko": "선매의 개념은 때때로 타이밍이 매우 중요하다는 것을 암시한다.",
     "pts": [
      "{{implies that ~}}: that절을 목적어로 받아요. (원형 imply 암시하다)",
      "{{very important}}: 형용사를 꾸미는 very예요."
@@ -1794,9 +1794,9 @@
     "질문을 하는 쪽이 아니라 질문을 \"받는\" 쪽이면 {{be + p.p.}}예요. subjects(피험자들)는 민감한 문제에 대해 질문을 \"받는\" 쪽이라 {{are asked}}가 맞아요.",
     "Subjects [are asked / ask] about money.",
     "피험자들이 질문을 받는 쪽이라 {{are asked}}가 맞다. (원형 ask 묻다)",
-    "Subjects [ask / are asked] questions.",
-    "피험자가 질문을 \"하는\" 쪽이면 {{ask}}예요.",
-    "A. 피험자들은 돈에 대해 질문을 받는다.  B. 피험자들은 질문을 한다."
+    "The teacher [asks / is asked] the subjects about money.",
+    "교사가 피험자들에게 질문을 \"하는\" 쪽이라 {{asks}}가 맞다. 목적어 the subjects(피험자들)가 뒤에 따로 있어서 수동태는 안 돼요. (원형 ask 묻다)",
+    "A. 피험자들은 돈에 대해 질문을 받는다.  B. 교사가 피험자들에게 돈에 대해 묻는다."
    ],
    [
     "whenever + 완전한 문장",

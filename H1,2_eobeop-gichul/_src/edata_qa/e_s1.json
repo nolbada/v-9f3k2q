@@ -77,7 +77,7 @@
      [
       "help",
       "돕는다(복수형)",
-      "patterns에 끌려 고르기 쉽지만, patterns는 about 뒤에 붙은 말일 뿐 주어가 아니에요.",
+      "patterns(패턴들)에 끌려 고르기 쉽지만, patterns는 about 뒤에 붙은 말일 뿐 주어가 아니에요.",
       false
      ]
     ]
@@ -645,7 +645,7 @@
      [
       "was",
       "~이었다 (단수)",
-      "바로 앞의 단수 명사 farm에 속기 쉽지만, 진짜 주어는 buildings(복수)예요.",
+      "바로 앞의 단수 명사 farm(농장)에 속기 쉽지만, 진짜 주어는 buildings(건물들, 복수)예요.",
       false
      ]
     ]
@@ -655,17 +655,17 @@
    [
     "①",
     "was(C)",
-    "(C) 진짜 주어는 buildings(복수)인데 단수 was를 썼어요"
+    "(C) 진짜 주어는 buildings(건물들, 복수)인데 단수 was를 썼어요"
    ],
    [
     "③",
     "what(B)",
-    "(B) 앞에 peaks가 있어서 what을 쓸 수 없어요"
+    "(B) 앞에 peaks(봉우리들)가 있어서 what을 쓸 수 없어요"
    ],
    [
     "④",
     "finding(A) · what(B) · was(C)",
-    "(A) and 앞의 stood와 같은 과거형 found를 써야 하는데 -ing를 썼어요 / (B) 앞에 peaks가 있어서 what을 쓸 수 없어요 / (C) 진짜 주어는 buildings(복수)인데 단수 was를 썼어요"
+    "(A) and 앞의 stood와 같은 과거형 found를 써야 하는데 -ing를 썼어요 / (B) 앞에 peaks(봉우리들)가 있어서 what을 쓸 수 없어요 / (C) 진짜 주어는 buildings(건물들, 복수)인데 단수 was를 썼어요"
    ],
    [
     "⑤",
@@ -712,7 +712,7 @@
     "q": "As the morning fog lifted, the sharp peaks slowly emerged, some of [which / what] were very much alive.",
     "ans": "which",
     "kind": "choose",
-    "exp": "앞에 peaks가 있으니 관계대명사 which가 맞아요. what은 앞에 받을 명사가 없을 때만 써요."
+    "exp": "앞에 peaks(봉우리들)가 있으니 관계대명사 which가 맞아요. what은 앞에 받을 명사가 없을 때만 써요."
    }
   ]
  },
@@ -773,7 +773,7 @@
     "④",
     "ones",
     "~한 사람들",
-    "{{the only ones facing the problem}}(그 문제를 겪는 유일한 사람들): ones는 앞의 members를 대신하는 복수 대명사예요.",
+    "{{the only ones facing the problem}}(그 문제를 겪는 유일한 사람들): ones는 앞의 members(구성원들)를 대신하는 복수 대명사예요.",
     false
    ],
    [
@@ -1142,13 +1142,13 @@
      [
       "many",
       "많은",
-      "{{many different theories}}(많은 다양한 이론들): theories는 셀 수 있는 복수 명사라 many예요.",
+      "{{many different theories}}(많은 다양한 이론들): theories(이론들)는 셀 수 있는 복수 명사라 many예요.",
       true
      ],
      [
       "much",
       "많은 (양)",
-      "much는 셀 수 없는 명사 앞에 쓰는데, theories는 셀 수 있는 복수 명사예요.",
+      "much는 셀 수 없는 명사 앞에 쓰는데, theories(이론들)는 셀 수 있는 복수 명사예요.",
       false
      ]
     ]
@@ -1180,7 +1180,7 @@
    [
     "②",
     "if(A) · much(B) · returned(C)",
-    "(A) 뒤 문장이 made of 뒤에 목적어가 빠져 있어서 if를 쓸 수 없어요 / (B) theories는 셀 수 있는 명사라서 much를 쓸 수 없어요 / (C) and 앞의 studying과 같은 -ing 모양이어야 하는데 과거형을 썼어요"
+    "(A) 뒤 문장이 made of 뒤에 목적어가 빠져 있어서 if를 쓸 수 없어요 / (B) theories(이론들)는 셀 수 있는 명사라서 much를 쓸 수 없어요 / (C) and 앞의 studying과 같은 -ing 모양이어야 하는데 과거형을 썼어요"
    ],
    [
     "③",
@@ -1190,7 +1190,7 @@
    [
     "④",
     "much(B) · returned(C)",
-    "(B) theories는 셀 수 있는 명사라서 much를 쓸 수 없어요 / (C) and 앞의 studying과 같은 -ing 모양이어야 하는데 과거형을 썼어요"
+    "(B) theories(이론들)는 셀 수 있는 명사라서 much를 쓸 수 없어요 / (C) and 앞의 studying과 같은 -ing 모양이어야 하는데 과거형을 썼어요"
    ]
   ],
   "more": [
@@ -1232,7 +1232,7 @@
     "q": "Scientists developed [many / much] different theories.",
     "ans": "many",
     "kind": "choose",
-    "exp": "theories는 셀 수 있는 복수 명사라서 many를 써요."
+    "exp": "theories(이론들)는 셀 수 있는 복수 명사라서 many를 써요."
    }
   ]
  },
@@ -1496,13 +1496,13 @@
      [
       "its",
       "그것의",
-      "주어 tires가 복수인데 단수 소유격 its를 썼어요.",
+      "주어 tires(타이어들)가 복수인데 단수 소유격 its를 썼어요.",
       false
      ],
      [
       "their",
       "그것들의",
-      "{{black tires owe their color}}(검은 타이어는 자신들의 색을 ~에 빚지고 있다): 주어 tires가 복수라서 their예요. (원형 owe 빚지다)",
+      "{{black tires owe their color}}(검은 타이어는 자신들의 색을 ~에 빚지고 있다): 주어 tires(타이어들)가 복수라서 their예요. (원형 owe 빚지다)",
       true
      ]
     ]
@@ -1546,12 +1546,12 @@
    [
     "①",
     "its(A) · thought(B)",
-    "(A) 주어 tires가 복수인데 its를 썼어요 / (B) 진짜 동사 decided가 이미 있는데 동사 thought를 또 썼어요"
+    "(A) 주어 tires(타이어들)가 복수인데 its를 썼어요 / (B) 진짜 동사 decided가 이미 있는데 동사 thought를 또 썼어요"
    ],
    [
     "②",
     "its(A) · what(C)",
-    "(A) 주어 tires가 복수인데 its를 썼어요 / (C) 뒤 문장이 완전한데 what을 썼어요"
+    "(A) 주어 tires(타이어들)가 복수인데 its를 썼어요 / (C) 뒤 문장이 완전한데 what을 썼어요"
    ],
    [
     "③",
@@ -1922,13 +1922,13 @@
      [
       "that",
       "~하는 (관계대명사)",
-      "{{behavior that should exist that has been shown to improve productivity}}(존재해야 하고 생산성을 높이는 것으로 밝혀진 행동): 앞에 behavior가 있으니 that이 맞아요. (원형 improve 개선하다)",
+      "{{behavior that should exist that has been shown to improve productivity}}(존재해야 하고 생산성을 높이는 것으로 밝혀진 행동): 앞에 behavior(행동)가 있으니 that이 맞아요. (원형 improve 개선하다)",
       true
      ],
      [
       "what",
       "~하는 것",
-      "what은 앞에 선행사가 없을 때만 써요. 여기서는 behavior가 앞에 있어요.",
+      "what은 앞에 선행사가 없을 때만 써요. 여기서는 behavior(행동)가 앞에 있어요.",
       false
      ]
     ]
@@ -1960,17 +1960,17 @@
    [
     "②",
     "to run(A) · what(B)",
-    "(A) 작년에 이미 한 일이라 to run이 아니에요 / (B) 앞에 behavior가 있어서 what을 쓸 수 없어요"
+    "(A) 작년에 이미 한 일이라 to run이 아니에요 / (B) 앞에 behavior(행동)가 있어서 what을 쓸 수 없어요"
    ],
    [
     "③",
     "what(B)",
-    "(B) 앞에 behavior가 있어서 what을 쓸 수 없어요"
+    "(B) 앞에 behavior(행동)가 있어서 what을 쓸 수 없어요"
    ],
    [
     "④",
     "what(B) · showed(C)",
-    "(B) 앞에 behavior가 있어서 what을 쓸 수 없어요 / (C) and 앞의 rolling과 같은 -ing 모양이어야 해요"
+    "(B) 앞에 behavior(행동)가 있어서 what을 쓸 수 없어요 / (C) and 앞의 rolling과 같은 -ing 모양이어야 해요"
    ]
   ],
   "more": [
@@ -2293,13 +2293,13 @@
      [
       "hit",
       "부딪친다 (복수)",
-      "{{all the vessels that try to sail over it hit it}}(그 위로 항해하려는 모든 배들이 그곳에 부딪친다): 주어 vessels가 복수라서 hit이에요. (원형 hit 부딪치다)",
+      "{{all the vessels that try to sail over it hit it}}(그 위로 항해하려는 모든 배들이 그곳에 부딪친다): 주어 vessels(배들)가 복수라서 hit이에요. (원형 hit 부딪치다)",
       true
      ],
      [
       "hits",
       "부딪친다 (단수)",
-      "주어 vessels(복수)인데 단수 동사 hits를 썼어요.",
+      "주어 vessels(배들, 복수)인데 단수 동사 hits를 썼어요.",
       false
      ]
     ]
@@ -2310,7 +2310,7 @@
      [
       "it",
       "그것",
-      "it은 문장과 문장을 이어 주지 못해서 strong chain, on top of it a bell was attached(강한 사슬, 그것 그 꼭대기에 종이 달려 있었다)가 어색해요.",
+      "it은 문장과 문장을 이어 주지 못해서 a strong chain, on top of it a bell was attached(강한 사슬, 그것의 꼭대기에 종이 달려 있었다)처럼 문장 두 개가 접속사 없이 붙어 버려서 어색해요.",
       false
      ],
      [
@@ -2331,7 +2331,7 @@
    [
     "②",
     "crash(A) · hits(B) · it(C)",
-    "(A) cause 뒤에서는 to부정사가 와야 해서 동사원형을 쓸 수 없어요 / (B) 주어 vessels가 복수인데 단수 동사를 썼어요 / (C) it으로는 두 문장을 이을 수 없어요"
+    "(A) cause 뒤에서는 to부정사가 와야 해서 동사원형을 쓸 수 없어요 / (B) 주어 vessels(배들)가 복수인데 단수 동사를 썼어요 / (C) it으로는 두 문장을 이을 수 없어요"
    ],
    [
     "③",
@@ -2341,7 +2341,7 @@
    [
     "④",
     "hits(B) · it(C)",
-    "(B) 주어 vessels가 복수인데 단수 동사를 썼어요 / (C) it으로는 두 문장을 이을 수 없어요"
+    "(B) 주어 vessels(배들)가 복수인데 단수 동사를 썼어요 / (C) it으로는 두 문장을 이을 수 없어요"
    ]
   ],
   "more": [

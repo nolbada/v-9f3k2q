@@ -6,18 +6,18 @@
     "명사 뒤에서 꾸며 주는 말은 동사가 아니라 분사다",
     "한 문장에서 중심이 되는 동사는 하나예요. 명사 뒤에서 \"~된, ~하는\"이라고 꾸밀 때는 동사를 또 쓰지 않고 {{분사}}를 써요. 꾸밈을 받는 명사가 \"~되는\" 쪽이면 {{과거분사(p.p.)}}, \"~하는\" 쪽이면 {{현재분사(-ing)}}예요.",
     "The wire [connect / connected] to the machine is long.",
-    "전선은 기계에 \"연결되는\" 쪽이라서 수동의 뜻인 과거분사 {{connected}}(원형 connect 연결하다)가 맞다.",
+    "전선은 기계에 \"연결되는\" 쪽이라서 수동의 뜻인 과거분사 {{connected}}(원형 connect 연결하다)가 맞아요.",
     "The boy [stand / standing] by the door is my brother.",
-    "소년이 문 옆에 \"서 있는\" 쪽이라서 능동의 뜻인 현재분사 {{standing}}(원형 stand 서다)이 맞다.",
+    "소년이 문 옆에 \"서 있는\" 쪽이라서 능동의 뜻인 현재분사 {{standing}}(원형 stand 서다)이 맞아요.",
     "A. 기계에 연결된 전선은 길다.  B. 문 옆에 서 있는 소년은 내 남동생이다."
    ],
    [
     "and로 이어진 말은 같은 모양으로 맞춘다",
     "{{and}}로 연결된 말들은 문법 모양이 같아야 해요. 전치사 뒤에 동명사가 나오면 and 뒤도 {{동명사}}예요.",
     "She is good at [draw / drawing] and singing.",
-    "전치사 at 뒤라서 동명사가 와야 하고, and 뒤 singing(원형 sing 노래하다)과 모양이 같은 {{drawing}}(원형 draw 그리다)이 맞다.",
+    "전치사 at 뒤라서 동명사가 와야 하고, and 뒤 singing(원형 sing 노래하다)과 모양이 같은 {{drawing}}(원형 draw 그리다)이 맞아요.",
     "She likes to [draw / drawing] and sing.",
-    "to 뒤는 동사원형이고, and 뒤 sing과 모양이 같은 {{draw}}가 맞다.",
+    "to 뒤는 동사원형이고, and 뒤 sing과 모양이 같은 {{draw}}가 맞아요.",
     "A. 그녀는 그림 그리기와 노래하기를 잘한다.  B. 그녀는 그림을 그리고 노래하는 것을 좋아한다."
    ]
   ],
@@ -101,18 +101,18 @@
     "what은 앞에 꾸며 줄 명사가 없을 때만 쓴다",
     "{{what}}은 \"~하는 것\"이라는 뜻으로, 그 안에 선행사(앞의 명사)가 이미 들어 있어요. 그래서 앞에 꾸며 줄 명사가 있으면 {{which / that}}을 써야 해요.",
     "This is the book [what / which] I bought yesterday.",
-    "앞에 선행사 book(책)이 있으니 {{which}}가 맞다. (원형 buy 사다)",
+    "앞에 선행사 book(책)이 있으니 {{which}}가 맞아요. (원형 buy 사다)",
     "This is [what / which] I bought yesterday.",
-    "앞에 꾸밀 명사가 없고 \"내가 산 것\"이라는 뜻이니 {{what}}이 맞다.",
+    "앞에 꾸밀 명사가 없고 \"내가 산 것\"이라는 뜻이니 {{what}}이 맞아요.",
     "A. 이것은 내가 어제 산 책이다.  B. 이것은 내가 어제 산 것이다."
    ],
    [
     "whose 뒤에는 명사가 바로 온다",
     "{{whose}}는 \"그것의\"라는 뜻이라서 뒤에 {{명사}}가 바로 붙어요. 그 다음에 동사가 와요.",
     "I met a girl [whose / who] father is a pilot.",
-    "girl의 아버지니까 소유의 뜻이라서 {{whose}} + 명사 father가 맞다.",
+    "girl의 아버지니까 소유의 뜻이라서 {{whose}} + 명사 father가 맞아요.",
     "I met a girl [whose / who] is a pilot.",
-    "뒤에 바로 동사 is가 와서 소유의 뜻이 아니라 주어 역할이니 {{who}}가 맞다.",
+    "뒤에 바로 동사 is가 와서 소유의 뜻이 아니라 주어 역할이니 {{who}}가 맞아요.",
     "A. 나는 아버지가 조종사인 소녀를 만났다.  B. 나는 조종사인 소녀를 만났다."
    ]
   ],
@@ -196,9 +196,9 @@
     "동사는 진짜 주어에 맞춘다",
     "동사의 단수/복수는 {{진짜 주어}}를 보고 정해요. around ~, on ~, of ~ 같은 {{전치사구}}는 주어를 꾸미는 말일 뿐 주어가 아니에요.",
     "The skin around her eyes [is / are] soft.",
-    "주어는 The skin(단수)라서 {{is}}가 맞다. eyes에 끌려 are를 고르면 틀린다.",
+    "주어는 The skin(단수)라서 {{is}}가 맞아요. eyes에 끌려 are를 고르면 틀려요.",
     "The boxes on the table [is / are] heavy.",
-    "주어는 The boxes(복수)라서 {{are}}가 맞다. table에 끌려 is를 고르면 틀린다.",
+    "주어는 The boxes(복수)라서 {{are}}가 맞아요. table에 끌려 is를 고르면 틀려요.",
     "A. 그녀의 눈 주변의 피부는 부드럽다.  B. 탁자 위의 상자들은 무겁다."
    ]
   ],
@@ -281,18 +281,18 @@
     "분사구문의 모양은 주어가 행동하는지 당하는지로 정한다",
     "분사구문은 \"접속사 + 주어\"를 줄인 말이에요. 문장의 주어가 그 행동을 직접 \"하면\" {{-ing}}, \"당하면\" {{p.p.}}예요. 바로 뒤에 목적어(명사)가 이어지면 능동이라서 -ing가 돼요.",
     "[Seeing / Seen] the teacher, the students stood up.",
-    "학생들이 선생님을 \"보는\" 쪽이고 뒤에 목적어 the teacher가 이어지니 {{Seeing}}(원형 see 보다)이 맞다.",
+    "학생들이 선생님을 \"보는\" 쪽이고 뒤에 목적어 the teacher가 이어지니 {{Seeing}}(원형 see 보다)이 맞아요.",
     "[Seeing / Seen] from the sky, the island looks like a heart.",
-    "섬은 하늘에서 \"보여지는\" 쪽이라서 {{Seen}}이 맞다.",
+    "섬은 하늘에서 \"보여지는\" 쪽이라서 {{Seen}}이 맞아요.",
     "A. 선생님을 보고, 학생들이 일어섰다.  B. 하늘에서 보면, 그 섬은 하트처럼 보인다."
    ],
    [
     "구동사에서 목적어가 대명사이면 가운데에 둔다",
     "look up(찾아보다) 같은 구동사의 목적어가 {{대명사}}이면 {{look it up}}처럼 동사와 부사 사이에 와요.",
     "Please [look up it / look it up] in the dictionary.",
-    "목적어가 대명사 it이라서 {{look it up}}이 맞다.",
+    "목적어가 대명사 it이라서 {{look it up}}이 맞아요.",
     "Please [look up the word / look the word up] in the dictionary.",
-    "목적어가 일반 명사이면 {{look up the word}}와 {{look the word up}} 둘 다 가능하다.",
+    "목적어가 일반 명사이면 {{look up the word}}와 {{look the word up}} 둘 다 가능해요.",
     "A. 그것을 사전에서 찾아보세요.  B. 그 단어를 사전에서 찾아보세요."
    ]
   ],
@@ -375,9 +375,9 @@
     "주어 뒤에는 시제가 있는 진짜 동사가 필요하다",
     "{{-ing(setting)}}는 혼자서 문장의 동사가 될 수 없어요. 주어가 아무리 길어도 {{시제 있는 동사}}가 하나 있어야 해요. 또 A, B, and C처럼 주어가 여러 개면 {{복수 동사}}를 써요.",
     "His kindness and his smile [make / making] everyone happy.",
-    "문장에 동사가 없고 주어가 둘(kindness, smile)이라서 복수 동사 {{make}}(원형 make 만들다)가 맞다.",
+    "문장에 동사가 없고 주어가 둘(kindness, smile)이라서 복수 동사 {{make}}(원형 make 만들다)가 맞아요.",
     "There are many people [make / making] others happy.",
-    "are가 이미 동사라서 뒤는 people을 꾸미는 말이니 {{making}}이 맞다.",
+    "are가 이미 동사라서 뒤는 people을 꾸미는 말이니 {{making}}이 맞아요.",
     "A. 그의 친절함과 미소는 모두를 행복하게 만든다.  B. 다른 사람들을 행복하게 만드는 사람들이 많다."
    ]
   ],
@@ -460,9 +460,9 @@
     "관계사 뒤가 완전한 문장이면 전치사가 필요하다",
     "{{which}} 뒤에는 주어나 목적어가 {{빠진}} 문장이, {{전치사 + which}} 뒤에는 {{완전한}} 문장이 와요.",
     "This is the room [which / in which] I study.",
-    "I study는 \"그 방에서 공부한다\"로 완전하니 {{in which}}가 맞다. (원형 study 공부하다)",
+    "I study는 \"그 방에서 공부한다\"로 완전하니 {{in which}}가 맞아요. (원형 study 공부하다)",
     "This is the room [which / in which] I cleaned.",
-    "cleaned의 목적어가 빠져 있으니 {{which}}가 맞다. (원형 clean 청소하다)",
+    "cleaned의 목적어가 빠져 있으니 {{which}}가 맞아요. (원형 clean 청소하다)",
     "A. 이곳은 내가 공부하는 방이다.  B. 이곳은 내가 청소한 방이다."
    ]
   ],
@@ -545,9 +545,9 @@
     "동사가 이미 있는데 동작을 덧붙이면 -ing를 쓴다",
     "쉼표 뒤에서 접속사 없이 동시에 일어나는 일을 덧붙일 때는 동사를 또 쓰지 않고 {{-ing}}로 바꿔요. \"~하면서\"라는 뜻이에요.",
     "He sat on the sofa, [watch / watching] TV.",
-    "이미 sat(원형 sit 앉다)가 동사라서 덧붙이는 동작은 {{watching}}(원형 watch 보다)이 맞다.",
+    "이미 sat(원형 sit 앉다)가 동사라서 덧붙이는 동작은 {{watching}}(원형 watch 보다)이 맞아요.",
     "He sat on the sofa and [watch / watched] TV.",
-    "and로 이어지면 앞 동사 sat과 시제를 맞춘 {{watched}}가 맞다.",
+    "and로 이어지면 앞 동사 sat과 시제를 맞춘 {{watched}}가 맞아요.",
     "A. 그는 TV를 보면서 소파에 앉아 있었다.  B. 그는 소파에 앉아서 TV를 보았다."
    ]
   ],
@@ -630,9 +630,9 @@
     "p.p.만 있으면 동사가 되지 못한다",
     "\"~받는다, ~된다\"는 {{be + p.p.}}예요. p.p.만 쓰면 동사 역할을 못 해요. 주어가 그 일을 \"하는지\" \"당하는지\"를 먼저 확인해요.",
     "The workers [paid / are paid] every Friday.",
-    "노동자들은 급여를 \"받는\" 쪽이라서 수동태 {{are paid}}(원형 pay 지급하다)가 맞다.",
+    "노동자들은 급여를 \"받는\" 쪽이라서 수동태 {{are paid}}(원형 pay 지급하다)가 맞아요.",
     "The boss [paid / is paid] the workers every Friday.",
-    "사장이 급여를 \"지급하는\" 쪽이라서 능동 {{paid}}가 맞다.",
+    "사장이 급여를 \"지급하는\" 쪽이라서 능동 {{paid}}가 맞아요.",
     "A. 노동자들은 매주 금요일에 급여를 받는다.  B. 사장은 매주 금요일에 노동자들에게 급여를 지급한다."
    ]
   ],
@@ -715,9 +715,9 @@
     "긴 주어 뒤에는 시제 있는 동사가 필요하다",
     "anyone who has spent time ...처럼 주어에 꾸미는 말이 길어도 마지막에는 {{시제 있는 진짜 동사}}가 와야 해요. {{-ing}}는 혼자서 동사가 될 수 없어요.",
     "Anyone who has a pet [knows / knowing] how much fun it is.",
-    "주어 Anyone(단수)에 맞는 본동사가 필요하니 {{knows}}(원형 know 알다)가 맞다.",
+    "주어 Anyone(단수)에 맞는 본동사가 필요하니 {{knows}}(원형 know 알다)가 맞아요.",
     "The student [knows / knowing] the answer raised his hand.",
-    "raised(원형 raise 들다)가 이미 동사라서 앞은 student를 꾸미는 {{knowing}}이 맞다.",
+    "raised(원형 raise 들다)가 이미 동사라서 앞은 student를 꾸미는 {{knowing}}이 맞아요.",
     "A. 반려동물이 있는 사람은 그것이 얼마나 즐거운지 안다.  B. 정답을 아는 학생이 손을 들었다."
    ]
   ],
@@ -801,27 +801,27 @@
     "관계사 뒤가 완전하면 전치사 + which",
     "관계사 뒤 문장이 {{완전}}하면 {{전치사 + which}}, 주어나 목적어가 {{빠졌}}으면 which예요.",
     "This is the key [which / by which] I opened the door.",
-    "I opened the door는 완전한 문장이라서 {{by which}}가 맞다. (원형 open 열다)",
+    "I opened the door는 완전한 문장이라서 {{by which}}가 맞아요. (원형 open 열다)",
     "This is the key [which / by which] opened the door.",
-    "opened 앞에 주어가 없으니 주격 {{which}}가 맞다.",
+    "opened 앞에 주어가 없으니 주격 {{which}}가 맞아요.",
     "A. 이것은 내가 문을 여는 데 쓴 열쇠이다.  B. 이것은 문을 연 열쇠이다."
    ],
    [
     "(B) 주어를 찾아 동사의 모양을 정한다",
     "문장에 동사가 하나도 없으면 -ing는 안 되고, 주어에 맞는 {{동사}}가 필요해요. 복수 주어에는 -s 없는 동사예요. be동사 뒤라면 -ing(진행형)이에요.",
     "The students, or young learners, [make / making] many friends.",
-    "문장에 동사가 없고 주어가 복수라서 {{make}}(원형 make 만들다)가 맞다.",
+    "문장에 동사가 없고 주어가 복수라서 {{make}}(원형 make 만들다)가 맞아요.",
     "Students are [make / making] friends in class.",
-    "be동사 are 뒤라서 진행형 {{making}}이 맞다.",
+    "be동사 are 뒤라서 진행형 {{making}}이 맞아요.",
     "A. 학생들, 즉 어린 학습자들은 많은 친구를 사귄다.  B. 학생들은 수업에서 친구를 사귀고 있다."
    ],
    [
     "(C) 대명사는 가리키는 말의 수를 따른다",
     "대명사는 앞에서 가리키는 말이 {{단수}}이면 it, {{복수}}이면 them이에요.",
     "I learned a new word and used [it / them] today.",
-    "가리키는 말이 단수 a new word라서 {{it}}이 맞다.",
+    "가리키는 말이 단수 a new word라서 {{it}}이 맞아요.",
     "I learned new words and used [it / them] today.",
-    "가리키는 말이 복수 new words라서 {{them}}이 맞다.",
+    "가리키는 말이 복수 new words라서 {{them}}이 맞아요.",
     "A. 나는 새 단어를 하나 배워서 오늘 그것을 썼다.  B. 나는 새 단어들을 배워서 오늘 그것들을 썼다."
    ]
   ],
@@ -942,18 +942,18 @@
     "that 뒤는 완전한 문장, what 뒤는 빠진 문장",
     "{{that}} 뒤에는 주어·목적어가 다 있는 {{완전한}} 문장이, {{what}} 뒤에는 주어나 목적어가 {{빠진}} 문장이 와요.",
     "It is clear [that / what] he is honest.",
-    "he is honest는 완전한 문장이라서 {{that}}이 맞다.",
+    "he is honest는 완전한 문장이라서 {{that}}이 맞아요.",
     "I know [that / what] he wants.",
-    "wants의 목적어가 빠져 있으니 {{what}}(~하는 것)이 맞다.",
+    "wants의 목적어가 빠져 있으니 {{what}}(~하는 것)이 맞아요.",
     "A. 그가 정직하다는 것은 분명하다.  B. 나는 그가 원하는 것을 안다."
    ],
    [
     "명사 뒤에서 꾸미는 -ing, to부정사, 형용사",
     "명사를 뒤에서 꾸밀 때 능동이면 {{-ing}}, \"~하는\" 형용사구는 {{eager to ~}}처럼 그대로 뒤에 붙을 수 있어요.",
     "The boy [carry / carrying] a box is my brother.",
-    "소년이 상자를 \"나르는\" 쪽이라서 {{carrying}}(원형 carry 나르다)이 맞다.",
+    "소년이 상자를 \"나르는\" 쪽이라서 {{carrying}}(원형 carry 나르다)이 맞아요.",
     "The box [carry / carried] by the boy is heavy.",
-    "상자가 \"옮겨지는\" 쪽이라서 {{carried}}가 맞다.",
+    "상자가 \"옮겨지는\" 쪽이라서 {{carried}}가 맞아요.",
     "A. 상자를 나르는 소년은 내 남동생이다.  B. 소년이 나르는 상자는 무겁다."
    ]
   ],
@@ -1036,9 +1036,9 @@
     "and 앞뒤는 같은 모양",
     "{{and}}로 이어진 말은 {{같은 문법 모양}}이어야 해요. 조동사 must 뒤의 두 동사는 모두 {{동사원형}}이에요.",
     "You must open the box and [take / taking] the card.",
-    "조동사 must 뒤 두 동사가 병렬이라서 {{take}}(원형 take 꺼내다)가 맞다.",
+    "조동사 must 뒤 두 동사가 병렬이라서 {{take}}(원형 take 꺼내다)가 맞아요.",
     "He enjoys opening the box and [take / taking] the card.",
-    "enjoys의 목적어 opening과 병렬이라서 {{taking}}이 맞다.",
+    "enjoys의 목적어 opening과 병렬이라서 {{taking}}이 맞아요.",
     "A. 너는 상자를 열고 카드를 꺼내야 한다.  B. 그는 상자를 열고 카드를 꺼내는 것을 즐긴다."
    ]
   ],
@@ -1121,9 +1121,9 @@
     "일반동사를 대신 받는 말은 do",
     "앞에 나온 {{일반동사}}를 반복하지 않고 대신 받을 때는 {{do / does / did}}를 써요. be동사는 be동사로 받아요.",
     "The machine washes clothes, and it [is / does] so quickly.",
-    "washes(원형 wash 빨다)는 일반동사라서 {{does}}(원형 do 하다)가 맞다.",
+    "washes(원형 wash 빨다)는 일반동사라서 {{does}}(원형 do 하다)가 맞아요.",
     "The machine is quiet, and the old one [is / does] too.",
-    "is quiet은 be동사 표현이라서 {{is}}가 맞다.",
+    "is quiet은 be동사 표현이라서 {{is}}가 맞아요.",
     "A. 그 기계는 옷을 빨고 빠르게 해낸다.  B. 그 기계는 조용하고 낡은 것도 그렇다."
    ]
   ],
@@ -1206,9 +1206,9 @@
     "주어 뒤에 -ing만 있으면 동사가 없는 문장이다",
     "-ing는 혼자서 문장의 동사가 될 수 없어요. 주어가 길어도 {{시제 있는 동사}}(과거형 등)가 꼭 있어야 해요.",
     "A T-shirt with a big logo [provoking / provoked] only a few people.",
-    "문장에 동사가 없어서 과거형 {{provoked}}(원형 provoke 불러일으키다)가 맞다.",
+    "문장에 동사가 없어서 과거형 {{provoked}}(원형 provoke 불러일으키다)가 맞아요.",
     "There was a T-shirt [provoking / provoked] a laugh.",
-    "was가 이미 동사라서 T-shirt를 꾸미는 {{provoking}}이 맞다.",
+    "was가 이미 동사라서 T-shirt를 꾸미는 {{provoking}}이 맞아요.",
     "A. 큰 로고가 있는 티셔츠는 몇 사람만 반응하게 했다.  B. 웃음을 불러일으키는 티셔츠가 있었다."
    ]
   ],
@@ -1291,9 +1291,9 @@
     "not only A but B는 A와 B의 모양이 같다",
     "{{not only A but (also) B}}에서 A와 B는 {{같은 문법 모양}}이어야 해요. 조동사 must 뒤에서는 둘 다 {{동사원형}}이에요.",
     "You must not only study hard but also [be / being] kind.",
-    "조동사 must 뒤라서 study와 같은 동사원형 {{be}}(원형 be ~이다)가 맞다.",
+    "조동사 must 뒤라서 study와 같은 동사원형 {{be}}(원형 be ~이다)가 맞아요.",
     "She likes not only studying hard but also [be / being] kind.",
-    "likes의 목적어 studying과 같은 모양이라서 {{being}}이 맞다.",
+    "likes의 목적어 studying과 같은 모양이라서 {{being}}이 맞아요.",
     "A. 너는 열심히 공부할 뿐만 아니라 친절해야 한다.  B. 그녀는 열심히 공부하는 것뿐만 아니라 친절한 것도 좋아한다."
    ]
   ],
@@ -1376,9 +1376,9 @@
     "대신 받는 동사는 앞 동사에 따라 정한다",
     "as ~ as 뒤 빈칸은 앞에 나온 말을 대신 받아요. {{be동사 + 형용사}}이면 {{be동사}}로, {{일반동사}}이면 {{do/does}}로 받아요.",
     "She is as tall as her brother [is / does].",
-    "앞이 is tall이라서 be동사 {{is}}가 맞다.",
+    "앞이 is tall이라서 be동사 {{is}}가 맞아요.",
     "She runs as fast as her brother [is / does].",
-    "앞이 runs(원형 run 달리다)라서 {{does}}(원형 do 하다)가 맞다.",
+    "앞이 runs(원형 run 달리다)라서 {{does}}(원형 do 하다)가 맞아요.",
     "A. 그녀는 오빠만큼 키가 크다.  B. 그녀는 오빠만큼 빠르게 달린다."
    ]
   ],
@@ -1461,27 +1461,27 @@
     "(A) 명사 뒤에서 꾸미는 분사의 모양",
     "명사를 뒤에서 꾸밀 때 그 명사가 \"~되는\" 쪽이면 {{p.p.}}, \"~하는\" 쪽이면 {{-ing}}예요.",
     "The language [speak / spoken] in Brazil is Portuguese.",
-    "언어는 \"말해지는\" 쪽이라서 {{spoken}}(원형 speak 말하다)이 맞다.",
+    "언어는 \"말해지는\" 쪽이라서 {{spoken}}(원형 speak 말하다)이 맞아요.",
     "The people [speaking / spoken] Portuguese live in Brazil.",
-    "사람들이 \"말하는\" 쪽이라서 {{speaking}}이 맞다.",
+    "사람들이 \"말하는\" 쪽이라서 {{speaking}}이 맞아요.",
     "A. 브라질에서 쓰이는 언어는 포르투갈어이다.  B. 포르투갈어를 말하는 사람들은 브라질에 산다."
    ],
    [
     "(B) 전치사 + which는 뒤 문장이 완전할 때",
     "관계사 뒤가 {{완전한}} 문장이면 {{전치사 + which}}, 빠진 게 있으면 which예요.",
     "It is a place [which / in which] people grow rice.",
-    "people grow rice는 완전한 문장이라서 {{in which}}가 맞다. (원형 grow 재배하다)",
+    "people grow rice는 완전한 문장이라서 {{in which}}가 맞아요. (원형 grow 재배하다)",
     "It is a place [which / in which] people love.",
-    "love의 목적어가 빠져 있으니 {{which}}가 맞다.",
+    "love의 목적어가 빠져 있으니 {{which}}가 맞아요.",
     "A. 그곳은 사람들이 쌀을 재배하는 곳이다.  B. 그곳은 사람들이 사랑하는 곳이다."
    ],
    [
     "(C) 삽입된 말을 건너뛰고 주어를 찾는다",
     "주어와 동사 사이에 who ~ 같은 {{삽입 관계절}}이 있어도 동사의 수는 {{진짜 주어}}에 맞춰요.",
     "The children of my town, who love soccer, [has / have] a team.",
-    "주어는 복수 The children이라서 {{have}}가 맞다.",
+    "주어는 복수 The children이라서 {{have}}가 맞아요.",
     "The child of my town, who loves soccer, [has / have] a team.",
-    "주어는 단수 The child라서 {{has}}가 맞다.",
+    "주어는 단수 The child라서 {{has}}가 맞아요.",
     "A. 우리 마을의 아이들은 축구를 좋아하며 팀이 있다.  B. 우리 마을의 아이는 축구를 좋아하며 팀이 있다."
    ]
   ],
@@ -1602,9 +1602,9 @@
     "명사 뒤에 동사를 또 쓸 수 없다",
     "문장에 동사(invented)가 이미 있는데 명사 뒤에 접속사나 관계사 없이 {{동사(was made)}}를 또 쓰면 틀려요. 명사를 꾸미려면 {{p.p.}}(~로 만들어진)를 써요.",
     "She bought a chair [was made / made] of wood.",
-    "bought(원형 buy 사다)가 이미 동사라서 chair를 꾸미는 {{made}}(원형 make 만들다)가 맞다.",
+    "bought(원형 buy 사다)가 이미 동사라서 chair를 꾸미는 {{made}}(원형 make 만들다)가 맞아요.",
     "She bought a chair, and it [was made / made] of wood.",
-    "and it 뒤에는 진짜 동사가 필요하니 {{was made}}가 맞다.",
+    "and it 뒤에는 진짜 동사가 필요하니 {{was made}}가 맞아요.",
     "A. 그녀는 나무로 만든 의자를 샀다.  B. 그녀는 의자를 샀고, 그것은 나무로 만들어졌다."
    ]
   ],
@@ -1687,9 +1687,9 @@
     "others 같은 대명사도 수를 따진다",
     "{{others}}는 \"다른 것들\"이라는 복수이고 {{another}}는 단수예요. such as ~ 같은 삽입구는 건너뛰고 진짜 주어를 찾아요.",
     "Some foods are healthy, but others, such as candy, [is / are] not.",
-    "주어 others는 복수라서 {{are}}가 맞다.",
+    "주어 others는 복수라서 {{are}}가 맞아요.",
     "Some food is healthy, but another, such as candy, [is / are] not.",
-    "주어 another는 단수라서 {{is}}가 맞다.",
+    "주어 another는 단수라서 {{is}}가 맞아요.",
     "A. 어떤 음식은 건강에 좋지만 사탕 같은 다른 것들은 그렇지 않다.  B. 어떤 음식은 건강에 좋지만 사탕 같은 또 다른 것은 그렇지 않다."
    ]
   ],
@@ -1698,7 +1698,7 @@
     "①",
     "made",
     "만들어진",
-    "{{recommendations made to athletes}}(운동선수들에게 이루어진 권고): 과거분사가 명사를 뒤에서 꾸며요. (원형 make 하다)",
+    "{{recommendations made to athletes}}(운동선수들에게 이루어진 권고): 과거분사가 명사를 뒤에서 꾸며요. (원형 make 만들다)",
     false
    ],
    [
@@ -1725,8 +1725,8 @@
    [
     "⑤",
     "has",
-    "가지고 있다(단수형)",
-    "{{others, such as ..., has stood the test of time}}({{~ 같은 다른 관행은 세월의 검증을 견뎌냈다}}): 주어 others가 복수라서 {{복수 동사 have}}로 고쳐야 해요. (원형 stand 견디다)",
+    "~해 왔다 (has stood = 견뎌냈다)",
+    "{{others, such as ..., has stood the test of time}}({{~ 같은 다른 관행은 세월의 검증을 견뎌냈다}}): 주어 others가 복수라서 {{복수 동사 have}}(원형 have 가지다)로 고쳐야 해요. (원형 stand 견디다)",
     true
    ]
   ],
@@ -1772,27 +1772,27 @@
     "(A) 동명사구 주어는 단수 취급",
     "동명사(-ing)구가 주어이면 길어도 {{단수}}로 보고 단수 동사를 써요.",
     "Reading books [make / makes] me calm.",
-    "주어 Reading books는 동명사구라서 단수이니 {{makes}}(원형 make 만들다)가 맞다.",
+    "주어 Reading books는 동명사구라서 단수이니 {{makes}}(원형 make 만들다)가 맞아요.",
     "Books [make / makes] me calm.",
-    "주어 Books는 복수라서 {{make}}가 맞다.",
+    "주어 Books는 복수라서 {{make}}가 맞아요.",
     "A. 책을 읽는 것은 나를 차분하게 만든다.  B. 책들은 나를 차분하게 만든다."
    ],
    [
     "(B) what 뒤는 빠진 문장, that 뒤는 완전한 문장",
     "{{what}} 뒤에는 주어나 목적어가 {{빠진}} 문장이, {{that}} 뒤에는 {{완전한}} 문장이 와요.",
     "Please tell me [what / that] you hear.",
-    "hear의 목적어가 빠져 있으니 {{what}}(~하는 것)이 맞다. (원형 hear 듣다)",
+    "hear의 목적어가 빠져 있으니 {{what}}(~하는 것)이 맞아요. (원형 hear 듣다)",
     "It is true [what / that] you can hear it.",
-    "you can hear it은 완전한 문장이라서 {{that}}이 맞다.",
+    "you can hear it은 완전한 문장이라서 {{that}}이 맞아요.",
     "A. 네가 듣는 것을 내게 말해 줘.  B. 네가 그것을 들을 수 있다는 것은 사실이다."
    ],
    [
     "(C) 감정을 일으키면 -ing, 느끼면 -ed",
     "사람이나 사물이 감정을 \"일으키면\" {{-ing}}, 감정을 \"느끼면\" {{-ed}}예요.",
     "The movie is [interesting / interested].",
-    "영화는 흥미를 \"일으키는\" 쪽이라서 {{interesting}}(원형 interest 흥미를 일으키다)이 맞다.",
+    "영화는 흥미를 \"일으키는\" 쪽이라서 {{interesting}}(원형 interest 흥미를 일으키다)이 맞아요.",
     "I am [interesting / interested] in the movie.",
-    "내가 흥미를 \"느끼는\" 쪽이라서 {{interested}}가 맞다.",
+    "내가 흥미를 \"느끼는\" 쪽이라서 {{interested}}가 맞아요.",
     "A. 그 영화는 흥미롭다.  B. 나는 그 영화에 관심이 있다."
    ]
   ],

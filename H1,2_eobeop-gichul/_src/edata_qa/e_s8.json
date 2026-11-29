@@ -455,7 +455,7 @@
     "가주어 it은 to부정사를 대신한다",
     "긴 to부정사 주어는 뒤로 보내고 {{it}}을 먼저 써요.",
     "[It / That] is fun to play soccer.",
-    "\"축구하는 것은 재미있다\"의 가주어라서 {{It}}이 맞다. (원형 play 하다, 놀다)",
+    "\"축구하는 것은 재미있다\"의 가주어라서 {{It}}이 맞다. (원형 play 경기하다)",
     "The fact [it / that] he is kind is clear.",
     "\"사실\"의 내용을 설명하는 동격 절이라 {{that}}이 맞다.",
     "A. 축구하는 것은 재미있다.  B. 그가 친절하다는 사실은 분명하다."
@@ -503,7 +503,7 @@
     "requires that + 주어 + 동사원형",
     "require(요구하다), suggest(제안하다) 뒤 that절은 {{동사원형}}을 써요.",
     "He suggested that she go home.",
-    "그는 그녀가 집에 가라고 제안했다. (원형 suggest 제안하다)"
+    "그는 그녀가 집에 가라고 제안했다. (원형 suggest 제안하다, go 가다)"
    ],
    [
     "병렬 구조",
@@ -645,430 +645,430 @@
   ]
  },
  "2025_3월_고2_서울교육청_29": {
-  "point": "선행사가 있는 관계대명사는 that/which (what 사용 불가)",
+  "point": "긴 꾸밈말 뒤에서도 복수 주어에는 복수 동사 (does를 do로)",
   "strat": [
    [
-    "앞에 꾸밀 명사가 있으면 that, 없으면 what",
-    "관계대명사는 {{앞에 선행사(꾸밀 명사)}}가 있으면 that/which, 선행사 없이 \"~하는 것\"이면 what을 써요.",
-    "This is the book [that / what] I read.",
-    "앞에 the book이 있으니 {{that}}이 맞다. (원형 read 읽다)",
-    "This is [that / what] I read.",
-    "앞에 꾸밀 명사가 없으니 {{what}}이 맞다. (원형 read 읽다)",
-    "A. 이것이 내가 읽은 책이다.  B. 이것이 내가 읽은 것이다."
+    "긴 꾸밈말에 가려진 진짜 주어 찾기",
+    "동사의 수는 바로 앞 명사가 아니라 {{진짜 주어}}에 맞춰요. 주어와 동사 사이에 끼어든 꾸밈말은 잠깐 지워 보세요.",
+    "The rituals around the table [does / do] not depend on taste.",
+    "진짜 주어가 rituals(의식들)로 {{복수}}라서 {{do}}가 맞다. (원형 do 하다, depend 달려 있다)",
+    "The ritual around the table [does / do] not depend on taste.",
+    "주어가 ritual(의식 하나)로 {{단수}}라서 {{does}}가 맞다. (원형 do 하다, depend 달려 있다)",
+    "A. 식탁을 둘러싼 의식들은 맛에 달려 있지 않다.  B. 식탁을 둘러싼 의식은 맛에 달려 있지 않다."
    ],
    [
-    "동명사 주어는 단수 취급",
-    "-ing로 시작한 주어(bouncing a ball)는 {{단수}}라서 3인칭 단수 동사를 써요.",
-    "Bouncing a ball [helps / help] her relax.",
-    "공을 튀기는 일이라는 단수 주어라 {{helps}}가 맞다. (원형 help 돕다)",
-    "Balls [help / helps] her relax.",
-    "balls는 복수 주어라 {{help}}가 맞다.",
-    "A. 공을 튀기는 것은 그녀가 긴장을 풀게 돕는다.  B. 공들은 그녀가 긴장을 풀게 돕는다."
+    "A and B 주어는 복수",
+    "{{A and B}}처럼 and로 이은 주어는 둘이라서 {{복수}} 취급해요. 동사도 복수로 써요.",
+    "Ceremonies and rituals [does / do] not depend on taste.",
+    "ceremonies and rituals는 and로 이은 둘이라 {{do}}가 맞다. (원형 do 하다)",
+    "Every ritual [does / do] not depend on taste.",
+    "every 뒤에는 단수 명사가 오므로 {{does}}가 맞다. (원형 do 하다)",
+    "A. 의례와 의식은 맛에 달려 있지 않다.  B. 모든 의식은 맛에 달려 있지 않다."
    ],
    [
-    "명사 뒤 분사는 능동/수동을 가린다",
-    "명사가 \"~하는\" 쪽이면 -ing, \"~되는/~에 근거한\" 쪽이면 {{p.p.}}예요.",
-    "The movie [based / basing] on a true story is great.",
-    "영화는 이야기에 근거한 쪽이라 {{based}}가 맞다. (원형 base 근거를 두다)",
-    "I like movies [telling / told] true stories.",
-    "영화가 이야기를 말해 주는 쪽이라 {{telling}}이 맞다. (원형 tell 말해 주다)",
-    "A. 실화에 근거한 영화는 훌륭하다.  B. 나는 실화를 들려주는 영화를 좋아한다."
+    "콤마 사이 설명은 건너뛰기",
+    "콤마 사이에 들어간 설명은 주어를 풀어 쓴 {{덧붙임}}이에요. 동사의 수를 정할 때는 건너뛰고 진짜 주어만 봐요.",
+    "My friends, the kids next door, [is / are] kind.",
+    "진짜 주어가 friends로 복수라서 {{are}}가 맞다. (원형 be 이다)",
+    "My friend, the kid next door, [is / are] kind.",
+    "진짜 주어가 friend로 단수라서 {{is}}가 맞다. (원형 be 이다)",
+    "A. 이웃집 아이들인 내 친구들은 친절하다.  B. 이웃집 아이인 내 친구는 친절하다."
    ]
   ],
   "opts": [
    [
     "①",
-    "supplies",
-    "제공한다",
-    "{{bouncing a ball ... supplies the server with information}}: 동명사 주어는 단수라 supplies예요. (원형 supply 제공하다)",
-    false
-   ],
-   [
-    "②",
-    "properly",
-    "적절하게",
-    "{{properly prepare}}: 부사 properly가 동사 prepare를 꾸며요. (원형 prepare 준비하다)",
-    false
-   ],
-   [
-    "③",
-    "based",
-    "근거한",
-    "{{their preparations based on those evaluations}}: preparations(준비 상태)는 평가에 {{근거를 두게 되는 쪽}}이라 과거분사예요. (원형 base 근거를 두다)",
-    false
-   ],
-   [
-    "④",
-    "what",
-    "~하는 것",
-    "{{internal influences ④what can affect performance}}에서 앞에 influences(영향들)라는 {{선행사}}가 있어서 what을 쓸 수 없어요. 주격 관계대명사 {{that}}으로 고쳐야 해요. (원형 affect 영향을 미치다)",
-    true
-   ],
-   [
-    "⑤",
-    "to achieve",
-    "달성하기 위해",
-    "{{adjust ... to achieve proper performance}}: \"달성하기 위해\"라는 목적의 to부정사예요. (원형 achieve 달성하다)",
-    false
-   ]
-  ],
-  "more": [
-   [
-    "목적의 to부정사",
-    "to + 동사원형이 \"~하기 위해\"라는 뜻으로 쓰일 수 있어요.",
-    "We train to win.",
-    "우리는 이기기 위해 훈련한다. (원형 train 훈련하다)"
-   ],
-   [
-    "and로 이은 동사 병렬",
-    "adjust and fine-tune처럼 and 앞뒤는 같은 동사 모양이에요.",
-    "Athletes adjust and improve.",
-    "선수들은 조정하고 향상시킨다. (원형 improve 향상시키다)"
-   ]
-  ],
-  "pred": [
-   {
-    "en": "Routines enable athletes to evaluate competition conditions.",
-    "ko": "루틴은 운동선수가 경기 조건을 평가할 수 있게 한다.",
-    "pts": [
-     "{{enable + 목적어 + to V}}: \"~할 수 있게 하다\"예요. (원형 enable 가능하게 하다)"
-    ],
-    "q": "Routines ①enable athletes ②evaluate competition ③conditions.",
-    "ans": "②",
-    "kind": "fix",
-    "exp": "② evaluate를 to evaluate로 고쳐야 해요. enable 뒤 목적격 보어는 {{to부정사}}예요."
-   },
-   {
-    "en": "This adaptation can involve adjustment to the conditions, rivals, or internal influences that can affect performance.",
-    "ko": "이 적응은 조건, 경쟁자, 또는 수행에 영향을 미칠 수 있는 내적 영향에 대한 조정을 포함할 수 있다.",
-    "pts": [
-     "{{influences that}}: 선행사가 있으니 that을 써요. (원형 affect 영향을 미치다)"
-    ],
-    "q": "... internal influences [that / what] can affect performance.",
-    "ans": "that",
-    "kind": "choose",
-    "exp": "앞에 influences(영향들)라는 {{선행사}}가 있으니 that이 맞아요."
-   }
-  ]
- },
- "2025_6월_고2_부산교육청_29": {
-  "point": "한 문장에 동사가 필요하다 (experts have ... and are not)",
-  "strat": [
-   [
-    "주어 뒤에는 진짜 동사가 필요하다",
-    "문장의 주어 뒤에는 {{시제가 있는 동사}}가 있어야 해요. -ing만 쓰면 동사가 없는 문장이에요.",
-    "Experts [have / having] deep knowledge.",
-    "주어 Experts 뒤에 동사가 필요해서 {{have}}가 맞다. (원형 have 가지다)",
-    "The experts [having / have] deep knowledge are wise.",
-    "주어를 꾸미는 말은 {{having}}이고 진짜 동사는 are예요. (원형 have 가지다)",
-    "A. 전문가들은 깊은 지식을 가지고 있다.  B. 깊은 지식을 가진 전문가들은 현명하다."
-   ],
-   [
-    "and 앞뒤 동사는 같은 모양",
-    "and로 이어진 동사는 {{같은 형태(시제)}}여야 해요. have ... and are처럼요.",
-    "She sings well and [dances / dance] too.",
-    "sings와 같은 3인칭 단수 {{dances}}가 맞다. (원형 dance 춤추다)",
-    "They sing well and [dance / dances] too.",
-    "주어가 복수라 {{dance}}가 맞다. (원형 dance 춤추다)",
-    "A. 그녀는 노래를 잘하고 춤도 춘다.  B. 그들은 노래를 잘하고 춤도 춘다."
-   ],
-   [
-    "mean과 insight into 뒤의 that, what",
-    "mean 뒤 그 내용은 {{that + 완전한 문장}}이에요. 전치사 뒤 \"~하는 것\"은 what이에요.",
-    "Having expertise means [that / what] knowledge is organized.",
-    "knowledge is organized는 완전한 문장이라 {{that}}이 맞다. (원형 organize 정리하다)",
-    "Think about [what / that] it means to be kind.",
-    "means의 주어가 it이고 \"무엇을\"이 빠져 있어 {{what}}이 맞다. (원형 mean 의미하다)",
-    "A. 전문 지식을 가진다는 것은 지식이 정리되어 있다는 뜻이다.  B. 친절하다는 것이 무슨 뜻인지 생각해 보라."
-   ]
-  ],
-  "opts": [
-   [
-    "①",
-    "what",
-    "~하는 것",
-    "{{insight into what it means to have deep and flexible understanding}}: 전치사 into 뒤 명사절 what이에요. (원형 mean 의미하다)",
-    false
-   ],
-   [
-    "②",
-    "exceptionally",
-    "유난히",
-    "{{exceptionally smart}}: 부사가 형용사 smart를 꾸며요.",
-    false
-   ],
-   [
-    "③",
-    "having",
-    "가지고 있는",
-    "주어 experts 뒤에 -ing만 있어 {{동사가 없어요}}. {{experts have ... and are not}}처럼 {{have}}로 고쳐야 해요. (원형 have 가지다)",
-    true
-   ],
-   [
-    "④",
     "that",
     "~라는 것",
-    "{{means that knowledge is organized}}: mean(원형 mean 의미하다) 뒤 {{that절}}이라 맞아요.",
-    false
-   ],
-   [
-    "⑤",
-    "facilitates",
-    "촉진한다",
-    "{{allows ... and facilitates}}: allows와 병렬이라 단수 동사 facilitates가 맞아요. (원형 facilitate 촉진하다)",
-    false
-   ]
-  ],
-  "more": [
-   [
-    "not just A (but also) B",
-    "not just는 \"단지 ~만이 아닌\"이라는 뜻이에요.",
-    "He is not just smart but kind.",
-    "그는 단지 똑똑할 뿐 아니라 친절하다."
-   ],
-   [
-    "such as로 예 들기",
-    "such as + 예시 명사로 예를 보여 줘요.",
-    "Sports such as chess and tennis need practice.",
-    "체스와 테니스 같은 것들은 연습이 필요하다."
-   ]
-  ],
-  "pred": [
-   {
-    "en": "They are not just good thinkers or people who are exceptionally smart.",
-    "ko": "그들은 단지 생각을 잘하는 사람이거나 유난히 똑똑한 사람들만이 아니다.",
-    "pts": [
-     "{{exceptionally}}: 부사가 형용사를 꾸며요."
-    ],
-    "q": "They are not just ①good thinkers or people who ②are ③exceptional smart.",
-    "ans": "③",
-    "kind": "fix",
-    "exp": "③ exceptional을 exceptionally로 고쳐야 해요. 형용사 smart를 꾸미는 {{부사}}가 필요해요."
-   },
-   {
-    "en": "Experts in a particular domain are people who have deep, richly interconnected ideas.",
-    "ko": "특정 분야의 전문가들은 깊고 풍부하게 연결된 생각들을 가진 사람들이다.",
-    "pts": [
-     "{{people who have}}: 선행사 people이 복수라서 have예요. (원형 have 가지다)"
-    ],
-    "q": "Experts are people who [have / has] deep ideas.",
-    "ans": "have",
-    "kind": "choose",
-    "exp": "선행사 people이 복수라서 have가 맞아요."
-   }
-  ]
- },
- "2025_9월_고2_인천교육청_29": {
-  "point": "if 뒤 생략된 \"they are\"와 분사의 수동 (If put into an enclosure)",
-  "strat": [
-   [
-    "if 뒤에 남은 분사는 당하면 p.p.",
-    "if, when 뒤 분사의 생략된 주어가 {{당하는 쪽이면 p.p.}}, 하는 쪽이면 -ing예요.",
-    "If [used / using] daily, this cream works well.",
-    "크림이 사용되는 쪽이라 {{used}}가 맞다. (원형 use 사용하다)",
-    "If [used / using] this cream, you will look young.",
-    "you가 크림을 사용하는 쪽이라 {{using}}이 맞다. (원형 use 사용하다)",
-    "A. 매일 사용되면 이 크림은 효과가 좋다.  B. 이 크림을 사용하면 젊어 보일 것이다."
-   ],
-   [
-    "복수 주어에는 복수 동사",
-    "주어가 복수면 동사도 {{복수형}}(s가 안 붙은 모양)이에요.",
-    "These animals [live / lives] in herds.",
-    "복수 주어라 {{live}}가 맞다. (원형 live 살다)",
-    "This animal [lives / live] alone.",
-    "단수 주어라 {{lives}}가 맞다. (원형 live 살다)",
-    "A. 이 동물들은 무리를 지어 산다.  B. 이 동물은 혼자 산다."
-   ],
-   [
-    "쉼표 뒤 which는 앞 말을 설명한다",
-    "쉼표 뒤 관계대명사는 앞에 나온 말을 덧붙여 설명해요. 사람이면 who, 사물·동물이면 {{which}}예요.",
-    "I met Tom, [who / which] is my friend.",
-    "사람 Tom을 설명하니 {{who}}가 맞다. (원형 meet 만나다)",
-    "I have a dog, [which / who] is cute.",
-    "동물 dog를 설명하니 {{which}}가 맞다. (원형 have 가지다)",
-    "A. 나는 내 친구인 Tom을 만났다.  B. 나는 귀여운 개를 키운다."
-   ]
-  ],
-  "opts": [
-   [
-    "①",
-    "stand",
-    "맞서다",
-    "{{species ... seek ..., stand ..., and don’t run}}: 복수 주어에 맞춘 동사가 병렬이에요. (원형 stand 서다)",
+    "{{I suspect ①that most people view flavor ...}}(나는 대부분의 사람들이 맛을 ...로 여긴다고 생각한다): suspect(생각하다)의 목적어가 되는 절을 이끄는 {{접속사 that}}이에요. 뒤에 완전한 문장이 와요. (원형 suspect 생각하다)",
     false
    ],
    [
     "②",
-    "putting",
-    "넣는",
-    "{{If putting into an enclosure}}에서 동물은 우리에 {{\"넣어지는\" 쪽}}이에요. {{If put}}으로 고쳐야 해요. (원형 put 넣다)",
-    true
+    "assists",
+    "돕는다",
+    "{{Flavor ②assists with the narrow purpose}}(맛은 좁은 목적에 도움이 된다): 주어 Flavor가 {{단수}}라서 3인칭 단수 동사 assists가 맞아요. (원형 assist 돕다)",
+    false
    ],
    [
     "③",
     "which",
-    "그리고 그것은",
-    "{{gazelles, which for thousands of years were ...}}: gazelles를 설명하는 which예요.",
+    "그것(맛)에 대한",
+    "{{the appreciation of ③which is understood}}(그것에 대한 감상은 이해된다): of 뒤에 와서 앞의 the flavor of the food(음식의 맛)를 가리키는 {{전치사 + 관계대명사}}예요. 뒤의 is understood의 주어는 the appreciation이에요. (원형 understand 이해하다)",
     false
    ],
    [
     "④",
-    "to domesticate",
-    "길들일",
-    "{{more opportunity to domesticate}}: 명사 opportunity를 꾸미는 to부정사예요. (원형 domesticate 길들이다)",
-    false
+    "does",
+    "하다",
+    "{{the ceremonies and rituals around food, the social events ..., ④does not depend}}(음식을 둘러싼 의례와 의식, 즉 사회적 행사는 ...에 달려 있지 않다): 주어가 ceremonies and rituals로 {{복수}}라서 {{do}}로 고쳐야 해요. 가운데 낀 긴 설명에 속지 마세요. (원형 do 하다, depend 달려 있다)",
+    true
    ],
    [
     "⑤",
-    "itself",
-    "스스로를",
-    "주어 an animal이 자신에게 부딪히는 경우라 재귀대명사 itself가 맞아요. (원형 hit 부딪히다)",
+    "excessively",
+    "지나치게",
+    "{{To focus ⑤excessively on flavor}}(맛에 지나치게 집중하는 것): 동사 focus(집중하다)를 꾸미는 {{부사}}라서 excessively가 맞아요. (원형 focus 집중하다)",
     false
    ]
   ],
   "more": [
    [
-    "opportunity to V",
-    "opportunity(기회) 뒤에는 {{to + 동사원형}}으로 \"~할 기회\"를 써요.",
-    "She had a chance to travel.",
-    "그녀는 여행할 기회가 있었다. (원형 travel 여행하다)"
+    "of which (명사 + of + 관계대명사)",
+    "'the appreciation of which'는 {{'그것에 대한 감상'}}이라는 뜻이에요. which는 앞에 나온 말을 가리켜요.",
+    "I read a book, the cover of which was red.",
+    "나는 책을 읽었는데, 그 책의 표지는 빨간색이었다. (원형 read 읽다, be 이다)"
    ],
    [
-    "재귀대명사",
-    "하는 대상과 받는 대상이 같으면 {{-self}}를 써요.",
-    "The cat hit itself.",
-    "고양이는 스스로를 부딪쳤다. (원형 hit 부딪히다)"
+    "to부정사 주어는 단수",
+    "{{To + 동사원형}}이 주어이면 단수 취급이라 {{is}}를 써요. 마지막 문장 To focus ... is to miss ...도 같아요.",
+    "To read books is fun.",
+    "책을 읽는 것은 즐겁다. (원형 read 읽다)"
    ]
   ],
   "pred": [
    {
-    "en": "Other species stand their ground when threatened, and don’t run until necessary.",
-    "ko": "다른 종들은 위협을 받으면 물러서지 않고, 필요할 때까지 달리지 않는다.",
+    "en": "Flavor assists with the narrow purpose of filling the belly.",
+    "ko": "맛은 배를 채운다는 좁은 목적에 도움이 된다.",
     "pts": [
-     "{{when threatened}}: \"위협을 당할 때\"라서 과거분사예요. (원형 threaten 위협하다)"
+     "{{주어 Flavor는 단수}}라서 assists를 써요. (원형 assist 돕다)"
     ],
-    "q": "Other species stand their ground when [threatening / threatened].",
-    "ans": "threatened",
-    "kind": "choose",
-    "exp": "동물이 {{위협을 받는 쪽}}이라 {{과거분사}}가 맞아요."
+    "q": "Flavor ①assist ②with the narrow ③purpose of ④filling the belly.",
+    "ans": "①",
+    "kind": "fix",
+    "exp": "① assist를 assists로 고쳐야 해요. 주어 Flavor가 {{단수}}예요."
    },
    {
-    "en": "Naturally, the nervous species are difficult to keep in captivity.",
-    "ko": "당연히 신경질적인 종들은 사육 상태로 키우기 어렵다.",
+    "en": "The social events that supply food with its meaning do not depend on the quality of sensations.",
+    "ko": "음식에 의미를 부여하는 사회적 행사는 감각의 질에 달려 있지 않다.",
     "pts": [
-     "{{difficult to keep}}: 형용사 뒤 to부정사예요. (원형 keep 키우다)"
+     "{{events가 복수}}라서 do를 써요. that절은 events를 꾸미는 말이에요. (원형 supply 제공하다)"
     ],
-    "q": "The nervous species ①are ②difficult ③keeping in captivity.",
-    "ans": "③",
-    "kind": "fix",
-    "exp": "③ keeping을 to keep으로 고쳐야 해요. difficult 뒤에는 to부정사가 와요."
+    "q": "The social events that supply food with its meaning [does / do] not depend on the quality of sensations.",
+    "ans": "do",
+    "kind": "choose",
+    "exp": "주어 events가 {{복수}}라서 do가 맞아요. that절 안의 supply에 속지 마세요."
    }
   ]
  },
- "2025_10월_고2_경기도교육청_29": {
-  "point": "접속사 that과 관계대명사 what의 구별 (assume that)",
+ "2025_6월_고2_부산교육청_29": {
+  "point": "관계절 뒤에서도 복수 주어에는 복수 동사 (has를 have로)",
   "strat": [
    [
-    "that 뒤는 완전, what 뒤는 빠짐",
-    "that 뒤에는 {{빠진 것이 없는 완전한 문장}}이, what 뒤에는 {{빠진 부분이 있는 문장}}이 와요.",
-    "I think [that / what] he is kind.",
-    "he is kind는 완전한 문장이라 {{that}}이 맞다. (원형 think 생각하다)",
-    "[What / That] he said is true.",
-    "said의 목적어가 빠져 있어 {{What}}이 맞다. (원형 say 말하다)",
-    "A. 나는 그가 친절하다고 생각한다.  B. 그가 말한 것은 사실이다."
+    "관계절에 가려진 진짜 주어 찾기",
+    "주어와 동사 사이에 {{관계절}}(that you draw ...)이 길게 끼어 있어도, 동사는 {{진짜 주어}}에 맞춰요.",
+    "The objects that you draw [has / have] depth.",
+    "진짜 주어가 objects(사물들)로 {{복수}}라서 {{have}}가 맞다. (원형 have 가지다, draw 그리다)",
+    "The object that you draw [has / have] depth.",
+    "주어가 object(사물 하나)로 {{단수}}라서 {{has}}가 맞다. (원형 have 가지다, draw 그리다)",
+    "A. 네가 그리는 사물들은 깊이를 가진다.  B. 네가 그리는 사물은 깊이를 가진다."
    ],
    [
-    "앞 문장의 동사를 대신하는 do",
-    "앞에 나온 일반동사를 다시 쓰기 싫을 때 {{do/does/did}}로 받아요. be동사면 be동사로 받아요.",
-    "I like dogs more than my brother [does / is].",
-    "like(원형 like 좋아하다)를 대신하니 {{does}}가 맞다.",
-    "He is taller than I [am / do].",
-    "be동사를 대신하니 {{am}}이 맞다.",
-    "A. 나는 형보다 개를 더 좋아한다.  B. 그는 나보다 키가 크다."
+    "A or B 주어의 수",
+    "{{A or B}} 주어는 {{동사에 가까운 쪽}}에 수를 맞춰요. 둘 다 복수이면 당연히 복수 동사예요.",
+    "A pen or pencils [is / are] on the desk.",
+    "동사에 가까운 pencils가 복수라서 {{are}}가 맞다. (원형 be 이다)",
+    "Pencils or a pen [is / are] on the desk.",
+    "동사에 가까운 a pen이 단수라서 {{is}}가 맞다. (원형 be 이다)",
+    "A. 펜이나 연필들이 책상 위에 있다.  B. 연필들이나 펜 하나가 책상 위에 있다."
    ],
    [
-    "명사 뒤에서 꾸미는 made",
-    "\"만들어진\"은 {{과거분사 made}}로 명사를 꾸며요.",
-    "A cake [made / making] by Mom is delicious.",
-    "케이크는 만들어진 쪽이라 {{made}}가 맞다. (원형 make 만들다)",
-    "A girl [making / made] a cake is Mia.",
-    "소녀가 만드는 쪽이라 {{making}}이 맞다. (원형 make 만들다)",
-    "A. 엄마가 만든 케이크는 맛있다.  B. 케이크를 만드는 소녀는 Mia다."
+    "명령문은 동사원형으로 시작",
+    "'~해라'라고 시키는 문장은 {{동사원형}}으로 시작해요. 앞에 As you view ... 같은 부사절이 와도 똑같아요.",
+    "When you cook, [try / tries] new recipes.",
+    "명령문이라 동사원형 {{try}}가 맞다. (원형 try 시도하다, cook 요리하다)",
+    "When she cooks, she [try / tries] new recipes.",
+    "주어 she가 단수라서 {{tries}}가 맞다. (원형 try 시도하다, cook 요리하다)",
+    "A. 요리할 때는 새 요리법을 시도해 봐라.  B. 그녀는 요리할 때 새 요리법을 시도한다."
    ]
   ],
   "opts": [
    [
     "①",
-    "effectively",
-    "사실상",
-    "{{effectively conducting}}: 부사가 동사를 꾸며요. (원형 conduct 수행하다)",
+    "accurately",
+    "정확하게",
+    "{{accurately drawing the subject}}(대상을 정확하게 그리는 것): 동명사 drawing을 꾸미는 {{부사}}라서 accurately가 맞아요. (원형 draw 그리다)",
     false
    ],
    [
     "②",
-    "what",
-    "~하는 것",
-    "{{assume until it is proven otherwise ... what there is probably a good reason}}에서 {{뒤가 완전한 문장}}이에요. 접속사 {{that}}으로 고쳐야 해요. (원형 assume 가정하다)",
+    "has",
+    "가지고 있다",
+    "{{The forms or objects that you draw ... actually ②has depth}}: 주어가 forms or objects로 {{복수}}라서 {{have}}로 고쳐야 해요. that you draw on a flat surface(네가 평평한 표면에 그리는)는 주어를 꾸미는 말일 뿐이에요. (원형 have 가지다)",
     true
    ],
    [
     "③",
-    "do",
-    "그렇다",
-    "{{ones that do}}의 do는 앞 동사 fit(원형 fit 맞다)을 대신하는 대동사예요.",
+    "try",
+    "노력하라",
+    "{{③try to represent that depth}}(그 깊이를 표현하려고 노력하라): '~하라'는 {{명령문}}이라 동사원형 try가 맞아요. (원형 try 노력하다, represent 표현하다)",
     false
    ],
    [
     "④",
-    "made",
-    "만들어진",
-    "{{traditionally made fatty blood sausages}}: 소시지는 만들어지는 쪽이라 과거분사예요. (원형 make 만들다)",
+    "viewed",
+    "보이는",
+    "{{Objects appear differently when ④viewed from various positions}}(사물은 여러 위치에서 보면 다르게 보인다): when 뒤에 they are(그것들은 ~이다)가 생략된 {{수동 관계}}(사물은 보여지는 쪽)라서 과거분사 viewed가 맞아요. (원형 view 보다)",
     false
    ],
    [
     "⑤",
-    "question",
-    "의문을 갖다",
-    "{{make those ... question}}: 사역동사 make + 목적어 + 동사원형이에요. (원형 question 의문을 갖다)",
+    "it",
+    "그것",
+    "{{stick with ⑤it}}(그것을 고수하다): 앞에 나온 the viewpoint(시점)를 가리키는 {{단수 대명사}}라서 it이 맞아요. (원형 stick 붙들다)",
     false
    ]
   ],
   "more": [
    [
-    "ought to + 동사원형",
-    "ought to는 \"~해야 한다\"는 뜻이고 뒤에 동사원형이 와요.",
-    "We ought to help them.",
-    "우리는 그들을 도와야 한다. (원형 help 돕다)"
+    "접속사 뒤 '주어 + be동사' 생략",
+    "when/while 뒤에서 주어가 주절 주어와 같으면 {{주어 + be동사}}를 생략하고 분사만 남길 수 있어요.",
+    "Objects look different when seen from above.",
+    "사물은 위에서 보면 다르게 보인다. (원형 see 보다, look 보이다)"
    ],
    [
-    "A over B 선택",
-    "chosen over는 \"~보다 선택되다\"라는 뜻이에요.",
-    "Tea is chosen over coffee.",
-    "커피보다 차가 선택된다. (원형 choose 고르다)"
+    "a number of + 복수 명사",
+    "{{a number of ~}}는 '많은 ~'라는 뜻이고 뒤에는 {{복수 명사}}가 와요.",
+    "A number of students were late.",
+    "많은 학생이 늦었다. (원형 be 이다)"
    ]
   ],
   "pred": [
    {
-    "en": "We ought to have more humility.",
-    "ko": "우리는 더 겸손해야 한다.",
+    "en": "The colors that artists use on a canvas create the illusion of depth.",
+    "ko": "화가가 캔버스에 사용하는 색상은 깊이의 착시를 만든다.",
     "pts": [
-     "{{ought to have}}: to 뒤에 동사원형이 와요. (원형 have 가지다)"
+     "{{colors가 복수}}라서 create를 써요. that절은 colors를 꾸미는 말이에요. (원형 create 만들어 내다)"
     ],
-    "q": "We ①ought ②have ③more humility.",
-    "ans": "②",
-    "kind": "fix",
-    "exp": "② have를 to have로 고쳐야 해요. ought 뒤에는 {{to}}가 필요해요."
+    "q": "The colors that artists use on a canvas [creates / create] the illusion of depth.",
+    "ans": "create",
+    "kind": "choose",
+    "exp": "주어 colors가 {{복수}}라서 create가 맞아요. 뒤의 canvas(단수)에 속지 마세요."
    },
    {
-    "en": "Witnessing how poorly traditional societies are faring should make those who have already completed it question whether their diets have moved too far.",
-    "ko": "전통 사회가 얼마나 형편없이 지내는지를 보면 이미 그것을 마친 사람들은 자신의 식단이 너무 멀리 갔는지 의문을 갖게 될 것이다.",
+    "en": "As you view them, try to represent that depth.",
+    "ko": "그것들을 볼 때, 그 깊이를 표현하려고 노력하라.",
     "pts": [
-     "{{make ... question}}: 사역동사 뒤는 동사원형이에요. (원형 question 의문을 갖다)"
+     "{{명령문}}은 동사원형으로 시작해요. (원형 try 노력하다)"
     ],
-    "q": "It should make those people [question / to question] whether their diets have moved too far.",
-    "ans": "question",
+    "q": "As you view them, ①tries ②to represent ③that ④depth.",
+    "ans": "①",
+    "kind": "fix",
+    "exp": "① tries를 try로 고쳐야 해요. 명령문은 {{동사원형}}으로 시작해요."
+   }
+  ]
+ },
+ "2025_9월_고2_인천교육청_29": {
+  "point": "of 뒤 복수 명사에 속지 않고 진짜 주어(choice)에 수 일치 (depend를 depends로)",
+  "strat": [
+   [
+    "진짜 주어는 of 앞의 명사",
+    "'Our choice of ...'에서 진짜 주어는 {{choice}}예요. of 뒤의 말은 꾸밈말이라서 동사 수를 정할 때는 건너뛰어요.",
+    "Our choice of colors [depend / depends] on the weather.",
+    "진짜 주어가 choice(선택)로 {{단수}}라서 {{depends}}가 맞다. (원형 depend 달려 있다)",
+    "Our choices of colors [depend / depends] on the weather.",
+    "주어가 choices로 {{복수}}라서 {{depend}}가 맞다. (원형 depend 달려 있다)",
+    "A. 우리의 색 선택은 날씨에 달려 있다.  B. 우리의 색 선택들은 날씨에 달려 있다."
+   ],
+   [
+    "전치사 + 관계대명사 (for whom)",
+    "'for whom'은 {{전치사 + 관계대명사}}예요. 전치사 바로 뒤에는 {{whom}}이 오고, 그 뒤에는 완전한 문장이 와요.",
+    "She is the friend for [whom / who] I bought a gift.",
+    "전치사 for 바로 뒤라서 {{whom}}이 맞다. (원형 buy 사다)",
+    "She is the friend [who / whom] likes music.",
+    "바로 뒤에 동사 likes가 와서 주어 자리가 비어 있으니 {{who}}가 맞다. (원형 like 좋아하다)",
+    "A. 그녀는 내가 선물을 사 준 친구다.  B. 그녀는 음악을 좋아하는 친구다."
+   ],
+   [
+    "make + 목적어 + 형용사",
+    "{{make + 목적어 + 형용사}}는 '~을 …하게 만들다'예요. 목적어 뒤 자리에는 {{형용사}}가 와요.",
+    "The light makes the room [bright / brightly].",
+    "목적어 the room의 상태를 말하는 자리라서 형용사 {{bright}}가 맞다. (원형 make 만들다)",
+    "The bird sings [beautiful / beautifully].",
+    "동사 sings를 꾸미는 말이라서 부사 {{beautifully}}가 맞다. (원형 sing 노래하다)",
+    "A. 그 빛은 방을 밝게 만든다.  B. 새는 아름답게 노래한다."
+   ]
+  ],
+  "opts": [
+   [
+    "①",
+    "them",
+    "그들(문화들)",
+    "{{the world around ①them}}(그들을 둘러싼 세상): 주어 All human cultures(복수)를 가리키는 대명사라서 them이 맞아요.",
+    false
+   ],
+   [
+    "②",
+    "depend",
+    "달려 있다",
+    "{{Our choice of which differences to mark ②depend firstly on ...}}(어떤 차이를 표시할지에 대한 우리의 선택은 첫째로 ...에 달려 있다): 진짜 주어는 {{choice(단수)}}라서 {{depends}}로 고쳐야 해요. 바로 앞의 복수 differences에 속지 마세요. (원형 depend 달려 있다)",
+    true
+   ],
+   [
+    "③",
+    "observable",
+    "관찰할 수 있는",
+    "{{make the seasons easily ③observable}}(계절을 쉽게 관찰할 수 있게 만들다): make + 목적어 + {{형용사}} 구조라서 형용사 observable이 맞아요. (원형 make 만들다)",
+    false
+   ],
+   [
+    "④",
+    "for whom",
+    "그들에게(계절 변화가 덜 중요했던)",
+    "{{the largely nomadic peoples of Arabia, ④for whom seasonal changes were less significant}}(계절 변화가 덜 중요했던, 대체로 유목 생활을 하는 아라비아 사람들): 전치사 + 관계대명사예요. whom이 사람들(peoples)을 가리키고 뒤는 완전한 문장이에요. (원형 be 이다)",
+    false
+   ],
+   [
+    "⑤",
+    "filtered",
+    "걸러진",
+    "{{options limited by geography and lifestyle, ⑤filtered through tradition}}(지리와 생활 방식에 의해 제한되고 전통을 통해 걸러진 선택지): 앞의 options를 꾸미는 {{과거분사구}}예요. 선택지는 전통을 통해 걸러지는 쪽이라서 수동이에요. (원형 filter 거르다)",
+    false
+   ]
+  ],
+  "more": [
+   [
+    "명사 뒤에서 꾸미는 과거분사",
+    "'~된'이라는 뜻이면 명사 뒤에서 {{과거분사}}가 꾸밀 수 있어요. options limited by ...가 그 예예요.",
+    "Options limited by money are common.",
+    "돈에 의해 제한된 선택지는 흔하다. (원형 limit 제한하다)"
+   ],
+   [
+    "make it + 형용사 + that절",
+    "{{make it inevitable that ...}}에서 it은 {{가짜 목적어}}이고 진짜 목적어는 that절이에요.",
+    "The rain made it clear that we should stay home.",
+    "비는 우리가 집에 있어야 한다는 것을 분명하게 만들었다. (원형 make 만들다, stay 머물다)"
+   ]
+  ],
+  "pred": [
+   {
+    "en": "Our choice of foods depends on what we can find.",
+    "ko": "우리의 음식 선택은 우리가 찾을 수 있는 것에 달려 있다.",
+    "pts": [
+     "{{choice가 단수}}라서 depends를 써요. (원형 depend 달려 있다)"
+    ],
+    "q": "Our choice of foods [depend / depends] on what we can find.",
+    "ans": "depends",
     "kind": "choose",
-    "exp": "make는 {{사역동사}}라서 목적어 뒤에 {{동사원형}} question이 와요."
+    "exp": "주어 choice가 {{단수}}라서 depends가 맞아요. 뒤의 복수 foods에 속지 마세요."
+   },
+   {
+    "en": "Among nomadic peoples, for whom seasons were less important, the lunar calendar was sensible.",
+    "ko": "계절이 덜 중요했던 유목 민족들 사이에서는 태음력이 합리적이었다.",
+    "pts": [
+     "{{for whom}}: 전치사 + 관계대명사예요. (원형 be 이다)"
+    ],
+    "q": "Among nomadic peoples, ①for ②who seasons ③were less important, the lunar calendar ④was sensible.",
+    "ans": "②",
+    "kind": "fix",
+    "exp": "② who를 whom으로 고쳐야 해요. 전치사 for 바로 뒤에는 {{whom}}이 와요."
+   }
+  ]
+ },
+ "2025_10월_고2_경기도교육청_29": {
+  "point": "이미 동사가 있는 절 뒤에는 분사구문 (give를 giving으로)",
+  "strat": [
+   [
+    "동사가 있으면 콤마 뒤는 분사구문",
+    "한 문장에 접속사 없이 동사를 콤마로만 이어 쓸 수 없어요. 앞 절에 이미 동사가 있으면 뒤에는 {{-ing(분사구문)}}로 덧붙여요.",
+    "The cell divides, [making / make] two new cells.",
+    "앞에 이미 동사 divides가 있고 접속사가 없으니 {{making}}이 맞다. (원형 make 만들다, divide 나누다)",
+    "The cell divides, and [makes / making] two new cells.",
+    "and가 있으니 앞 동사 divides와 나란한 {{makes}}가 맞다. (원형 make 만들다, divide 나누다)",
+    "A. 세포는 분열하면서 두 개의 새 세포를 만든다.  B. 세포는 분열하고 두 개의 새 세포를 만든다."
+   ],
+   [
+    "전치사 뒤에는 동명사",
+    "{{by, for, of}} 같은 전치사 뒤에는 {{동명사(-ing)}}가 와요.",
+    "He saved money by [walk / walking] to school.",
+    "전치사 by 뒤라서 {{walking}}이 맞다. (원형 save 모으다, walk 걷다)",
+    "He decided [walking / to walk] to school.",
+    "decide(결정하다)는 to부정사를 목적어로 써서 {{to walk}}가 맞다. (원형 decide 결정하다, walk 걷다)",
+    "A. 그는 학교까지 걸어서 돈을 모았다.  B. 그는 학교까지 걷기로 결정했다."
+   ],
+   [
+    "whether는 '~인지 아닌지'",
+    "{{whether + 주어 + 동사}}는 '~인지 아닌지'라는 뜻의 명사절이에요. what은 뒤에 빠진 성분이 있을 때 써요.",
+    "It is a matter of luck [whether / what] he wins.",
+    "'그가 이길지 아닐지'라는 뜻이라서 {{whether}}가 맞다. (원형 win 이기다)",
+    "I know [what / whether] she bought.",
+    "'그녀가 산 것'이라는 뜻이고 bought의 목적어가 빠져 있어서 {{what}}이 맞다. (원형 buy 사다, know 알다)",
+    "A. 그가 이길지 아닐지는 운의 문제다.  B. 나는 그녀가 산 것을 안다."
+   ]
+  ],
+  "opts": [
+   [
+    "①",
+    "its",
+    "그것의",
+    "{{the genomes of ①its two daughters}}(그 두 딸세포의 유전체): 앞의 a cell(세포 하나, 단수)을 가리키는 소유격이라서 its가 맞아요.",
+    false
+   ],
+   [
+    "②",
+    "disrupting",
+    "파괴함으로써",
+    "{{by ②disrupting the coding sequence}}(암호화 서열을 파괴함으로써): 전치사 by 뒤라서 {{동명사}} disrupting이 맞아요. (원형 disrupt 파괴하다)",
+    false
+   ],
+   [
+    "③",
+    "whether",
+    "~인지 아닌지",
+    "{{it is a matter of chance ③whether the altered cell ... will succeed}}(변화된 세포가 성공할지는 우연의 문제다): '성공할지 아닐지'라는 뜻의 {{명사절}}이라서 whether가 맞아요. (원형 succeed 성공하다)",
+    false
+   ],
+   [
+    "④",
+    "lead",
+    "이끈다",
+    "{{changes that cause serious damage ④lead nowhere}}(심각한 손상을 일으키는 변화는 아무 결실도 맺지 못한다): 주어 changes가 {{복수}}라서 lead가 맞아요. (원형 lead 이끌다)",
+    false
+   ],
+   [
+    "⑤",
+    "give",
+    "준다",
+    "{{their genetic specifications change, sometimes ⑤give organisms new ways}}(유전적 명세가 변하고, 때로는 생물에게 새로운 방법을 준다): 앞 절에 이미 동사 change가 있고 접속사가 없어서 또 동사를 쓸 수 없어요. '~하면서'라는 뜻의 {{분사구문 giving}}으로 고쳐야 해요. (원형 give 주다, change 변하다)",
+    true
+   ]
+  ],
+  "more": [
+   [
+    "to부정사의 나란한 모양",
+    "to V가 콤마와 and로 이어지면 {{같은 모양}}으로 나란히 써요. to exploit, to survive, and to reproduce가 그 예예요.",
+    "I want to run, to jump, and to swim.",
+    "나는 달리고, 점프하고, 수영하고 싶다. (원형 run 달리다, jump 뛰다, swim 수영하다)"
+   ],
+   [
+    "관계대명사절의 동사 수 일치",
+    "that절 안의 동사는 {{꾸미는 명사(선행사)}}에 수를 맞춰요.",
+    "Cells that suffer damage die.",
+    "손상을 겪는 세포는 죽는다. (원형 suffer 겪다, die 죽다)"
+   ]
+  ],
+  "pred": [
+   {
+    "en": "The cell divides, giving two new cells.",
+    "ko": "세포는 분열하면서 두 개의 새 세포를 만든다.",
+    "pts": [
+     "{{분사구문}}: 앞 절에 동사 divides가 있으니 뒤는 -ing예요. (원형 give 주다, divide 나누다)"
+    ],
+    "q": "The cell ①divides, ②gives ③two new ④cells.",
+    "ans": "②",
+    "kind": "fix",
+    "exp": "② gives를 giving으로 고쳐야 해요. 이미 동사 divides가 있어서 {{분사구문}}이 와야 해요."
+   },
+   {
+    "en": "It is a matter of chance whether the cell will survive.",
+    "ko": "그 세포가 살아남을지는 우연의 문제다.",
+    "pts": [
+     "{{whether}}: '~인지 아닌지'라는 명사절이에요. (원형 survive 살아남다)"
+    ],
+    "q": "It is a matter of chance [whether / what] the cell will survive.",
+    "ans": "whether",
+    "kind": "choose",
+    "exp": "'~인지 아닌지'이고 뒤가 완전한 문장이라서 whether가 맞아요. what 뒤에는 빠진 성분이 있어야 해요."
    }
   ]
  },
