@@ -66,12 +66,7 @@ const BOARD='https://nolbada.github.io/board/?back=1';
 function K(r){return 'bq1|'+(NAME||'test')+'|'+L+'|'+r}
 function ld(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-function unlocked(r){ // r: 1..; odd = Monday, even = Wednesday of week ceil(r/2)
-  if(TEST&&(!DEV||P.get('ul')===null)) return true;
-  const ul=DEV?P.get('ul'):null; if(ul!==null) return r<=+ul;
-  const wk=Math.ceil(r/2), off=(r%2? 0:2)*86400000;
-  return Date.now()>=START+(wk-1)*7*86400000+off;
-}
+function unlocked(r){return true}
 function loadData(){
   return new Promise(res_=>{let n=1;(function nx(){
     if(n>13) return res_();
