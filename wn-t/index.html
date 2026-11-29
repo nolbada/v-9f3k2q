@@ -87,7 +87,7 @@ function tget(){try{var o=JSON.parse(ls('wn_tested')||'{}');return o.d===kst()?(
 function lastFri(){var d=kst(),w=pd(d).getUTCDay();return addd(d,-((w+2)%7))}
 var SPD=null,PEND=(function(){try{return JSON.parse(ls('wn_sp_pend')||'{}')}catch(e){return{}}})(),SAV=0;
 function pendSave(){ss('wn_sp_pend',JSON.stringify(PEND))}
-function spFlush(){var keys=Object.keys(PEND);if(!keys.length)return Promise.resolve(true);return ctlRead().then(function(m){var by={},d={},sent=keys.slice();keys.forEach(function(k){var i=k.indexOf('|'),dd=k.slice(0,i),n=k.slice(i+1);(by[n]=by[n]||[]).push([dd,PEND[k]])});Object.keys(by).forEach(function(n){var c=JSON.parse(JSON.stringify(ctlOf(m,n)));c.sp=c.sp||{};by[n].forEach(function(p){if(p[1])c.sp[p[0]]=p[1];else delete c.sp[p[0]]});d[n]={v:{s:JSON.stringify(c)},t:Date.now()};by[n].c=c});return fetch(KV_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({act:'put',id:CTL_ID,data:d})}).then(function(r){return r.json()}).then(function(res){if(!res||res.ok===false)throw 0;CTM=CTM||{};Object.keys(by).forEach(function(n){CTM[n]=by[n].c});sent.forEach(function(k){delete PEND[k]})})}).then(function(){pendSave();return true},function(){pendSave();return false})}
+function spFlush(){var keys=Object.keys(PEND);if(!keys.length)return Promise.resolve(true);return ctlRead().then(function(m){var by={},d={},sent=keys.slice();keys.forEach(function(k){var i=k.indexOf('|'),dd=k.slice(0,i),n=k.slice(i+1);(by[n]=by[n]||[]).push([dd,PEND[k]])});Object.keys(by).forEach(function(n){var c=JSON.parse(JSON.stringify(ctlOf(m,n)));c.sp=c.sp||{};by[n].forEach(function(p){if(p[1])c.sp[p[0]]=p[1];else delete c.sp[p[0]]});d[n]={v:{s:JSON.stringify(c)},t:Date.now()};by[n].c=c});return kvx({act:'put',id:CTL_ID,data:d}).then(function(r){return r.json()}).then(function(res){if(!res||res.ok===false)throw 0;CTM=CTM||{};Object.keys(by).forEach(function(n){CTM[n]=by[n].c});sent.forEach(function(k){delete PEND[k]})})}).then(function(){pendSave();return true},function(){pendSave();return false})}
 function spWrite(n,fn){return ctlRead().then(function(m){var c=JSON.parse(JSON.stringify(ctlOf(m,n)));c.sp=c.sp||{};fn(c.sp);return ctlWrite(n,c).then(function(res){if(res&&res.ok===false)throw 0;CTM=CTM||{};CTM[n]=c;return c})})}
 function tset(n,ok,ng){spWrite(n,function(sp){if(sp[lastFri()]!==1)sp[lastFri()]=1}).catch(function(){});var m=tget(),c=m[n]||{ok:0,ng:0};c.ok+=ok;c.ng+=ng;m[n]=c;ss('wn_tested',JSON.stringify({d:kst(),m:m}))}
 var $=document.getElementById('app');
@@ -230,7 +230,7 @@ function fzIt(r,n){var hd=(ctlOf(CTM,n).hide)||[];return(r&&r.items||[]).filter(
 function fzU(a){var u={};return a.filter(function(w){var k=String(w).toLowerCase();if(u[k])return false;u[k]=1;return true})}
 function fzPull(n,r,K){
   var m=fzT(n);
-  function put(d){return Promise.race([fetch(KV_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({act:'put',id:'WNFRI_'+String(n).toLowerCase(),data:d})}).then(function(x){return x.json()}),new Promise(function(z,j){setTimeout(j,8000)})]).then(function(x){
+  function put(d){return Promise.race([kvx({act:'put',id:'WNFRI_'+String(n).toLowerCase(),data:d}).then(function(x){return x.json()}),new Promise(function(z,j){setTimeout(j,8000)})]).then(function(x){
     if(!x||!x.ok)return null;var D=x.data||{};Object.keys(D).forEach(function(k){try{var a=JSON.parse(D[k].v.s);if(a&&a.length)m[k]=a}catch(e){}});return D},function(){return null})}
   return put({}).then(function(D){
     if(!D||(m[K]&&m[K].length)||!CTM||!r||!r.items||!frOpen(K))return;
@@ -362,11 +362,81 @@ function addd(s,n){return ymd(new Date(pd(s).getTime()+n*86400e3))}
 function expDays(st,upto,N){if(!st||upto<st)return 0;var c=0,d=st;while(d<=upto){if(HWD.indexOf(pd(d).getUTCDay())>=0)c++;d=addd(d,1)}return Math.min(c,N)}
 function dayOf(st,date,N){return HWD.indexOf(pd(date).getUTCDay())>=0?expDays(st,date,N):0}
 var KV_URL='https://script.google.com/macros/s/AKfycbw1YQfKsgAXNk8NYoxOfz4bsCSy66fiim7HoFAUk162ksxrEbmspMs2UifNZ-93sdf05A/exec',CTL_ID='WNCTL';
+/* 261130: 작은 기록 서버 호출 통로. FSW=0(꺼짐)이면 예전과 똑같이 구글 서버로 간다 */
+/* kvx: 작은 기록(KV) 서버 호출을 Firebase 에 직접 하는 짧은 통로.
+   FSW=0 이면 예전 그대로 구글 서버로 보낸다. 1 이어도 Firebase 가 거절·실패하면 같은 요청을 구글 서버로 다시 보낸다. */
+var FSW=0,KVFS_BAD=0;
+function kvx(q){
+  var orig=function(){return fetch(KV_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(q)})};
+  if(!FSW||KVFS_BAD||!window.fetch||!q||(q.act!=='put'&&q.act!=='get'&&q.act!=='getmany'))return orig();
+  return kvFs(q).then(function(o){return{json:function(){return Promise.resolve(o)}}},function(){return orig()});
+}
+var KVF_B='https://firestore.googleapis.com/v1/projects/h-roadmap/databases/(default)/documents',KVF_D='projects/h-roadmap/databases/(default)/documents',KVF_N=8;
+function kvEnc(id){return String(id).replace(/%/g,'%25').replace(/\//g,'%2F')}
+function kvH(k){var h=5381,i;k=String(k);for(i=0;i<k.length;i++)h=((h<<5)+h+k.charCodeAt(i))|0;return(h>>>0)%KVF_N}
+function kvNames(id){var a=[],c;for(c=0;c<KVF_N;c++)a.push(KVF_D+'/rec/'+kvEnc(id)+'~'+c);return a}
+function kvCall(m,body){
+  var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){try{if(ac)ac.abort()}catch(e){}},8000);
+  return fetch(KVF_B+':'+m,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ac?ac.signal:undefined}).then(function(r){
+    clearTimeout(tm);return r.text().then(function(t){return{code:r.status,text:t}})},function(e){clearTimeout(tm);throw e})
+}
+function kvGet(names){
+  var out={};
+  return kvCall('batchGet',{documents:names}).then(function(r){
+    if(r.code!==200)throw new Error('read '+r.code);
+    JSON.parse(r.text).forEach(function(x){
+      if(x.found){var j=x.found.fields&&x.found.fields.j&&x.found.fields.j.stringValue;out[x.found.name]={ut:x.found.updateTime,d:j?JSON.parse(j):{}}}
+      else if(x.missing){out[x.missing]={ut:null,d:{}}}
+    });
+    return out});
+}
+function kvOut(got,all){
+  var data={},i,k,o;
+  for(i=0;i<all.length;i++){o=got[all[i]];if(!o)continue;for(k in o.d){if(!Object.prototype.hasOwnProperty.call(o.d,k))continue;var v;try{v=JSON.parse(String(o.d[k][0]))}catch(x){continue}data[k]={v:v,t:Number(o.d[k][1])}}}
+  return data;
+}
+function kvFs(q){
+  if(q.act==='getmany'){
+    var ids=(q.ids||[]).slice(0,300).map(String).filter(function(x){return x.length>=3}),names=[],own={};
+    ids.forEach(function(id){own[id]=kvNames(id);own[id].forEach(function(n){names.push(n)})});
+    return kvGet(names).then(function(got){var many={};ids.forEach(function(id){many[id]=kvOut(got,own[id])});return{ok:1,many:many}});
+  }
+  if(!q.id||String(q.id).length<3)return Promise.resolve({ok:0,err:'id'});
+  var id=String(q.id),all=kvNames(id),has=false,k;
+  if(q.act==='put'&&q.data){for(k in q.data){if(Object.prototype.hasOwnProperty.call(q.data,k)){has=true;break}}}
+  if(!has)return kvGet(all).then(function(got){return{ok:1,data:kvOut(got,all)}});
+  var tries=0;
+  function once(){
+    var need={};for(k in q.data){if(Object.prototype.hasOwnProperty.call(q.data,k)&&q.data[k])need[kvH(k)]=1}
+    return kvGet(q.nr?all.filter(function(n,i){return need[i]}):all).then(function(got){
+      var dirty={},c;
+      for(k in q.data){
+        if(!Object.prototype.hasOwnProperty.call(q.data,k))continue;
+        var d=q.data[k];if(!d)continue;
+        var val=JSON.stringify(d.v);if(val===undefined||val.length>45000)continue;
+        c=kvH(k);var ch=got[all[c]].d;
+        if(!Object.prototype.hasOwnProperty.call(ch,k)||d.t>Number(ch[k][1])){ch[k]=[val,d.t===undefined?'':d.t];dirty[c]=1}
+      }
+      var ws=[];
+      for(c in dirty){var g=got[all[c]],s=JSON.stringify(g.d);if(s.length>900000)throw new Error('big');
+        ws.push({update:{name:all[c],fields:{j:{stringValue:s},t:{integerValue:String(Date.now())},id:{stringValue:id}}},currentDocument:g.ut?{updateTime:g.ut}:{exists:false}})}
+      var fin=function(){return q.nr?{ok:1}:{ok:1,data:kvOut(got,all)}};
+      if(!ws.length)return fin();
+      return kvCall('commit',{writes:ws}).then(function(r){
+        if(r.code===200)return fin();
+        if(r.code===403||/PERMISSION_DENIED/.test(r.text)){KVFS_BAD=1;throw new Error('denied')}
+        if(/FAILED_PRECONDITION|ALREADY_EXISTS|ABORTED/.test(r.text)&&++tries<4)return new Promise(function(z){setTimeout(z,60+Math.random()*120)}).then(once);
+        throw new Error('write '+r.code)});
+    });
+  }
+  return once();
+}
+
 var CTL_SEED={'김서진':{ex:[{d:1,at:'2026-11-04'}]},'장은율':{ex:[{d:1,at:'2026-11-04'}]},'김지효':{ex:[{d:1,at:'2026-11-04'}]},'김린':{ex:[{d:1,at:'2026-11-04'}]},'이동우':{ex:[{d:1,at:'2026-11-04'}]},'김도현':{ex:[{d:1,at:'2026-11-04'}]}};
 function ctlParse(d){var m={};try{for(var k in d){var x=d[k],s=(x&&x.v&&typeof x.v.s==='string')?x.v.s:(x&&typeof x.s==='string'?x.s:null);if(s)m[k]=JSON.parse(s)}}catch(e){}return m}
 function ctlOf(M,n){return (M&&M[n])||CTL_SEED[n]||{}}
-function ctlRead(){return fetch(KV_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({act:'put',id:CTL_ID,data:{}})}).then(function(r){return r.json()}).then(function(r){return ctlParse(r&&r.data||{})})}
-function ctlWrite(n,o){var d={};d[n]={v:{s:JSON.stringify(o)},t:Date.now()};return fetch(KV_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({act:'put',id:CTL_ID,data:d})}).then(function(r){return r.json()}).then(function(r){try{post({act:'t_hold',name:n,holds:o.holds||[],hold:o.hold||'',hs:o.hs||''}).catch(function(){})}catch(e){}return r})}
+function ctlRead(){return kvx({act:'put',id:CTL_ID,data:{}}).then(function(r){return r.json()}).then(function(r){return ctlParse(r&&r.data||{})})}
+function ctlWrite(n,o){var d={};d[n]={v:{s:JSON.stringify(o)},t:Date.now()};return kvx({act:'put',id:CTL_ID,data:d}).then(function(r){return r.json()}).then(function(r){try{post({act:'t_hold',name:n,holds:o.holds||[],hold:o.hold||'',hs:o.hs||''}).catch(function(){})}catch(e){}return r})}
 
 var CTM=null,VARM={};
 function voidSj(x){
@@ -501,12 +571,12 @@ var RVM={};
 function rvNorm(d){var m={};Object.keys(d).forEach(function(k){var v=d[k],t=(v&&v.t)||0;if(!t)return;var key=/^\d{4}-\d\d-\d\d$/.test(k)?k:null;if(!key){var q=new Date(k);if(isNaN(q))return;key=new Date(q.getTime()+32400000).toISOString().slice(0,10)}if(!m[key]||m[key]>t)m[key]=t});return m}
 function rvLoadEach(){
   return Promise.all(STAT.map(function(o){
-    return fetch(KV_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({act:'get',id:'WNRV_'+String(o.s.name).toLowerCase()})}).then(function(x){return x.json()}).then(function(x){if(x&&x.ok)RVM[o.s.name]=rvNorm(x.data||{})},function(){})
+    return kvx({act:'get',id:'WNRV_'+String(o.s.name).toLowerCase()}).then(function(x){return x.json()}).then(function(x){if(x&&x.ok)RVM[o.s.name]=rvNorm(x.data||{})},function(){})
   })).then(function(){},function(){});
 }
 function rvLoad(){
   var ids=STAT.map(function(o){return 'WNRV_'+String(o.s.name).toLowerCase()});
-  return fetch(KV_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({act:'getmany',ids:ids})}).then(function(x){return x.json()}).then(function(x){
+  return kvx({act:'getmany',ids:ids}).then(function(x){return x.json()}).then(function(x){
     if(!x||!x.ok||!x.many)throw 0;
     STAT.forEach(function(o,i){var d=x.many[ids[i]];if(d)RVM[o.s.name]=rvNorm(d)});
   }).catch(function(){return rvLoadEach()});
