@@ -46,7 +46,7 @@ svg.ov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none
 svg.ov path.a{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .8s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 svg.ov text{font:700 15px "Noto Sans KR",sans-serif;fill:#55504a}
-#panel{position:relative;margin:2.2vh auto 0;width:92%;background:#fff;border-radius:18px;border-left:12px solid var(--pc,#ccc);padding:1.2vh 2vw 1.6vh;box-shadow:0 6px 24px rgba(60,50,30,.10);animation:rise .5s ease;font-size:calc(var(--fs)*.66)}
+#panel{position:relative;margin:2.2vh auto 0;width:94vw;background:#fff;border-radius:18px;border-left:12px solid var(--pc,#ccc);padding:1.2vh 2vw 1.6vh;box-shadow:0 6px 24px rgba(60,50,30,.10);animation:rise .5s ease;font-size:calc(var(--fs)*.66)}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 #phead{font-size:.5em;font-weight:700;color:#6a655c;margin-bottom:.3em;display:flex;gap:.8em;align-items:center}
 #phead b{background:var(--pc);color:#22252b;padding:.1em .8em;border-radius:999px}
@@ -284,13 +284,18 @@ function fillStrip(host,chunks,els,reachedFn){
     d._i=i;
   });
 }
+function subStages(c){const sc=c.sub,g=['sverbq','sverb'];
+  if(sc.some(x=>x.role==='S'))g.push('ssubj');
+  if(sc.some(x=>SLOTROLES.includes(x.role)))g.push('sslot','sfill','seqq','seq');
+  if(sc.some(x=>x.role==='M'||x.role==='CJ'))g.push('smods');
+  g.push('slink');return g}
 function buildSteps(it){
   const has=g=>it.chunks.some(c=>GROUPS[g].includes(c.role));
   const s=['sentence','verbq','verb'];
   if(has('subject')||/명령/.test(it.pattern))s.push('subject');
   if(has('objects'))s.push('slot','fill','eqq','eq');
   if(has('mods'))s.push('modsq','mods');
-  it.chunks.forEach((c,i)=>{if(c.sub&&c.sub.length)s.push('sub'+i)});
+  it.chunks.forEach((c,i)=>{if(c.sub&&c.sub.length)subStages(c).forEach(g=>s.push('sub'+i+'_'+g))});
   s.push('final');
   return s;
 }
@@ -310,7 +315,20 @@ function askHTML(st,it){
     return (hasO?'<span class="a">등호 안 됨 → 목적어</span>':'')+(hasC?'<span class="a">등호 됨 → 보어</span>':'')}
   if(st==='modsq')return '<span class="q">남은 덩어리 = 꾸밈말, 누구를 꾸밀까요?</span>';
   if(st==='mods')return '<span class="a">꾸밈말 덩어리</span><span>꾸미는 대상 찾기</span>';
-  if(st&&/^sub\d/.test(st))return '<span class="q">덩어리 안의 문장 (2층)</span>';
+  if(st&&/^sub\d/.test(st)){const m=st.match(/^sub(\d+)_(\w+)$/),c=ch[+m[1]],sc=c.sub,g=m[2],SV=sc.find(x=>x.role==='V');
+    if(g==='sverbq')return '<span class="q">덩어리 안의 문장 (2층) · 동사는 어디에 있을까요?</span>';
+    if(g==='sverb')return '<span class="h" style="background:'+ROLE.V[1]+'">동사</span><span>'+esc(SV?SV.t:'')+'</span>';
+    if(g==='ssubj')return '<span class="q">동사 앞에서 누가 · 무엇이?</span><span class="a">주어 자리</span>';
+    if(g==='sslot')return '<span class="q">동사 뒤 자리값</span><span class="a">누구 자리?</span>';
+    if(g==='sfill')return '<span class="q">그 자리 안에 들어간 것은?</span>';
+    if(g==='seqq')return '<span class="q">앞 덩어리와 같은 대상일까요? 등호가 될까?</span>';
+    if(g==='seq'){const hasO=sc.some(x=>['O','IO','DO'].includes(x.role)),hasC=sc.some(x=>['C','OC'].includes(x.role));
+      return (hasO?'<span class="a">등호 안 됨 → 목적어</span>':'')+(hasC?'<span class="a">등호 됨 → 보어</span>':'')}
+    if(g==='smods')return '<span class="a">꾸밈말 덩어리</span><span>꾸미는 대상 찾기</span>';
+    if(g==='slink'){const inf=roleInfo(c);let t='<span class="q">이 덩어리 전체의 역할은?</span><span class="a">'+esc(c.kind||inf[0])+'</span>';
+      if(c.role==='M'&&c.to!==undefined&&c.to!==null&&c.to!==''&&c.to!==-2){const tg=c.to===-1?'문장 전체':(ch[c.to]?ch[c.to].t:'');if(tg)t+='<span>'+esc(tg)+(c.to===-1?'를':(ch[c.to]&&ch[c.to].role==='V'?'를':'를'))+' 꾸밈</span>'}
+      return t}
+    return ''}
   if(st==='gloss')return '<span class="q">해석</span>';
   return '';
 }
@@ -321,6 +339,7 @@ function eqPanel(it,res){
     let ref=null;
     if(c.role==='OC')ref=ch.slice(0,i).reverse().find(x=>['O','IO','DO'].includes(x.role));
     else ref=S;
+    if(it.__sub&&!ref)return;
     const refT=ref?ref.t:'(You)',refI=ROLE[ref?ref.role:'S'];
     const eq=(c.role==='C'||c.role==='OC');
     const r=document.createElement('div');r.className='er';
@@ -409,7 +428,7 @@ function apply(animate){
     const neutral=isSlot&&reached('fill')&&!reached('eq');
     e.classList.toggle('blank',blank);e.classList.toggle('slot',blank||neutral);
     if(isSlot||c.role==='M'){const inf=roleInfo(c);const lb=e.querySelector('.lab');
-      lb.textContent=(blank||neutral)?'누구 자리?':(c.role==='M'?(reached('mods')&&c.kind?'꾸밈말 · '+c.kind.replace(/\(.*\)/,''):'꾸밈말 덩어리'):inf[0])}
+      lb.textContent=(blank||neutral)?'누구 자리?':(c.role==='M'?(reached('mods')&&c.kind&&(!(c.sub&&c.sub.length)||reached('sub'+i+'_slink'))?'꾸밈말 · '+c.kind.replace(/\(.*\)/,''):'꾸밈말 덩어리'):inf[0])}
     e.classList.toggle('who-on',(c.role==='S'&&reached('subject'))||(isSlot&&reached('fill')));
     e.classList.toggle('on',on);
     e.classList.toggle('hl',i===subStep);
@@ -448,17 +467,27 @@ function apply(animate){
     wrap.appendChild(row2);
     const sv=svgNS('svg');sv.setAttribute('class','ov');wrap.appendChild(sv);p.appendChild(wrap);below.appendChild(p);
     const els2=buildRow(row2,c.sub,it,false,'');
-    wrap.classList.add('showk');
-    els2.forEach((e,i)=>{e.classList.add('on','who-on');if(animate){e.classList.add('pop')}});
     wrap.style.cssText='position:relative';
-    // split look for sub boxes
     wrap.classList.add('split');
+    const stg=subStages(c),cs=steps[sn].split('_')[1],ci=stg.indexOf(cs);
+    const rr=(n,k)=>{const j=stg.indexOf(n);return j>=0&&k>=j};
+    const st2=(cc,k)=>{const slot=SLOTROLES.includes(cc.role);let on=false,blank=false,neutral=false,wh=false;
+      if(cc.role==='V')on=rr('sverb',k);else if(cc.role==='S'){on=rr('ssubj',k);wh=on}
+      else if(slot){blank=rr('sslot',k)&&!rr('sfill',k);neutral=rr('sfill',k)&&!rr('seq',k);on=rr('seq',k);wh=rr('sfill',k)}
+      else on=rr('smods',k);
+      return {on,blank,neutral,wh}};
+    els2.forEach((e,j)=>{const cc=c.sub[j],o=st2(cc,ci),pv=ci>0?st2(cc,ci-1):{on:false};
+      e.classList.toggle('blank',o.blank);e.classList.toggle('slot',o.blank||o.neutral);e.classList.toggle('who-on',o.wh);e.classList.toggle('on',o.on);
+      if(SLOTROLES.includes(cc.role)){const lb=e.querySelector('.lab');lb.textContent=(o.blank||o.neutral)?'누구 자리?':roleInfo(cc)[0]}
+      if(animate&&o.on&&!pv.on)e.classList.add('pop')});
+    wrap.classList.toggle('showk',cs==='slink');
     const f2=document.createElement('div');f2.className='fs2';
-    stripTiles(c.sub).forEach(([sc],n)=>{if(n>0){const pl=document.createElement('div');pl.className='pl';pl.style.cssText='font-weight:900;color:#9d968a;margin-top:.35em';pl.textContent='+';f2.appendChild(pl)}const inf=ROLE[sc.role];const d=document.createElement('div');d.className='ft';d.style.setProperty('--c',inf[1]);d.style.setProperty('--cd',inf[2]);d.innerHTML='<div class="tl"></div><div class="tx"></div>';d.querySelector('.tl').textContent=sc.role;d.querySelector('.tx').textContent=sc.t;f2.appendChild(d)});
+    let nn=0;stripTiles(c.sub).forEach(([sc,j])=>{if(!st2(sc,ci).on)return;if(nn++>0){const pl=document.createElement('div');pl.className='pl';pl.style.cssText='font-weight:900;color:#9d968a;margin-top:.35em';pl.textContent='+';f2.appendChild(pl)}const inf=ROLE[sc.role];const d=document.createElement('div');d.className='ft';d.style.setProperty('--c',inf[1]);d.style.setProperty('--cd',inf[2]);d.innerHTML='<div class="tl"></div><div class="tx"></div>';d.querySelector('.tl').textContent=sc.role;d.querySelector('.tx').textContent=sc.t;f2.appendChild(d)});
     p.appendChild(f2);
-    requestAnimationFrame(()=>requestAnimationFrame(()=>drawArrows(sv,wrap,c.sub,els2)));
+    if(cs==='seqq'||cs==='seq'){const ep=eqPanel({chunks:c.sub,__sub:true},cs==='seq');if(ep)p.appendChild(ep)}
+    if(rr('smods',ci)&&stg.includes('smods'))requestAnimationFrame(()=>requestAnimationFrame(()=>drawArrows(sv,wrap,c.sub,els2)));
   }
-  $('fstrip').style.display=(steps[sn]==='final')?'none':'';
+  $('fstrip').style.display=(steps[sn]==='final'||/^sub\d/.test(steps[sn]||''))?'none':'';
   if(steps[sn]==='final'){
     const f=document.createElement('div');f.id='fin';
     const pc=document.createElement('div');pc.className='card';pc.id='pcard';
