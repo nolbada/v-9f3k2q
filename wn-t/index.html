@@ -113,6 +113,8 @@ function login(msg){
 var MID2=['이상현','이지호','김하율','최승후','문준서','최신후'];
 var TAB=ls('wn_tab')||'st';if(TAB!=='ask'&&TAB!=='ct')TAB='st';var LIM=Number(ls('wn_lim'))||10;
 var SR=null;
+var RMC={},RMF=0;
+function rmLoad(){if(RMF||!SR)return;RMF=1;var L=SR.students.map(function(s){return s.name}),k=0,run=function(){if(k>=L.length)return;var n=L[k++];postSrv({act:'t_list',name:n,all:1,max:1,limit:1}).then(function(r){if(r&&r.ok&&r.rm!=null){RMC[n]=r.rm;if(TAB==='st'&&STAT&&HI&&HI.length&&document.getElementById('body')&&document.querySelector('.tabs')){STAT=build(SR,HI);draw(SR)}}},function(){}).then(function(){setTimeout(run,200)})};run();run()}
 var PRE=null,FC=0;
 /* 261117: 현황 탭은 지난번에 받은 내용을 이 기기에 저장해 두었다가, 다음에 열 때 그것으로 먼저 그리고 뒤에서 새로 받는다(보여 주기만 한다. 컨트롤 탭과 저장은 늘 서버에서 새로 받은 값으로 한다) */
 function tcSig(){var s=String(PW||''),x=5381,i;for(i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return s.length+':'+x}
@@ -127,7 +129,7 @@ function main(){
   if(!had&&TAB==='st'){PRE=[ctlRead().then(function(m){CTM=m},function(){}),post({act:'t_hw',from:FROM0})];PRE[1].catch(function(){})}
   post({act:'t_students'}).then(function(r){
     if(!r||!r.ok){if(FC){FC=0;tcDel();SR=null;HI=[];STAT=null;login('비밀번호를 확인해 주세요.')}else if(!had)login('비밀번호를 확인해 주세요.');return}
-    FC=0;SR=r;tcPut();
+    FC=0;SR=r;tcPut();rmLoad();
     if(!had){mainDraw(r);return}
     /* 261117: 이미 그려 둔 현황 탭은 다시 통째로 불러오지 않고(전에는 같은 요청을 두 번씩 보냈다) 받은 학생 목록만 반영한다. 질문·컨트롤 탭은 예전처럼 다시 그린다 */
     if(TAB==='st'){if(STAT&&HI&&HI.length&&document.getElementById('body')&&document.querySelector('.tabs')){r.students.forEach(function(s){if(MID2.indexOf(s.name)>=0)s.grade='중2'});STAT=build(r,HI);draw(r)}}
@@ -243,7 +245,7 @@ function wbuild(r,n){var K=SPD||topFri();var li=spList(fzIt(r,n),K,n);return{n:n
 function wlist(n){
   var c=WLR[n];
   if(c){WL=wbuild(c,n);drawWL()}else $.innerHTML='<div class="msg">불러오는 중...</div>';
-  post({act:'t_list',name:n,all:1,max:300,limit:LIM}).then(function(r){
+  post({act:'t_list',name:n,all:1,max:3000,limit:LIM}).then(function(r){
     if(!r||!r.ok){if(!c)main();return}
     WLR[n]=r;
     return fzPull(n,r,SPD||topFri()).then(function(){if(!c||(document.getElementById('oral')&&WL&&WL.n===n)){WL=wbuild(r,n);drawWL()}});
@@ -255,7 +257,7 @@ function prefetch(r){
   (function nx(){
     var n=names.shift();
     if(!n||PQ.length){PF=0;return}
-    post({act:'t_list',name:n,all:1,max:300,limit:LIM}).then(function(x){if(x&&x.ok){WLR[n]=x;return fzPull(n,x,SPD||topFri())}},function(){}).then(function(){setTimeout(nx,300)});
+    post({act:'t_list',name:n,all:1,max:3000,limit:LIM}).then(function(x){if(x&&x.ok){WLR[n]=x;return fzPull(n,x,SPD||topFri())}},function(){}).then(function(){setTimeout(nx,300)});
   })();
 }
 function drawWL(){
@@ -563,7 +565,7 @@ function cardH(o){
     h+='<div><span>누적 복습</span><b'+(rm>0?' class="bad"':'')+'>'+(rm<0?'확인 중':(rm>0?'밀림 '+rm+'일':'이상 없음'))+'</b></div>';
     h+='<div><span>미니모의고사</span><b>'+(o.mm.length?o.mm.length+'세트':'기록 없음')+'</b></div>';
   }
-  h+='<div><span>오답노트</span><b>'+s.total+'개 · 오늘 '+s.due+'</b></div>';
+  h+='<div><span>오답노트</span><b>'+s.total+'개 · 오늘 '+s.due+(RMC[s.name]?' · 뺀 '+RMC[s.name]:'')+'</b></div>';
   h+='</div>';
   var ml=rvMissL(o);if(ml.length)h+='<div class="mt bad">밀린 날 '+ml.slice(0,4).map(dshow).join(' · ')+(ml.length>4?' 외 '+(ml.length-4)+'일':'')+'</div>';
   if(s.askDue)h+='<div class="mt">질문 대기 '+s.askDue+'</div>';
@@ -657,7 +659,7 @@ function detail(n,r){
   document.getElementById('bk').onclick=function(){main()};document.getElementById('wpv').onclick=function(){WK--;detail(n,r)};document.getElementById('wnx').onclick=function(){WK++;detail(n,r)};
   document.getElementById('qs').onclick=function(){ask(n)};
   document.getElementById('wl').onclick=function(){var bx=document.getElementById('wlb');bx.innerHTML='<div class="msg">불러오는 중...</div>';
-    post({act:'t_list',name:n,all:1,max:300}).then(function(r){
+    post({act:'t_list',name:n,all:1,max:3000}).then(function(r){
       if(!r||!r.ok){bx.innerHTML='<div class="msg">불러오지 못했어요.</div>';return}
       if(!r.items.length){bx.innerHTML='<div class="msg">쌓인 단어가 없어요.</div>';return}
       bx.innerHTML='<div class="card" style="margin-top:8px">'+r.items.map(function(x){return'<div class="wr" style="padding:7px 0;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px"><b>'+esc(x.w)+'</b> <span style="color:#666">'+esc(String(x.m||'').replace(/\s*\(.*$/,''))+'</span> <small style="color:#999">'+esc(x.src||'')+(x.first?' '+esc(String(x.first).slice(5)):'')+'</small> <small style="color:'+(x.st>0?'#2a8a5c':'#c0392b')+'">'+(x.st>0?'맞힘 '+x.st+'/4':'아직 못 맞힘')+(x.c>1?' · 틀림 '+x.c+'회':'')+'</small><div class="wd" style="display:none;white-space:normal;font-size:13px;color:#555;margin-top:3px">'+esc(x.m||'')+'</div></div>'}).join('')+'</div>';
