@@ -787,14 +787,14 @@ function spShow(){var S=SP,n=S.a.length,K=S.K;
   document.getElementById('sh').onclick=function(){ar.innerHTML='<div class="word" style="font-size:22px">'+esc(mStrip(it.m))+'</div>'+(it.dv?dvSyn(it,1):synBtns(it.m))+(srcTag(it)?'<div>'+srcTag(it)+'</div>':'')+'<button class="btn pri" id="nx">다음</button>';document.getElementById('nx').onclick=function(){S.i++;spShow()}};
 }
 var RMB={'더블보카':1,'데일리보카':1,'데일리어법':1,'미니모고':1};
-function rmOk(i){var s=String(i.src||'');return!!s&&s.indexOf(',')<0&&!RMB[s]&&!PV}
+function rmOk(i){return!!String(i.w||'')&&!PV}
 function rmBtn(i){return rmOk(i)?'<button class="rmx" type="button" data-rw="'+esc(i.w)+'" data-rs="'+esc(i.src)+'">빼기</button>':''}
 function rmBind(re){[].forEach.call($.querySelectorAll('.rmx'),function(b){b.onclick=function(e){e.stopPropagation();wnRm(b.getAttribute('data-rw'),b.getAttribute('data-rs'));re()}})}
 function wnRm(w,s){
   var n=name(),same=function(i){return i.w===w&&i.src===s};
   DATA.items=DATA.items.filter(function(i){return!same(i)});
   try{var c=lj('wn_ls_'+n+TCM,null);if(c&&c.items){c.items=c.items.filter(function(i){return!same(i)});ss('wn_ls_'+n+TCM,JSON.stringify(c))}}catch(e){}
-  var go=function(){return post({act:'del',name:n,pin:PIN,w:w,src:s})};
+  var go=function(){return post({act:'del',name:n,pin:PIN,w:w,src:s,all:1})};
   go().then(function(r){if(r&&r.ok&&r.removed===false&&r.reason==='none')setTimeout(function(){go().catch(function(){})},3000)}).catch(function(){})
 }
 function wlist(){
