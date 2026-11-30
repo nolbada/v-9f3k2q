@@ -42,7 +42,7 @@ input[type=search],input[type=text],select{border:1px solid #cfd8da;border-radiu
 <script type="module">
 import {initializeApp,getApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,runTransaction} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {getFirestore,doc,getDoc,setDoc,deleteDoc,runTransaction} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 var CFG={apiKey:"AIzaSyC88G-OjMJOqVqnIVqunzh7fvk91wtKKnA",authDomain:"nolbada.github.io",projectId:"h-roadmap",appId:"1:575520405083:web:b9f40b64cb0ae3d1a9317e"};
 var OK=["nolbada727@gmail.com","ysbada@gmail.com"];
@@ -228,6 +228,18 @@ async function syncEM(old,next){
     return cnt;
   }catch(e){return -1}
 }
+async function syncBlock(os,ns){
+  try{
+    var om={};(os||[]).forEach(function(x){om[x.id]=x.status});
+    var hx=function(s){return Array.from(new TextEncoder().encode(s)).map(function(b){return b.toString(16).padStart(2,"0")}).join("")};
+    for(var i=0;i<ns.length;i++){
+      var x=ns[i],was=om[x.id];
+      if(was===x.status||(was===undefined&&x.status==="on"))continue;
+      var ref=doc(db,"bk_off","n"+hx(String(x.name||"").trim()));
+      if(x.status==="off")await setDoc(ref,{t:Date.now()});else await deleteDoc(ref);
+    }
+  }catch(e){}
+}
 async function commit(next,desc){
   if(S.busy)return false;S.busy=true;render();
   try{
@@ -239,7 +251,7 @@ async function commit(next,desc){
     });
     var h=S.hist.slice(-14);if(old)h.push({t:Date.now(),d:desc,s:old.s});S.hist=h;
     try{await setDoc(HIST,{j:JSON.stringify(h)})}catch(e){}
-    S.busy=false;S.sel={};var an=await syncAtt(next),em=await syncEM(old&&old.s,next),hw=await syncHW(old&&old.s,next);msg(desc+" 완료"+(an>0?" · 출석부 "+an+"건 반영":"")+(an<0?" · 출석부 반영 실패(명부는 저장됨)":"")+(em>0?" · EM보드 "+em+"건 반영":"")+(em<0?" · EM보드 반영 실패(명부는 저장됨)":"")+(hw>0?" · 숙제 REC "+hw+"건 반영":"")+(hw<0?" · 숙제 REC 반영 실패(명부는 저장됨)":""));audit();return true;
+    S.busy=false;S.sel={};var an=await syncAtt(next),em=await syncEM(old&&old.s,next),hw=await syncHW(old&&old.s,next);await syncBlock(old&&old.s,next);msg(desc+" 완료"+(an>0?" · 출석부 "+an+"건 반영":"")+(an<0?" · 출석부 반영 실패(명부는 저장됨)":"")+(em>0?" · EM보드 "+em+"건 반영":"")+(em<0?" · EM보드 반영 실패(명부는 저장됨)":"")+(hw>0?" · 숙제 REC "+hw+"건 반영":"")+(hw<0?" · 숙제 REC 반영 실패(명부는 저장됨)":""));audit();return true;
   }catch(e){S.busy=false;msg(String(e&&e.message||e),true);return false}
 }
 function copy(a){return JSON.parse(JSON.stringify(a))}
