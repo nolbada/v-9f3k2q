@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>내 첨삭 통장</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>나의 첨삭 데이터</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#f4f6fb;--card:#fff;--ink:#1d2340;--mute:#5d6485;--line:#dde2f0;--sk:#1d2340;--sk-bg:#d9deef;--m1:#3b4470;--m1-bg:#eef1f8;--m2:#3b4470;--m2-bg:#eef1f8;--m3:#3b4470;--m3-bg:#eef1f8;--m4:#3b4470;--m4-bg:#eef1f8;--ok:#1d4ed8;--warn:#c2680a;--warn-bg:#fff2dd;--bad:#c81e3a;--bad-bg:#fde8ec}
@@ -95,7 +95,7 @@ function worst(s){var w=(s.mk||[]).slice().sort(function(a,b){return 'OTX'.index
 function hw(t){var p=h('div','hw');String(t||'').split(/(\[[^\]]*판독[^\]]*\])/).forEach(function(x){if(!x)return;if(x.charAt(0)==='[')p.appendChild(h('span','ill',x.indexOf('불가')>0?'판독 불가':'판독 불확실'));else p.appendChild(document.createTextNode(x))});return p}
 function showE(id){
   var e=ENT[id];M.textContent='';
-  function back(c){var b=h('button',c,'내 첨삭 통장');b.onclick=function(){history.replaceState(null,'',location.pathname+location.search);list()};return b}
+  function back(c){var b=h('button',c,'나의 첨삭 데이터');b.onclick=function(){history.replaceState(null,'',location.pathname+location.search);list()};return b}
   M.appendChild(back('back'));
   M.appendChild(h('div',null,null,[h('h1',null,NAME+' '+(e.t||'')),h('p','sub',e.d||'')]));
   var sm=h('section','sum',null,[h('h2',null,'한눈에')]);
