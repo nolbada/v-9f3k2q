@@ -613,7 +613,7 @@ function renderT(){ if(T.inst&&T.mode=='P')return renderI();saveP();var tv=docum
   var wrap=el('div','');wrap.style.cssText='flex:1;min-height:0';
   var c=el('div','card');
   wrap.style.cssText='flex:1;min-height:0;display:flex;flex-direction:column';c.style.cssText='height:auto;flex:1;min-height:0';c.appendChild(el('div','no','DAY '+pad2(it.di+1)+' · '+w.n));c.appendChild(hrow(w));
-  var kb=el('div','kan');kb.appendChild(el('div','q',qtext(k)));
+  var kb=el('div','kan');if(!E)kb.appendChild(el('div','sense-line','<span class="tag">'+k.pos+'</span><span class="sense">'+esc(k.sense.replace(/^[❶❷❸❹❺❻]+\s*/,''))+'</span>'));kb.appendChild(el('div','q',qtext(k)));
   var grid=el('div','opts');
   it.o.forEach(function(o){
     var key2=o.w+'|'+o.g,b=el('button','opt'+(it.sel[key2]?' sel':''),'<span>'+esc(o.w)+'</span>');b.type='button';if(o.w.length>10)b.style.gridColumn='1 / -1';b.appendChild(optSpk(o.w,k.pos));
