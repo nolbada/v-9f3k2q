@@ -42,7 +42,7 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding-top:8px}
 </style></head><body><main id="m"><div class="empty">불러오는 중</div></main>
 <script>
 (function(){
-var DB='projects/h-roadmap/databases/(default)/documents',BASE='https://firestore.googleapis.com/v1/'+DB+':batchGet',N=8,M=document.getElementById('m');
+var KV='https://script.google.com/macros/s/AKfycbw1YQfKsgAXNk8NYoxOfz4bsCSy66fiim7HoFAUk162ksxrEbmspMs2UifNZ-93sdf05A/exec',M=document.getElementById('m');
 function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function who(){var q=new URLSearchParams(location.search).get('n');return String(q||ls('wn_name')||ls('recm_name')||ls('rec_name')||'').replace(/\s+/g,'')}
 function enc(id){return String(id).replace(/%/g,'%25').replace(/\//g,'%2F')}
@@ -52,10 +52,9 @@ var ENT={},NAME='';
 function load(){
   NAME=who();M.textContent='';
   if(!NAME){M.appendChild(h('div','empty','H로드맵에서 이름을 고른 뒤 다시 열어 주세요.'));return}
-  var names=[];for(var c=0;c<N;c++)names.push(DB+'/rec/'+enc('chum_'+NAME)+'~'+c);
-  fetch(BASE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({documents:names})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){
-    ENT={};a.forEach(function(x){if(!x.found)return;var j=x.found.fields&&x.found.fields.j&&x.found.fields.j.stringValue;if(!j)return;var d={};try{d=JSON.parse(j)}catch(e){}
-      Object.keys(d).forEach(function(k){if(k.indexOf('e:')!==0)return;try{ENT[k.slice(2)]=JSON.parse(d[k][0])}catch(e){}})});
+  fetch(KV,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({act:'put',id:'CHUM_'+NAME,data:{}})}).then(function(r){return r.json()}).then(function(r){
+    if(!r||!r.ok)throw 0;ENT={};var d=r.data||{};
+    Object.keys(d).forEach(function(k){if(k.indexOf('e:')!==0)return;var v=d[k]&&d[k].v;try{if(typeof v==='string')v=JSON.parse(v);if(v&&typeof v.s==='string')v=JSON.parse(v.s);if(v)ENT[k.slice(2)]=v}catch(e){}});
     route()}).catch(function(){M.textContent='';M.appendChild(h('div','empty','연결이 안 됐어요. 인터넷을 확인해 주세요.'))});
 }
 function route(){var id=(location.hash||'').replace(/^#/,'');if(id&&ENT[id])showE(id);else list()}
