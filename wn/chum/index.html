@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>내 첨삭 통장</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#f4f6fb;--card:#fff;--ink:#1d2340;--mute:#5d6485;--line:#dde2f0;--sk:#1d2340;--sk-bg:#d9deef;--m1:#3b4470;--m1-bg:#eef1f8;--m2:#3b4470;--m2-bg:#eef1f8;--m3:#3b4470;--m3-bg:#eef1f8;--m4:#3b4470;--m4-bg:#eef1f8;--ok:#1d4ed8;--warn:#c2680a;--warn-bg:#fff2dd;--bad:#c81e3a;--bad-bg:#fde8ec}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:break-word}
@@ -38,6 +39,24 @@ h1{font-size:22px;line-height:1.3;margin:0}.sub{margin:4px 0 0;color:var(--mute)
 .stuck{background:var(--warn-bg);border-radius:10px;padding:12px}.stuck h4{color:var(--warn)}.stuck li{font-size:15px}
 .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--warn);border:1px solid #f0c98c;border-radius:6px;padding:0 6px;margin-right:6px;background:#fff}
 details summary{cursor:pointer;font-weight:700;color:var(--ink);padding:6px 0}details[open] summary{margin-bottom:10px}
+.sheet{background:#fffefb;border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 3px rgba(29,35,64,.08)}
+.shead{padding:10px 14px;border-bottom:2px solid var(--ink);font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.item{border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}
+.row{position:relative;display:grid;grid-template-columns:40px 1fr;gap:4px 8px;padding:16px 12px 12px;cursor:pointer;outline:none}
+.row .no{font-size:19px;font-weight:800;color:var(--ink);line-height:1.5}
+.eng{font-family:"Noto Serif",Georgia,serif;font-size:17px;line-height:1.55;color:var(--ink)}
+.hw{font-family:"Nanum Pen Script","Gaegu","Segoe Print",cursive;font-size:24px;line-height:1.35;color:#3a3f55;margin-top:6px;padding:2px 56px 4px 0;border-bottom:1px dashed #c9cfe3;transform:rotate(-.3deg);transform-origin:left}
+.ill{font-family:system-ui,sans-serif;font-size:12px;color:var(--mute);background:#e9ecf5;border-radius:4px;padding:0 5px;margin:0 2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{display:inline-flex;gap:5px;align-items:center;border-radius:999px;padding:2px 9px;font-size:12px;border:1px solid var(--line);color:var(--mute)}.chip b{font-size:13px}
+.chip.o b{color:var(--ok)}.chip.t{background:var(--warn-bg);border-color:#f3d6a6}.chip.t b{color:var(--warn)}.chip.x{background:var(--bad-bg);border-color:#f2b9c3}.chip.x b{color:var(--bad)}.chip.n{background:#f1f3fa}
+.hww{position:relative}.big{position:absolute;right:0;top:50%;margin-top:-24px;width:46px;height:46px;transform:rotate(-8deg);pointer-events:none}.big svg{width:100%;height:100%}
+.chev{position:absolute;right:14px;bottom:16px;color:var(--mute);font-size:12px;transition:transform .15s}.item.open .chev{transform:rotate(180deg)}
+.fb{display:none;flex-direction:column;gap:14px;padding:4px 12px 16px 12px;background:#f7f8fc;border-top:1px solid var(--line)}.item.open .fb{display:flex}
+.fb>.blk:first-child{margin-top:12px}
+.gist p{font-size:17px;font-weight:700;color:var(--ink)}
+.fb details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px}.fb details .blk{margin-top:10px}
+.bottom{align-self:center}
 footer{text-align:center;color:var(--mute);font-size:12px;padding-top:8px}
 </style></head><body><main id="m"><div class="empty">불러오는 중</div></main>
 <script>
@@ -68,35 +87,51 @@ function list(){
   M.appendChild(h('footer',null,'비타민영어클리닉'));window.scrollTo(0,0);
 }
 var MK=['괄호','동사','해석'];
-function cl(m){return m==='O'?'o':(m==='X'?'x':'t')}
+function cl(m){return m==='O'?'o':(m==='X'?'x':(m==='△'?'t':'n'))}
+var SV={O:'<svg viewBox="0 0 44 44"><path d="M23 5C34 4 41 12 39 23C37 35 26 41 16 38C6 35 2 25 6 15C9 8 17 4 25 6" fill="none" stroke="#1d4ed8" stroke-width="3.4" stroke-linecap="round"/></svg>',
+ '△':'<svg viewBox="0 0 44 44"><path d="M22 6L39 37L5 36L21 7" fill="none" stroke="#c2680a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ X:'<svg viewBox="0 0 44 44"><path d="M8 8L36 37M36 7L7 38" fill="none" stroke="#c81e3a" stroke-width="3.6" stroke-linecap="round"/></svg>'};
+function worst(s){var w=(s.mk||[]).slice().sort(function(a,b){return 'OTX'.indexOf(a==='△'?'T':a)-'OTX'.indexOf(b==='△'?'T':b)}).pop();return w==='—'||w==='?'||!w?'O':w}
+function hw(t){var p=h('div','hw');String(t||'').split(/(\[[^\]]*판독[^\]]*\])/).forEach(function(x){if(!x)return;if(x.charAt(0)==='[')p.appendChild(h('span','ill',x.indexOf('불가')>0?'판독 불가':'판독 불확실'));else p.appendChild(document.createTextNode(x))});return p}
 function showE(id){
   var e=ENT[id];M.textContent='';
-  var bk=h('button','back','내 첨삭 통장');bk.onclick=function(){history.replaceState(null,'',location.pathname+location.search);list()};M.appendChild(bk);
+  function back(c){var b=h('button',c,'내 첨삭 통장');b.onclick=function(){history.replaceState(null,'',location.pathname+location.search);list()};return b}
+  M.appendChild(back('back'));
   M.appendChild(h('div',null,null,[h('h1',null,NAME+' '+(e.t||'')),h('p','sub',e.d||'')]));
   var sm=h('section','sum',null,[h('h2',null,'한눈에')]);
   if(e.stat){var st=h('div','stat');e.stat.forEach(function(x){st.appendChild(h('div',null,null,[h('span',null,x[0]),h('b',null,x[1])]))});sm.appendChild(st)}
   if(e.pts){var ul=h('ul','pts');e.pts.forEach(function(p){ul.appendChild(h('li',null,p))});sm.appendChild(ul)}
-  var q=h('div','quick');(e.s||[]).forEach(function(s){var w=(s.mk||[]).slice().sort(function(a,b){return 'OTX'.indexOf(a==='△'?'T':a)-'OTX'.indexOf(b==='△'?'T':b)}).pop()||'O';
-    var b=h('button','q '+cl(w),null,[h('span',null,s.no),h('b',null,w)]);b.onclick=function(){var t=document.getElementById('s'+s.no);if(t){var d=t.querySelector('details');if(d)d.open=true;t.scrollIntoView()}};q.appendChild(b)});
-  sm.appendChild(q);M.appendChild(sm);
-  (e.s||[]).forEach(function(s){M.appendChild(card(s))});
+  M.appendChild(sm);
+  var sh=h('div','sheet',null,[h('div','shead',null,[h('span',null,e.t||''),h('span',null,e.d||'')])]);
+  (e.s||[]).forEach(function(s){sh.appendChild(item(s))});M.appendChild(sh);
+  M.appendChild(back('back bottom'));
   M.appendChild(h('footer',null,'비타민영어클리닉'));window.scrollTo(0,0);
 }
-function card(s){
-  var c=h('section','card');c.id='s'+s.no;
-  var mk=h('div','mks');(s.mk||[]).forEach(function(m,i){mk.appendChild(h('span','mk '+cl(m),null,[h('i',null,MK[i]),h('b',null,m)]))});
-  c.appendChild(h('header',null,null,[h('span','no',s.no),mk]));
-  c.appendChild(h('div','blk mine',null,[h('h4',null,'내가 쓴 해석'),h('p',null,s.me||'')]));
-  var all=(s.mk||[]).every(function(m){return m==='O'}),box=all?h('details',null,null,[h('summary',null,'분석 보기')]):c;
+function item(s){
+  var it=h('div','item');it.id='s'+s.no;
+  var row=h('div','row');row.setAttribute('role','button');row.tabIndex=0;
+  var engT=s.en||(s.ch||[]).map(function(x){return x[1]}).join(' ');
+  var chips=h('div','chips');(s.mk||[]).forEach(function(m,i){var lab=m==='—'?'미표시':(m==='?'?'판독 불가':m);chips.appendChild(h('span','chip '+cl(m),null,[h('span',null,MK[i]),h('b',null,lab)]))});
+  row.appendChild(h('span','no',s.no));
+  var hwr=h('div','hww',null,[hw(s.me)]);var m3=(s.mk||[])[2];if(SV[m3]){var bg=h('span','big');bg.innerHTML=SV[m3];hwr.appendChild(bg)}
+  row.appendChild(h('div',null,null,[h('div','eng',null,[en(engT)]),hwr,chips]));
+  row.appendChild(h('span','chev','▼'));
+  it.appendChild(row);
+  var fb=h('div','fb');
+  if(s.gist)fb.appendChild(h('div','blk gist',null,[h('h4',null,'한 줄'),h('p',null,s.gist)]));
+  if(s.nat)fb.appendChild(h('div','blk',null,[h('h4',null,'자연스러운 해석'),h('p','nat',s.nat)]));
+  var all=(s.mk||[]).every(function(m){return m==='O'});
+  if(s.stuck&&s.stuck.length){var sl=h('ul');s.stuck.forEach(function(x){sl.appendChild(h('li',null,null,[h('span','tag',x[0]),document.createTextNode(x[1])]))});fb.appendChild(h('div','blk stuck',null,[h('h4',null,all?'보완':'부족한 점 · 틀린 점'),sl]))}
+  var det=h('details',null,null,[h('summary',null,'문장 분석')]);
   var rd=h('div','chunks');(s.ch||[]).forEach(function(x){rd.appendChild(h('span','ch '+x[0],null,[en(x[1]),h('span','ko',x[2])]))});
-  box.appendChild(h('div','blk',null,[h('h4',null,'이렇게 읽기'),rd]));
-  if(s.sk){var p=h('p','skel');var a=h('span');a.lang='en';a.setAttribute('translate','no');a.textContent=s.sk[0];p.appendChild(a);p.appendChild(document.createElement('br'));p.appendChild(document.createTextNode(s.sk[1]));box.appendChild(h('div','blk',null,[h('h4',null,'뼈대'),p]))}
-  if(s.rel&&s.rel.length){var u=h('ul','rel');s.rel.forEach(function(r){var l=h('span','pill '+r[0],r[1]);l.lang='en';l.setAttribute('translate','no');var t=h('b',null,r[2]);t.lang='en';t.setAttribute('translate','no');u.appendChild(h('li',null,null,[l,h('span','ar','→'),t,h('span','rk',r[3])]))});box.appendChild(h('div','blk',null,[h('h4',null,'꾸미는 관계'),u]))}
-  if(s.memo&&s.memo.length){var ml=h('ul');s.memo.forEach(function(t){ml.appendChild(h('li',null,t))});box.appendChild(h('div','blk memo',null,[h('h4',null,'문법 메모'),ml]))}
-  if(s.nat)box.appendChild(h('div','blk',null,[h('h4',null,'자연스러운 해석'),h('p','nat',s.nat)]));
-  if(s.stuck&&s.stuck.length){var sl=h('ul');s.stuck.forEach(function(x){sl.appendChild(h('li',null,null,[h('span','tag',x[0]),document.createTextNode(x[1])]))});box.appendChild(h('div','blk stuck',null,[h('h4',null,all?'보완':'막힌 곳'),sl]))}
-  if(all)c.appendChild(box);
-  return c;
+  det.appendChild(h('div','blk',null,[h('h4',null,'이렇게 읽기'),rd]));
+  if(s.sk){var p=h('p','skel');var a=h('span');a.lang='en';a.setAttribute('translate','no');a.textContent=s.sk[0];p.appendChild(a);p.appendChild(document.createElement('br'));p.appendChild(document.createTextNode(s.sk[1]));det.appendChild(h('div','blk',null,[h('h4',null,'뼈대'),p]))}
+  if(s.rel&&s.rel.length){var u=h('ul','rel');s.rel.forEach(function(r){var l=h('span','pill '+r[0],r[1]);l.lang='en';l.setAttribute('translate','no');var t=h('b',null,r[2]);t.lang='en';t.setAttribute('translate','no');u.appendChild(h('li',null,null,[l,h('span','ar','→'),t,h('span','rk',r[3])]))});det.appendChild(h('div','blk',null,[h('h4',null,'꾸미는 관계'),u]))}
+  if(s.memo&&s.memo.length){var ml=h('ul');s.memo.forEach(function(t){ml.appendChild(h('li',null,t))});det.appendChild(h('div','blk memo',null,[h('h4',null,'문법 메모'),ml]))}
+  fb.appendChild(det);it.appendChild(fb);
+  function tg(){it.classList.toggle('open')}
+  row.onclick=tg;row.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();tg()}};
+  return it;
 }
 window.addEventListener('hashchange',function(){if(Object.keys(ENT).length)route()});
 load();
