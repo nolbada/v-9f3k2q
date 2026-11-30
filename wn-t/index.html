@@ -113,8 +113,8 @@ function login(msg){
 var MID2=['이상현','이지호','김하율','최승후','문준서','최신후'];
 var TAB=ls('wn_tab')||'st';if(TAB!=='ask'&&TAB!=='ct')TAB='st';var LIM=Number(ls('wn_lim'))||10;
 var SR=null;
-var RMC={},RMF=0;
-function rmLoad(){if(RMF||!SR)return;RMF=1;var L=SR.students.map(function(s){return s.name}),k=0,run=function(){if(k>=L.length)return;var n=L[k++];postSrv({act:'t_list',name:n,all:1,max:1,limit:1}).then(function(r){if(r&&r.ok&&r.rm!=null){RMC[n]=r.rm;if(TAB==='st'&&STAT&&HI&&HI.length&&document.getElementById('body')&&document.querySelector('.tabs')){STAT=build(SR,HI);draw(SR)}}},function(){}).then(function(){setTimeout(run,200)})};run();run()}
+var RMC={},RMF=0,RMB0={'서승언':3,'김지효':14,'장은율':9,'김린':23,'이동우':1,'김도현':4,'김소희':11,'윤유란':2,'김민서':2,'조혜린':2,'최의준':2};
+function rmLoad(){if(RMF||!SR)return;RMF=1;var L=SR.students.map(function(s){return s.name}),k=0,run=function(){if(k>=L.length)return;var n=L[k++];postSrv({act:'t_list',name:n,all:1,max:1,limit:1}).then(function(r){if(r&&r.ok&&r.rm!=null){RMC[n]=Math.max(0,r.rm-(RMB0[n]||0));if(TAB==='st'&&STAT&&HI&&HI.length&&document.getElementById('body')&&document.querySelector('.tabs')){STAT=build(SR,HI);draw(SR)}}},function(){}).then(function(){setTimeout(run,200)})};run();run()}
 var PRE=null,FC=0;
 /* 261117: 현황 탭은 지난번에 받은 내용을 이 기기에 저장해 두었다가, 다음에 열 때 그것으로 먼저 그리고 뒤에서 새로 받는다(보여 주기만 한다. 컨트롤 탭과 저장은 늘 서버에서 새로 받은 값으로 한다) */
 function tcSig(){var s=String(PW||''),x=5381,i;for(i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return s.length+':'+x}
