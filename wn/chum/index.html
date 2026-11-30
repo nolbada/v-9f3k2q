@@ -70,6 +70,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--ink);padding:6px 0}de
 .post{position:relative;background:#fff3a6;padding:10px 12px 10px 34px;font-family:"Nanum Pen Script","Gaegu","Segoe Print",cursive;font-size:19px;line-height:1.35;color:#3b3520;box-shadow:2px 3px 6px rgba(60,50,20,.18);border-radius:2px}
 .post:nth-child(odd){transform:rotate(-.8deg)}.post:nth-child(even){transform:rotate(.7deg);background:#ffe9a8}
 .post i{position:absolute;left:9px;top:10px;font-style:normal;font-family:system-ui,sans-serif;font-size:12px;font-weight:700;color:#fff;background:#d4202f;border-radius:50%;width:18px;height:18px;line-height:18px;text-align:center}
+.hx>.blk,.hx>details{margin-top:12px}.fb>.hx{margin-top:4px}
 footer{text-align:center;color:var(--mute);font-size:12px;padding-top:8px}
 </style></head><body><main id="m"><div class="empty">불러오는 중</div></main>
 <script>
@@ -147,7 +148,7 @@ function item(s){
   if(s.sk){var p=h('p','skel');var a=h('span');a.lang='en';a.setAttribute('translate','no');a.textContent=s.sk[0];p.appendChild(a);p.appendChild(document.createElement('br'));p.appendChild(document.createTextNode(s.sk[1]));det.appendChild(h('div','blk',null,[h('h4',null,'뼈대'),p]))}
   if(s.rel&&s.rel.length){var u=h('ul','rel');s.rel.forEach(function(r){var l=h('span','pill '+r[0],r[1]);l.lang='en';l.setAttribute('translate','no');var t=h('b',null,r[2]);t.lang='en';t.setAttribute('translate','no');u.appendChild(h('li',null,null,[l,h('span','ar','→'),t,h('span','rk',r[3])]))});det.appendChild(h('div','blk',null,[h('h4',null,'꾸미는 관계'),u]))}
   if(s.memo&&s.memo.length){var ml=h('ul');s.memo.forEach(function(t){ml.appendChild(h('li',null,t))});det.appendChild(h('div','blk memo',null,[h('h4',null,'문법 메모'),ml]))}
-  fb.appendChild(det);it.appendChild(fb);
+  fb.appendChild(det);if(s.mark&&s.mark.length){var ex=h('details','hx',null,[h('summary',null,'해설')]);[].slice.call(fb.children).forEach(function(c){if(!c.classList.contains('pen')&&!c.classList.contains('posts'))ex.appendChild(c)});fb.appendChild(ex)}it.appendChild(fb);
   function tg(){it.classList.toggle('open')}
   row.onclick=tg;row.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();tg()}};
   return it;
