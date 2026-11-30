@@ -193,7 +193,7 @@ function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'
 function post(b){var one=function(){var ac=window.AbortController?new AbortController():null;var tm=ac?setTimeout(function(){ac.abort()},b.act==='list'?25000:60000):0;return fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(b),signal:ac?ac.signal:undefined}).then(function(r){return r.json()}).then(function(x){clearTimeout(tm);return x},function(e){clearTimeout(tm);throw e})};
 if(b.act!=='list')return one();
 var tr=0;var go=function(){return one().catch(function(e){if(++tr>=4)throw e;return new Promise(function(ok){setTimeout(ok,900*tr)}).then(go)})};return go()}
-function name(){if(/[?&]t=1(&|$)/.test(location.search))return'신유정'+((/[?&]c=([AB])(&|$)/.exec(location.search)||[])[1]||'');return(ls('wn_name')||ls('recm_name')||ls('rec_name')||'').replace(/\s+/g,'')}
+function name(){if(/[?&]t=1(&|$)/.test(location.search))return'신유정'+((/[?&]c=([AB])(&|$)/.exec(location.search)||[])[1]||'');var __n=(ls('wn_name')||ls('recm_name')||ls('rec_name')||'').replace(/\s+/g,'');return({'이동우':1})[__n]?'':__n}
 function dshow(d){if(!d)return'';var p=d.split('-');var w=WD[new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).getUTCDay()];return(+p[1])+'/'+(+p[2])+'('+w+')'}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function rq(){try{return JSON.parse(ls('wn_rq')||'[]')}catch(e){return[]}}
@@ -210,7 +210,7 @@ function flushR(){
 function login(){
   $.innerHTML='<h1>로드맵</h1><div class="card"><input class="tx" id="nm" type="text" autocomplete="off" placeholder="이름"><button class="btn pri" id="go">시작</button><div class="msg" id="m"></div></div>';
   document.getElementById('go').onclick=function(){
-    var v=(document.getElementById('nm').value||'').replace(/\s+/g,'');if(!v)return;
+    var v=(document.getElementById('nm').value||'').replace(/\s+/g,'');if(!v)return; if(({'이동우':1})[v]){document.getElementById('m').textContent='등록된 이름이 아니에요.';return}
     var b=this;b.disabled=true;document.getElementById('m').textContent='확인 중...';
     var viaSrv=function(){post({act:'list',name:v,pin:PIN}).then(function(r){
       if(r&&r.ok){ss('wn_name',v);home(r)}
