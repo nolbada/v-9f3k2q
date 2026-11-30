@@ -379,7 +379,7 @@ function build(){
     w.kan.forEach(function(k,ki){
       var box=el('div','kan'),ks=S.k[ki];box.id='qb'+wi+'_'+ki;
       var mk=(k.sense.match(/^[❶❷❸❹❺❻]+/)||[''])[0];
-      var hint=el('div','','<span class="tag">'+k.pos+'</span>'+(mk?'<span class="tag">'+mk+'</span>':''));
+      var hint=el('div','','<span class="tag">'+k.pos+'</span>'+(mk?'<span class="tag">'+mk+'</span>':'')+'<span class="sense">'+esc(k.sense.replace(/^[❶❷❸❹❺❻]+\s*/,''))+'</span>');
       box.appendChild(hint);
       function reveal(){if(hint.querySelector('.sense'))return;hint.insertAdjacentHTML('beforeend','<span class="sense">'+esc(k.sense.replace(/^[❶❷❸❹❺❻]+\s*/,''))+'</span>')}
       reveal();
