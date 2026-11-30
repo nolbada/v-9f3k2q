@@ -118,14 +118,12 @@ function render(){
  h+='<button class="nb" onclick="goIdx('+its.length+')" title="결과">결과</button></div>';
  h+='<div class="card"><span class="tag">'+esc(STEPS[st.tab].name)+' · '+d.no+'번</span><div class="qt">'+esc(d.qtype)+(d.page?' · 교재 '+d.page+'쪽':'')+'</div>';
  if(!r.done){
-  h+='<button class="btn s" onclick="useHint(\''+d.id+'\',1)">'+(r.h>=1?'먼저 볼 것 (열려 있어요)':'먼저 볼 것 보기')+'</button>';
-  if(r.h>=1){
+  {
    h+='<div class="hint">'+hl(d.h1)+'</div>';
    if(d.words&&d.words.length){h+='<div class="lab">단어 뜻</div><div class="chips">'+d.words.map(function(w){return '<span><b>'+esc(w[0])+'</b> '+esc(w[1])+'</span>'}).join("")+'</div>'}
    if(d.concept&&d.concept.length){h+='<div class="cn">'+d.concept.map(function(c){return '<a href="'+cockLink(c)+'">개념 보기 · '+esc(CONCEPT_NAMES[c]||c)+'</a>'}).join("")+'</div>'}
-   if(r.h<2)h+='<button class="btn g" onclick="useHint(\''+d.id+'\',2)">아직 막혀요 · 한 걸음 더</button>';
   }
-  if(r.h>=2)h+='<div class="hint two">'+hl(d.h2)+'</div>';
+  h+='<div class="hint two">'+hl(d.h2)+'</div>';
   if(d.type==="mc"){
    var labs=d.opts.map(function(o){return o.n});
    var multi=d.ans.indexOf(",")>=0,sel=r.sel||[];
@@ -170,7 +168,6 @@ function answerView(d,r){
   h+='<div class="pen"><div class="ph">'+PEN+'핵심 한 줄 · 책 문제 아래 공백에 쓰세요</div><div class="pt">'+esc(d.pencil).replace("___",'<span class="bl'+(r.pen?' show':'')+'">'+esc(d.pencilKey||"")+'</span>')+'</div>'+(r.pen?'':'<button class="btn s" onclick="penDone(\''+d.id+'\')">책에 썼어요</button>')+'</div>';
  }
  if(d.concept&&d.concept.length){h+='<div class="cn">'+d.concept.map(function(c){return '<a href="'+cockLink(c)+'">개념 다시 보기 · '+esc(CONCEPT_NAMES[c]||c)+'</a>'}).join("")+'</div>'}
- var hu=r.h||0;h+='<div class="meter">'+(hu===0?'힌트 없이 풀었어요':(hu===1?'먼저 볼 것으로 풀었어요':'한 걸음 더까지 보고 풀었어요'))+'</div>';
  return h;
 }
 function summary(){

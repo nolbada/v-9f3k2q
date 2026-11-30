@@ -123,10 +123,9 @@ function trBlock(d){
 function toggleTr(){st.trOpen=!st.trOpen;render()}
 function hintBlock(d,r,after){
  var h="";
- if(!r.h1){h+='<button class="btn s" onclick="useHint(\''+d.id+'\')">막히면 힌트 1 보기</button>';return h}
  h+='<div class="lab">힌트 1</div><div class="hint">'+hl(d.h1)+'</div>';
  if(d.words&&d.words.length)h+='<div class="lab">단어 뜻</div><div class="chips">'+d.words.map(function(w){return '<span><b>'+esc(w[0])+'</b> '+esc(w[1])+'</span>'}).join("")+'</div>';
- if(after){h+='<div class="lab">힌트 2</div><div class="hint two">'+hl(d.h2)+'</div>';
+ {h+='<div class="lab">힌트 2</div><div class="hint two">'+hl(d.h2)+'</div>';
   if(d.concept&&d.concept.length)h+='<div class="cn">'+d.concept.map(function(c){return '<a href="'+cockLink(c)+'">개념 보기 · '+esc(CONCEPT_NAMES[c]||c)+'</a>'}).join("")+'</div>'}
  return h}
 function useHint(id){var r=rec(id);r.h1=1;r.nh=(r.nh||0)+1;sv();render()}
