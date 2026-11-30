@@ -12,6 +12,7 @@ html,body{height:100%;overflow:hidden}
 body{word-break:keep-all;font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:#f3efe7;color:#22252b;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #app{height:100%;display:flex;flex-direction:column}
 #top{display:flex;align-items:center;gap:18px;padding:10px 22px;background:#fff;border-bottom:1px solid #e2dccf;flex-wrap:wrap}
+#bk{font-weight:700;font-size:17px;color:#55504a;text-decoration:none;border:2px solid #ddd6c8;border-radius:999px;padding:6px 14px;background:#fff;white-space:nowrap}
 #ttl{font-weight:900;font-size:22px;color:#2c3038;letter-spacing:-.02em}
 #tabs{display:flex;gap:8px}
 .tab{border:2px solid #ddd6c8;background:#fff;color:#55504a;font-weight:700;font-size:20px;font-family:inherit;padding:7px 18px;border-radius:999px;cursor:pointer}
@@ -120,7 +121,7 @@ svg.ov text{font:700 15px "Noto Sans KR",sans-serif;fill:#55504a}
 </head>
 <body>
 <div id="app">
- <div id="top"><div id="ttl">비단챌 문장 성분</div><div id="tabs"></div><div id="nums"></div><button id="posbtn">단어 품사</button></div>
+ <div id="top"><a id="bk" href="/vita/board.html#cls">수업자료</a><div id="ttl">비단챌 문장 성분</div><div id="tabs"></div><div id="nums"></div><button id="posbtn">단어 품사</button></div>
  <div id="main"><div id="stage"><div id="ask"></div><div id="stagein"><div id="row"></div><svg class="ov" id="ov"></svg></div><div id="fstrip"></div><div id="below"></div></div>
   <div id="nav"><div id="nb"></div><div id="nf"></div></div></div>
  <div id="dots"></div>
