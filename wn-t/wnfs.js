@@ -81,7 +81,7 @@ var ACT={
       if(a[0])parseWn(n2,a[0],all);
       var rows=shiftNx(all.filter(function(r){return r.name===n2&&!r.grad}),a[1]);
       var dueq=rows.filter(function(r){return r.ask&&r.nx&&r.nx<=t2}).sort(byPriority);
-      if(q.all)return {ok:true,today:t2,items:rows.slice().sort(byPriority).slice(0,Number(q.max)||300).map(pub),askDue:dueq.length,total:rows.length,all:true};
+      if(q.all)return {ok:true,today:t2,items:rows.slice().sort(byPriority).slice(0,Number(q.max)||3000).map(pub),askDue:dueq.length,total:rows.length,all:true};
       return {ok:true,today:t2,items:dueq.slice(0,lim).map(pub),askDue:dueq.length,total:rows.length};
     });
   },
