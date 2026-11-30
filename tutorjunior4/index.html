@@ -136,8 +136,28 @@ header p{margin:0;color:var(--muted);font-size:13px}
 <div class="tabs" role="tablist" id="tabs"></div>
 <div id="view"></div>
 </div>
-<script src="data.js"></script>
-<script>
+<script type="module">
+(async function(){
+var BOOK="tutorjunior4",IDS={"1":["rj4-01-1","rj4-01-2","rj4-01-3","rj4-01-4"],"2":["rj4-02-1","rj4-02-2","rj4-02-3","rj4-02-4"],"3":["rj4-03-1","rj4-03-2","rj4-03-3","rj4-03-4"],"4":["rj4-04-1","rj4-04-2","rj4-04-3","rj4-04-4"],"5":["rj4-05-1","rj4-05-2","rj4-05-3","rj4-05-4"],"6":["rj4-06-1","rj4-06-2","rj4-06-3","rj4-06-4"],"7":["rj4-07-1","rj4-07-2","rj4-07-3","rj4-07-4"],"8":["rj4-08-1","rj4-08-2","rj4-08-3","rj4-08-4"],"9":["rj4-09-1","rj4-09-2","rj4-09-3","rj4-09-4"],"10":["rj4-10-1","rj4-10-2","rj4-10-3","rj4-10-4"]};
+var view=document.getElementById("view");
+function msg(t){if(view){view.textContent="";var d=document.createElement("div");d.style.cssText="padding:40px 20px;text-align:center;font-size:16px;line-height:1.7";d.textContent=t;view.appendChild(d)}}
+msg("불러오는 중");
+try{
+var F=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
+var A=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js");
+var S=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
+var APP;try{APP=F.getApp()}catch(e){APP=F.initializeApp({apiKey:"AIzaSyC88G-OjMJOqVqnIVqunzh7fvk91wtKKnA",authDomain:"nolbada.github.io",projectId:"h-roadmap",appId:"1:575520405083:web:b9f40b64cb0ae3d1a9317e"})}
+var au=A.getAuth(APP);try{await A.setPersistence(au,A.browserLocalPersistence)}catch(e){}
+await au.authStateReady();
+if(!au.currentUser){msg("로그인이 필요합니다. 보드에서 로그인한 뒤 다시 열어 주세요.");return}
+var db=S.getFirestore(APP),U={},ks=Object.keys(IDS);
+await Promise.all(ks.map(function(k){return Promise.all(IDS[k].map(function(id){return S.getDoc(S.doc(db,"bk",BOOK+"__"+id)).then(function(s){if(!s.exists())throw 0;return JSON.parse(s.data().j)})})).then(function(a){U[k]=a})}));
+window.U=U;
+var s=document.createElement("script");s.textContent=document.getElementById("appsrc").textContent;document.body.appendChild(s);
+}catch(e){msg("지문을 불러오지 못했습니다. 로그인 상태를 확인해 주세요.")}
+})();
+</script>
+<script type="text/plain" id="appsrc">
 var KEY="tutorjunior4";
 var META={"secs":{"1":"Section 01","2":"Section 02","3":"Section 03","4":"Section 04","5":"Section 05","6":"Section 06","7":"Section 07","8":"Section 08","9":"Section 09","10":"Section 10"},"labs":{"rj4-01-1":"1번","rj4-01-2":"2번","rj4-01-3":"3번","rj4-01-4":"4번","rj4-02-1":"1번","rj4-02-2":"2번","rj4-02-3":"3번","rj4-02-4":"4번","rj4-03-1":"1번","rj4-03-2":"2번","rj4-03-3":"3번","rj4-03-4":"4번","rj4-04-1":"1번","rj4-04-2":"2번","rj4-04-3":"3번","rj4-04-4":"4번","rj4-05-1":"1번","rj4-05-2":"2번","rj4-05-3":"3번","rj4-05-4":"4번","rj4-06-1":"1번","rj4-06-2":"2번","rj4-06-3":"3번","rj4-06-4":"4번","rj4-07-1":"1번","rj4-07-2":"2번","rj4-07-3":"3번","rj4-07-4":"4번","rj4-08-1":"1번","rj4-08-2":"2번","rj4-08-3":"3번","rj4-08-4":"4번","rj4-09-1":"1번","rj4-09-2":"2번","rj4-09-3":"3번","rj4-09-4":"4번","rj4-10-1":"1번","rj4-10-2":"2번","rj4-10-3":"3번","rj4-10-4":"4번"}};
 var LEGACY=["b1done"];
