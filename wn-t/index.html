@@ -85,6 +85,8 @@ function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function tget(){try{var o=JSON.parse(ls('wn_tested')||'{}');return o.d===kst()?(o.m||{}):{}}catch(e){return{}}}
 function lastFri(){var d=kst(),w=pd(d).getUTCDay();return addd(d,-((w+2)%7))}
+function nextFri0(){var d=kst(),w=pd(d).getUTCDay();return addd(d,(5-w+7)%7)}
+function topFri(){var n=nextFri0();return frOpen(n)?n:lastFri()}
 var SPD=null,PEND=(function(){try{return JSON.parse(ls('wn_sp_pend')||'{}')}catch(e){return{}}})(),SAV=0;
 function pendSave(){ss('wn_sp_pend',JSON.stringify(PEND))}
 function spFlush(){var keys=Object.keys(PEND);if(!keys.length)return Promise.resolve(true);return ctlRead().then(function(m){var by={},d={},sent=keys.slice();keys.forEach(function(k){var i=k.indexOf('|'),dd=k.slice(0,i),n=k.slice(i+1);(by[n]=by[n]||[]).push([dd,PEND[k]])});Object.keys(by).forEach(function(n){var c=JSON.parse(JSON.stringify(ctlOf(m,n)));c.sp=c.sp||{};by[n].forEach(function(p){if(p[1])c.sp[p[0]]=p[1];else delete c.sp[p[0]]});d[n]={v:{s:JSON.stringify(c)},t:Date.now()};by[n].c=c});return kvx({act:'put',id:CTL_ID,data:d}).then(function(r){return r.json()}).then(function(res){if(!res||res.ok===false)throw 0;CTM=CTM||{};Object.keys(by).forEach(function(n){CTM[n]=by[n].c});sent.forEach(function(k){delete PEND[k]})})}).then(function(){pendSave();return true},function(){pendSave();return false})}
@@ -141,11 +143,11 @@ function mainDraw(r){
 }
 function asklist(r,sk){
   if(!sk){ctlRead().then(function(m){CTM=m;if(document.getElementById('lim')&&!SAV)asklist(r,1)},function(){});return asklist(r,1)}
-  if(!SPD)SPD=lastFri();
+  if(!SPD)SPD=topFri();
   setTimeout(function(){prefetch(r)},1500);
   var b=document.getElementById('body');
   var ss_=r.students.slice().sort(function(a,c){return c.total-a.total||(a.name<c.name?-1:1)});
-  var h='<div style="display:flex;align-items:center;gap:8px;margin:0 0 10px"><button class="sbtn" id="spp"'+(SPD<='2026-11-06'?' disabled':'')+'>&lsaquo;</button><b style="flex:1;text-align:center">말하기 시험 '+dshow(SPD)+'</b><button class="sbtn" id="spn"'+(SPD>=lastFri()?' disabled':'')+'>&rsaquo;</button></div><div class="seg" id="lim">'+[5,10,15].map(function(x){return'<button data-l="'+x+'"'+(x===LIM?' class="on"':'')+'>'+x+'개</button>'}).join('')+'</div>';
+  var h='<div style="display:flex;align-items:center;gap:8px;margin:0 0 10px"><button class="sbtn" id="spp"'+(SPD<='2026-11-06'?' disabled':'')+'>&lsaquo;</button><b style="flex:1;text-align:center">말하기 시험 '+dshow(SPD)+'</b><button class="sbtn" id="spn"'+(SPD>=topFri()?' disabled':'')+'>&rsaquo;</button></div><div class="seg" id="lim">'+[5,10,15].map(function(x){return'<button data-l="'+x+'"'+(x===LIM?' class="on"':'')+'>'+x+'개</button>'}).join('')+'</div>';
   var T=tget();
   ss_.forEach(function(s){var t=T[s.name],pk=SPD+'|'+s.name,pv=PEND[pk],pn=pv!==undefined,sp=pn?pv:(ctlOf(CTM,s.name).sp||{})[SPD];h+='<button class="st'+(sp===1?' done':sp===2?' abs':'')+'" data-n="'+esc(s.name)+'"><span class="nm">'+esc(s.name)+'<small>'+esc(s.grade)+(s.school?' · '+esc(s.school):'')+' · 질문 대기 '+s.askDue+(sp===1?' · 완료'+((t&&(t.ok+t.ng))?' '+t.ok+'/'+(t.ok+t.ng):''):sp===2?' · 결석':'')+(pn?' · 저장 전':'')+'</small></span><span class="mk" data-m="'+esc(s.name)+'">'+(sp===1?'해제':'시험 봄')+'</span><span class="mk" data-a="'+esc(s.name)+'">'+(sp===2?'결석 해제':'결석')+'</span><span class="pill'+(s.total?'':' z')+'">'+s.total+'개</span></button>'});
   var PN=Object.keys(PEND).length;if(PN)h+='<div style="position:sticky;bottom:10px;margin-top:12px"><button class="btn pri" id="spsave"'+(SAV?' disabled':'')+'>'+(SAV?'저장 중... 기다려 주세요':'저장하기 ('+PN+'명)')+'</button></div>';
@@ -237,14 +239,14 @@ function fzPull(n,r,K){
     var cx=frCtxT(n,K,m,0);if(!cx)return;var L=frBuild(fzIt(r,n),K,cx);if(!L.length)return;
     var d={};d[K]={v:{s:JSON.stringify(L)},t:1};return put(d)})
 }
-function wbuild(r,n){var K=SPD||lastFri();var li=spList(fzIt(r,n),K,n);return{n:n,K:K,fz:!!(fzT(n)[K]&&fzT(n)[K].length),items:li,askDue:0,total:li.length}}
+function wbuild(r,n){var K=SPD||topFri();var li=spList(fzIt(r,n),K,n);return{n:n,K:K,fz:!!(fzT(n)[K]&&fzT(n)[K].length),items:li,askDue:0,total:li.length}}
 function wlist(n){
   var c=WLR[n];
   if(c){WL=wbuild(c,n);drawWL()}else $.innerHTML='<div class="msg">불러오는 중...</div>';
   post({act:'t_list',name:n,all:1,max:300,limit:LIM}).then(function(r){
     if(!r||!r.ok){if(!c)main();return}
     WLR[n]=r;
-    return fzPull(n,r,SPD||lastFri()).then(function(){if(!c||(document.getElementById('oral')&&WL&&WL.n===n)){WL=wbuild(r,n);drawWL()}});
+    return fzPull(n,r,SPD||topFri()).then(function(){if(!c||(document.getElementById('oral')&&WL&&WL.n===n)){WL=wbuild(r,n);drawWL()}});
   },function(){if(!c)main()});
 }
 function prefetch(r){
@@ -253,7 +255,7 @@ function prefetch(r){
   (function nx(){
     var n=names.shift();
     if(!n||PQ.length){PF=0;return}
-    post({act:'t_list',name:n,all:1,max:300,limit:LIM}).then(function(x){if(x&&x.ok){WLR[n]=x;return fzPull(n,x,SPD||lastFri())}},function(){}).then(function(){setTimeout(nx,300)});
+    post({act:'t_list',name:n,all:1,max:300,limit:LIM}).then(function(x){if(x&&x.ok){WLR[n]=x;return fzPull(n,x,SPD||topFri())}},function(){}).then(function(){setTimeout(nx,300)});
   })();
 }
 function drawWL(){
