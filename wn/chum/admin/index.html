@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="ko" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>첨삭 입력</title>
+<style>
+body{margin:0;font:15px/1.6 -apple-system,"Noto Sans KR",sans-serif;background:#f4f5fa;color:#222}
+main{max-width:720px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:20px;color:#3b4470;margin:6px 0 14px}
+label{display:block;font-weight:700;margin:14px 0 4px;font-size:13px;color:#3b4470}
+input,textarea{width:100%;box-sizing:border-box;border:1px solid #c9cde0;border-radius:8px;padding:10px;font:inherit;background:#fff}
+textarea{height:260px;font:12.5px/1.5 monospace}
+button{border:0;border-radius:8px;padding:11px 16px;font:inherit;font-weight:700;background:#3b4470;color:#fff;margin:12px 8px 0 0}
+button.g{background:#e3e6f2;color:#3b4470}
+.msg{margin-top:14px;font-weight:700;color:#1d5c8a;white-space:pre-wrap}.msg.err{color:#b33}
+</style></head><body><main>
+<h1>첨삭 입력</h1>
+<div id="app"><div class="msg">불러오는 중</div></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,setDoc,getDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+var CFG={apiKey:"AIzaSyC88G-OjMJOqVqnIVqunzh7fvk91wtKKnA",authDomain:"nolbada.github.io",projectId:"h-roadmap",appId:"1:575520405083:web:b9f40b64cb0ae3d1a9317e"};
+var OK=["nolbada727@gmail.com","ysbada@gmail.com"];
+var app=initializeApp(CFG,"chumadm"),auth=getAuth(app),db=getFirestore(app),A=document.getElementById('app');
+function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function login(){A.textContent='';var b=h('button',null,'구글로 로그인');b.onclick=function(){signInWithPopup(auth,new GoogleAuthProvider()).catch(function(e){say('로그인 실패: '+e.code,1)})};A.appendChild(b);A.appendChild(h('div','msg err','')).id='ms'}
+function say(t,err){var m=document.getElementById('ms');if(!m){m=h('div','msg');m.id='ms';A.appendChild(m)}m.className='msg'+(err?' err':'');m.textContent=t}
+function form(u){
+  A.textContent='';
+  A.appendChild(h('div','msg',u.email+' 로 로그인됨'));
+  var l1=h('label',null,'학생 이름'),n=h('input');l1.appendChild(n);
+  var l2=h('label',null,'주차 키 (날짜 8자리, 예: 20261128)'),k=h('input');l2.appendChild(k);
+  var l3=h('label',null,'첨삭 데이터 (JSON 전체)'),t=h('textarea');l3.appendChild(t);
+  var s=h('button',null,'저장'),o=h('button','g','로그아웃');
+  s.onclick=async function(){
+    var nm=n.value.replace(/\s+/g,''),key=k.value.trim(),obj;
+    if(!nm||!/^\d{8}$/.test(key)){say('이름과 8자리 날짜 키를 확인해 주세요',1);return}
+    try{obj=JSON.parse(t.value)}catch(e){say('JSON 형식 오류: '+e.message,1);return}
+    if(!obj||!obj.s||!obj.s.length){say('문장(s)이 비어 있습니다',1);return}
+    s.disabled=true;
+    try{
+      var f={};f['w'+key]=JSON.stringify(obj);
+      await setDoc(doc(db,'chum',nm),f,{merge:true});
+      var r=await getDoc(doc(db,'chum',nm)),back=r.exists()&&r.data()['w'+key];
+      say(back&&JSON.parse(back).s.length===obj.s.length?('저장 완료: '+nm+' · '+key+' · '+obj.s.length+'문장'):'저장했지만 다시 읽기 확인이 안 됐습니다',!back);
+    }catch(e){say('저장 실패: '+(e.code||e.message),1)}
+    s.disabled=false;
+  };
+  o.onclick=function(){signOut(auth)};
+  A.appendChild(l1);A.appendChild(l2);A.appendChild(l3);A.appendChild(s);A.appendChild(o);
+  var m=h('div','msg');m.id='ms';A.appendChild(m);
+}
+onAuthStateChanged(auth,function(u){
+  if(!u){login();return}
+  if(OK.indexOf((u.email||'').toLowerCase())<0){signOut(auth);login();say('허용되지 않은 계정입니다',1);return}
+  form(u);
+});
+</script></main></body></html>
