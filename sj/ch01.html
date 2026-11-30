@@ -348,7 +348,7 @@ function showNote(word,key){
     $("#nb").textContent="("+e.b+" · "+e.m+")";
     if(!looked[e.b]) looked[e.b]={c:0,x:e.c,m:e.m};
     looked[e.b].c++; looked[e.b].x=e.c;
-    lastTap={k:key,b:e.b};if(window.WN&&WN.tap)WN.tap([{w:e.b,m:(e.f&&e.m)?e.m:e.c,src:"천일문S",how:"터치",ask:true}]);
+    lastTap={k:key,b:e.b};if(window.WN&&WN.tap&&!/^(a|an|the|of|in|on|at|to|for|from|by|with|as|into|about|out|up|down|over|under|off|and|but|or|so|if|that|which|who|whom|whose|what|where|when|while|than|though|because|this|these|those|some|any|many|much|each|every|all|both|either|neither|not|no|i|me|my|you|your|he|him|his|she|her|it|its|we|us|our|they|them|their|be|am|is|are|was|were|been|being|have|has|had|do|does|did|can|could|will|would|may|might|must|shall|should|there|here)$/i.test(String(e.b).trim()))WN.tap([{w:e.b,m:(e.f&&e.m)?e.m:e.c,src:"천일문S",how:"터치",ask:true}]);
   } else {
     $("#nf").textContent="";
     nm.textContent="단어 자료에 없음";
