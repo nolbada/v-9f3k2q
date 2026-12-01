@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko" translate="no"><head><meta charset="utf-8">
+<meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>미니모의고사</title></head><body>
+<script>
+(function(){
+var P='/v-9f3k2q/mm/',SRC='/via-high/h/minimock/';
+var q=new URLSearchParams(location.search),a=q.get('a')||'index.html';
+if(!/^[A-Za-z0-9_\-\/.]+$/.test(a)||a.indexOf('..')>-1||a.charAt(0)==='/')a='index.html';
+if(/\/$/.test(a))a+='index.html';
+var url=SRC+a,base=url.replace(/[^\/]*$/,'');
+function shim(P,SRC){
+var S=Storage.prototype,LS=window.localStorage,SS=window.sessionStorage,oG=S.getItem,oS=S.setItem,oR=S.removeItem,oC=S.clear,oK=S.key,MK='__mm_mem',m={};
+try{m=JSON.parse(oG.call(LS,MK)||'{}')}catch(e){}
+if(!m.wn_name)m.wn_name='공용';
+function sv(){try{oS.call(LS,MK,JSON.stringify(m))}catch(e){}}
+function real(t){return t===SS||t===LS&&false}
+S.getItem=function(k){if(this===SS)return oG.call(this,k);return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null};
+S.setItem=function(k,v){if(this===SS)return oS.call(this,k,v);m[k]=String(v);sv()};
+S.removeItem=function(k){if(this===SS)return oR.call(this,k);delete m[k];sv()};
+S.clear=function(){if(this===SS)return oC.call(this);m={wn_name:'공용'};sv()};
+S.key=function(i){if(this===SS)return oK.call(this,i);return Object.keys(m)[i]||null};
+var oF=window.fetch;
+window.fetch=function(u){var s=typeof u==='string'?u:(u&&u.url)||'';if(/script\.google\.com|googleusercontent\.com/.test(s))return Promise.resolve(new Response('{"ok":true,"items":[]}',{status:200,headers:{'Content-Type':'application/json'}}));return oF.apply(this,arguments)};
+if(navigator.sendBeacon)navigator.sendBeacon=function(){return true};
+document.addEventListener('click',function(ev){
+var el=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;
+if(!el||el.target==='_blank')return;
+var h=el.getAttribute('href');if(!h||/^(#|javascript:|mailto:|tel:)/i.test(h))return;
+var u;try{u=new URL(el.href)}catch(e){return}
+if(u.origin!==location.origin)return;
+if(u.pathname.indexOf(SRC)===0){ev.preventDefault();location.href=P+'?a='+u.pathname.slice(SRC.length)+u.hash;return}
+if(u.pathname.indexOf(P)===0)return;
+ev.preventDefault();location.href=P;
+},true);
+}
+var inj='<base href="'+base+'"><script>('+shim.toString()+')('+JSON.stringify(P)+','+JSON.stringify(SRC)+')<\/script>';
+fetch(url,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(html){
+var out=/<head[^>]*>/i.test(html)?html.replace(/<head[^>]*>/i,function(x){return x+inj}):inj+html;
+document.open();document.write(out);document.close();
+}).catch(function(){document.body.textContent='열 수 없습니다. 잠시 뒤 다시 시도해 주세요.'});
+})();
+</script>
+</body></html>
