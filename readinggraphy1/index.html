@@ -136,28 +136,8 @@ header p{margin:0;color:var(--muted);font-size:13px}
 <div class="tabs" role="tablist" id="tabs"></div>
 <div id="view"></div>
 </div>
-<script type="module">
-(async function(){
-var BOOK="readinggraphy1",IDS={"1":["rg1-01-1","rg1-01-2","rg1-01-3"],"2":["rg1-02-1","rg1-02-2","rg1-02-3"],"3":["rg1-03-1","rg1-03-2","rg1-03-3"],"4":["rg1-04-1","rg1-04-2","rg1-04-3"],"5":["rg1-05-1","rg1-05-2","rg1-05-3"],"6":["rg1-06-1","rg1-06-2","rg1-06-3"],"7":["rg1-07-1","rg1-07-2","rg1-07-3"],"8":["rg1-08-1","rg1-08-2","rg1-08-3"],"9":["rg1-09-1","rg1-09-2","rg1-09-3"],"10":["rg1-10-1","rg1-10-2","rg1-10-3"],"11":["rg1-11-1","rg1-11-2","rg1-11-3"],"12":["rg1-12-1","rg1-12-2","rg1-12-3"]};
-var view=document.getElementById("view");
-function msg(t){if(view){view.textContent="";var d=document.createElement("div");d.style.cssText="padding:40px 20px;text-align:center;font-size:16px;line-height:1.7";d.textContent=t;view.appendChild(d)}}
-msg("불러오는 중");
-try{
-var F=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
-var A=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js");
-var S=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
-var APP;try{APP=F.getApp()}catch(e){APP=F.initializeApp({apiKey:"AIzaSyC88G-OjMJOqVqnIVqunzh7fvk91wtKKnA",authDomain:"nolbada.github.io",projectId:"h-roadmap",appId:"1:575520405083:web:b9f40b64cb0ae3d1a9317e"})}
-var au=A.getAuth(APP);try{await A.setPersistence(au,A.browserLocalPersistence)}catch(e){}
-await au.authStateReady();
-if(!au.currentUser){msg("로그인이 필요합니다. 보드에서 로그인한 뒤 다시 열어 주세요.");return}
-var db=S.getFirestore(APP),U={},ks=Object.keys(IDS);
-await Promise.all(ks.map(function(k){return Promise.all(IDS[k].map(function(id){return S.getDoc(S.doc(db,"bk",BOOK+"__"+id)).then(function(s){if(!s.exists())throw 0;return JSON.parse(s.data().j)})})).then(function(a){U[k]=a})}));
-window.U=U;
-var s=document.createElement("script");s.textContent=document.getElementById("appsrc").textContent;document.body.appendChild(s);
-}catch(e){msg("지문을 불러오지 못했습니다. 로그인 상태를 확인해 주세요.")}
-})();
-</script>
-<script type="text/plain" id="appsrc">
+<script src="data.js"></script>
+<script>
 var KEY="readinggraphy1";
 var META={"secs":{"1":"UNIT 01","2":"UNIT 02","3":"UNIT 03","4":"UNIT 04","5":"UNIT 05","6":"UNIT 06","7":"UNIT 07","8":"UNIT 08","9":"UNIT 09","10":"UNIT 10","11":"UNIT 11","12":"UNIT 12"},"labs":{"rg1-01-1":"01번","rg1-01-2":"02번","rg1-01-3":"03번","rg1-02-1":"04번","rg1-02-2":"05번","rg1-02-3":"06번","rg1-03-1":"07번","rg1-03-2":"08번","rg1-03-3":"09번","rg1-04-1":"10번","rg1-04-2":"11번","rg1-04-3":"12번","rg1-05-1":"13번","rg1-05-2":"14번","rg1-05-3":"15번","rg1-06-1":"16번","rg1-06-2":"17번","rg1-06-3":"18번","rg1-07-1":"19번","rg1-07-2":"20번","rg1-07-3":"21번","rg1-08-1":"22번","rg1-08-2":"23번","rg1-08-3":"24번","rg1-09-1":"25번","rg1-09-2":"26번","rg1-09-3":"27번","rg1-10-1":"28번","rg1-10-2":"29번","rg1-10-3":"30번","rg1-11-1":"31번","rg1-11-2":"32번","rg1-11-3":"33번","rg1-12-1":"34번","rg1-12-2":"35번","rg1-12-3":"36번"}};
 var LEGACY=["b1done"];
