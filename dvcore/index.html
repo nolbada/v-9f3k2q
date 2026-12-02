@@ -3,7 +3,7 @@
 <script>/* 보드에서 열렸을 때(261118): EM보드에 들어와 있는 학생 이름을 이 화면의 이름으로 쓴다(이 화면이 떠 있는 동안만. 폰에 저장된 로드맵 이름은 바꾸지 않는다).
    공용 폰에 다른 학생의 로드맵 이름이 남아 있어도 기록이 그 학생 것으로 가지 않게 하려는 것. 보드 밖에서 열면 아무 일도 하지 않는다. */
 (function(){try{if(window.top===window||/[?&]t=1(&|$)/.test(location.search))return;var L=localStorage,w=JSON.parse(sessionStorage.getItem('bl-who')||'null'),n=(L.getItem('bd-name')||'').replace(/\s+/g,''),t=+L.getItem('bd-t')||0;if(!w||!w.n||String(w.n).replace(/\s+/g,'')!==n||!n||n==='열람'||Date.now()-t>600000)return;var o=(L.getItem('wn_name')||'').replace(/\s+/g,'');if(o&&o!==n){L.removeItem('wn_q');L.removeItem('wn_hq')}window.__bdName=n}catch(e){}})();</script>
-<script src="../common/sync.js?v=261118c"></script>
+
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="build" content="1793985320">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
@@ -228,54 +228,8 @@ mark{background:var(--accent-soft);color:var(--ink);border-radius:4px;padding:0 
 /* 통합 오답노트 연결 스크립트: WN.add([{w,m,src,how,ask}]) 단어 전송, WN.hw(level,day,score) 숙제 기록, WN.gate(cb) 이름 확인 */
 (function(W){
   if(W.WN)return;
-  var TM=/[?&]t=1(&|$)/.test(W.location.search);if(TM)W.TEACHER_MODE=true;
-  var URL_=TM?'https://script.google.com/macros/s/AKfycbz0OolJAHbhYzjWxOkRY851Sn1-ZKL3JOYf4eWancUEotJsm4-z6aWzcm-71I9CIWyR/exec':(W.WN_URL||'https://script.google.com/macros/s/AKfycbzc2ei1hfWwFPviIFZndCLPchR7NRlrUtY9IqZ6mL2sruJxshFJMpGaKp3LeHHUEl6Apg/exec'),PIN='6900',QK='wn_q',HK='wn_hq';
-  function ls(){try{return W.localStorage}catch(e){return null}}
-  function g(k){var l=ls();try{return l&&l.getItem(k)}catch(e){return null}}
-  function s(k,v){var l=ls();try{l&&l.setItem(k,v)}catch(e){}}
-  function name(){if(TM)return'신유정'+((/[?&]c=([AB])(&|$)/.exec(W.location.search)||[])[1]||'');if(W.__bdName)return W.__bdName;return(g('wn_name')||g('recm_name')||g('rec_name')||'').replace(/\s+/g,'')}
-  function jq(k){try{return JSON.parse(g(k)||'[]')}catch(e){return[]}}
-  function post(b){return fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(b),keepalive:true}).then(function(r){return r.json()})}
-  var busy=false,again=false;
-  /* 보드에서 연 경우: 그 학생이 로드맵 명단에 있는지 한 번 확인한다. 명단에 없으면 오답노트 서버로는 아무것도 보내지 않는다(받아 주지 않으므로). 앱 안의 학습 기록은 그대로 남는다 */
-  var BCK=null;
-  if(W.__bdName&&W.fetch){try{BCK=W.fetch('https://firestore.googleapis.com/v1/projects/h-roadmap/databases/(default)/documents/wnlist/'+encodeURIComponent(W.__bdName+'_'+PIN)).then(function(r){if(r.status===404)W.__bdNoRoster=1},function(){}).then(function(){BCK=null})}catch(e){BCK=null}}
-  function flush(){
-    if(BCK)return BCK.then(flush);
-    if(W.__bdNoRoster){s(QK,'[]');s(HK,'[]');return Promise.resolve(false)}
-    var n=name(),Q=jq(QK),H=jq(HK);
-    if(busy){again=true;return Promise.resolve(false)}
-    if(!n||(!Q.length&&!H.length))return Promise.resolve(false);
-    busy=true;var p=Promise.resolve();
-    if(Q.length){var items=[];Q.forEach(function(b){items=items.concat(b)});
-      p=p.then(function(){return post({act:'add',name:n,pin:PIN,items:items}).then(function(r){if(r&&r.ok)s(QK,JSON.stringify(jq(QK).slice(Q.length)))})})}
-    H.forEach(function(h){p=p.then(function(){return post({act:'hw',name:n,pin:PIN,level:h.level,day:h.day,score:h.score}).then(function(r){if(r&&r.ok)s(HK,JSON.stringify(jq(HK).filter(function(x){return!(x.level===h.level&&x.day===h.day&&x.score===h.score)})))})})});
-    return p.then(function(){busy=false;if(again){again=false;flush()}return true},function(){busy=false;again=false;return false});
-  }
-  function gate(cb){
-    if(name()){cb();flush();return}
-    var d=document.createElement('div');
-    d.style.cssText='position:fixed;inset:0;z-index:99999;background:Canvas;color:CanvasText;display:flex;align-items:center;justify-content:center;padding:20px;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif';
-    d.innerHTML='<div style="width:100%;max-width:420px"><div style="font-size:22px;font-weight:800;margin-bottom:12px">이름</div><input id="wng" type="text" autocomplete="off" style="width:100%;font-size:18px;padding:12px;border:1px solid #8885;border-radius:12px;background:Canvas;color:CanvasText"><button id="wnb" style="width:100%;margin-top:10px;padding:13px;border:0;border-radius:12px;font-size:16px;font-weight:700;background:#2f7d5b;color:#fff">시작</button><div id="wnm" style="margin-top:8px;font-size:14px;opacity:.7;min-height:20px"></div></div>';
-    document.body.appendChild(d);
-    var b=d.querySelector('#wnb'),m=d.querySelector('#wnm'),i=d.querySelector('#wng');
-    function go(){var v=(i.value||'').replace(/\s+/g,'');if(!v)return;b.disabled=true;m.textContent='확인 중...';
-      var viaSrv=function(){post({act:'list',name:v,pin:PIN}).then(function(r){
-        if(r&&r.ok){s('wn_name',v);d.remove();cb();flush()}
-        else{b.disabled=false;m.textContent='등록된 이름이 아니에요.'}
-      },function(){b.disabled=false;m.textContent='연결이 안 됐어요. 인터넷을 확인해 주세요.'})};
-      /* 261117: 명단에 있는 학생은 Firebase(h-roadmap) 목록 사본 문서가 있으므로 그것으로 바로 확인한다. 문서가 없거나 실패하면 예전처럼 서버에 묻는다 */
-      try{if(TM||W.WN_URL||!W.fetch)return viaSrv();var ac=W.AbortController?new AbortController():null,tm=setTimeout(function(){try{if(ac)ac.abort()}catch(e){}},2500);
-        W.fetch('https://firestore.googleapis.com/v1/projects/h-roadmap/databases/(default)/documents/wnlist/'+encodeURIComponent(v+'_'+PIN),{signal:ac?ac.signal:undefined}).then(function(r){clearTimeout(tm);if(r.ok){s('wn_name',v);d.remove();cb();flush()}else viaSrv()},function(){clearTimeout(tm);viaSrv()})}catch(e){viaSrv()}}
-    b.onclick=go;i.onkeydown=function(e){if(e.key==='Enter')go()};i.focus();
-  }
-  W.WN={add:function(items){
-    if(!items||!items.length)return Promise.resolve(false);
-    var Q=jq(QK);Q.push(items);s(QK,JSON.stringify(Q));return flush();
-  },hw:function(level,day,score){
-    var H=jq(HK);H.push({level:level,day:day,score:score});s(HK,JSON.stringify(H));return flush();
-  },hwget:function(){var n=name();if(!n||W.__bdNoRoster)return Promise.resolve([]);return post({act:'hwget',name:n,pin:PIN}).then(function(r){return(r&&r.ok&&r.hw)||[]},function(){return[]})},gate:gate,flush:flush,name:name};
-  flush();
+  var NM='학생';
+  W.WN={add:function(){return Promise.resolve(false)},hw:function(){return Promise.resolve(false)},hwget:function(){return Promise.resolve([])},gate:function(cb){cb()},flush:function(){return Promise.resolve(false)},name:function(){return NM}};
 })(window);
 
 </script>
@@ -560,14 +514,14 @@ function startPractice(only,scope,inst){ var sv=(!only&&scope=='day')?loadP(inst
   T={mode:'P',inst:!!inst,mapv:false,only:only,scope:scope,items:items,i:sv?Math.min(sv.i||0,items.length-1):0,done:false,armed:false};
   showView('testv');renderT();
 }
-var RSK='https://script.google.com/macros/s/AKfycbw1YQfKsgAXNk8NYoxOfz4bsCSy66fiim7HoFAUk162ksxrEbmspMs2UifNZ-93sdf05A/exec',PFXE='dvc_exam_';
+var RSK='',PFXE='dvc_exam_';
 /* 선생님 시험 리셋: 서버 설정(WNCTL)의 리셋 표시보다 오래된 이 기기의 시험 기록을 지운다 (3.5초 안에 못 읽으면 그대로 진행) */
-var CEX=({'김서진':1,'장은율':1,'김지효':1,'김린':1,'이동우':1,'김도현':1}[WN.name()])?[{d:1}]:[];
+var CEX=({}[WN.name()])?[{d:1}]:[];
 function exDone(i){var r=sget(PFXE+(i+1)+'_'+WN.name().toLowerCase());if(r){try{var j=JSON.parse(r);if(j&&j.done)return j}catch(e){}}for(var q=0;q<CEX.length;q++)if(+CEX[q].d===i+1)return{done:true};return null}
 function rsSync(n){return new Promise(function(res){var dn=false,t=setTimeout(function(){if(!dn){dn=true;res()}},3500);
   function fin(){if(!dn){dn=true;clearTimeout(t);res()}}
-  fetch(RSK,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({act:'put',id:'WNCTL',data:{}})}).then(function(r){return r.json()}).then(function(r){
-    var d=(r&&r.data)||{},e=d[n],o=null;try{var s0=e&&e.v&&e.v.s;o=s0?JSON.parse(s0):null}catch(x){}if(n===WN.name()){CEX=o?(o.ex||[]):({'김서진':1,'장은율':1,'김지효':1,'김린':1,'이동우':1,'김도현':1}[n]?[{d:1}]:[]);try{if(!document.getElementById('days').hidden)daysRefresh()}catch(x){}}
+  Promise.resolve({data:{}}).then(function(r){
+    var d=(r&&r.data)||{},e=d[n],o=null;try{var s0=e&&e.v&&e.v.s;o=s0?JSON.parse(s0):null}catch(x){}if(n===WN.name()){CEX=o?(o.ex||[]):({}[n]?[{d:1}]:[]);try{if(!document.getElementById('days').hidden)daysRefresh()}catch(x){}}
     (o&&o.rs||[]).forEach(function(z){var k=PFXE+z.d+'_'+n.toLowerCase(),rec=sget(k);if(rec){try{var j=JSON.parse(rec);if((j.t||0)<z.at)sdel(k)}catch(x){sdel(k)}}});fin()},fin)})}
 function examGate(msg){
   if(window.TEACHER_MODE&&!msg){startExam('선생님','dvc_exam_t_tmp');return}
@@ -809,4 +763,4 @@ twoTap('mClrStar','',function(){clearStars(DI);homeRefresh()});
 WN.gate(function(){daysRefresh();showView('days');rsSync(WN.name()).then(function(){if(!document.getElementById('days').hidden)daysRefresh()});WN.hwget().then(function(L){var n=WN.name().toLowerCase(),ch=0;L.forEach(function(x){if(x.level==='더블보카 Core'&&x.score&&x.score!=='진행중'){var m=/^(\d+)\/(\d+)$/.exec(x.score),k='dvc_exam_'+x.day+'_'+n;if(m){if(!sget(k))sset(k,JSON.stringify({done:true,score:+m[1],total:+m[2],used:0,t:Date.now()}));markDone(x.day-1);ch=1}}});if(ch)daysRefresh()})});
 
 </script>
-<script src="https://nolbada.github.io/board/link.js" data-app="dd" data-noback></script>
+
