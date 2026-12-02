@@ -33,7 +33,7 @@ mark{background:#ffe08a;padding:2px 6px;border-radius:6px}
 .rl.dn{background:#dfe7fb;border-color:#2f4a9e}.rl.lk{color:#9aa3b5;cursor:default;background:#f2f4f9}.lkm{font-size:13px}
 .back{margin-top:12px;width:100%;padding:12px;border:1px solid #c4cde3;border-radius:12px;background:#fff;color:#2f4a9e;font-size:15px;cursor:pointer}
 .rv{border-top:1px solid #dde3f1;margin-top:22px;padding-top:6px}.ans{margin:4px 0 8px;font-size:15px}
-</style></head><body><div class="wrap"><h1>비단챌 퀴즈</h1><div class="row" id="lv"></div><div class="row" id="rd"></div><div class="card" id="c"></div></div><script src="https://nolbada.github.io/board/link.js" data-app="bd" data-noback></script><script>const KIND={'자리값':'이 덩어리는 어떤 자리인가?','재료':'이 자리에 들어간 것은 어떤 품사(종류)인가?','꾸밈':'어느 해석이 가장 자연스러운가?','후치':'뒤에서 꾸미는 이 말의 종류는?','용법':'이 to부정사의 용법은?'};
+</style></head><body><div class="wrap"><h1>비단챌 퀴즈</h1><div class="row" id="lv"></div><div class="row" id="rd"></div><div class="card" id="c"></div></div><script>const KIND={'자리값':'이 덩어리는 어떤 자리인가?','재료':'이 자리에 들어간 것은 어떤 품사(종류)인가?','꾸밈':'어느 해석이 가장 자연스러운가?','후치':'뒤에서 꾸미는 이 말의 종류는?','용법':'이 to부정사의 용법은?'};
 const TAG={'자리값':['자리 묻기','#2f4a9e'],'재료':['품사 묻기','#b5532a'],'꾸밈':['꾸밈 묻기','#7a4fc0'],'후치':['후치수식 묻기','#0f7d8a'],'용법':['to부정사 용법 묻기','#c2410c']};
 const ROLE={S:'주어',V:'동사',O:'목적어',IO:'목적어',DO:'목적어',C:'보어',OC:'보어',M:'수식어',CJ:'접속사'};
 const POSTX={'전명구':'전치사로 시작하는 말 (in the box, of a country)','형용사구':'형용사가 중심인 말 (afraid of dogs, good at math)','분사':'-ing / p.p.로 시작하는 말 (sleeping on the sofa, written by him)','분사구':'-ing / p.p.로 시작하는 말 (sleeping on the sofa, written by him)','to부정사':'to + 동사원형으로 시작하는 말','관계사절':'관계사 + 주어/동사가 들어간 절 (관계사는 생략되기도 함)'};
@@ -62,7 +62,7 @@ function who(){let n=DEV?(P.get('bn')||'').trim():'',c=DEV?(P.get('bc')||'').tri
 const WHO=who(), NAME=WHO.n, CLS=WHO.c, TEST=!NAME||NAME==='열람';
 function levelOf(c){ if(/초/.test(c)) return '발전'; if(/^M중1/.test(c)) return '심화'; if(/^T중1/.test(c)) return '고교'; return ''; }
 let L=P.get('lv')||levelOf(CLS)||'', R=0, Q=0, res=[], SO=[], D={}, ROUNDS={};
-const BOARD='https://nolbada.github.io/board/?back=1';
+const BOARD='https://nolbada.github.io/v-9f3k2q/links/';
 function K(r){return 'bq1|'+(NAME||'test')+'|'+L+'|'+r}
 function ld(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
