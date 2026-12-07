@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><script src="../../common/base.js?v=261105a"></script>
+<meta name="robots" content="noindex,nofollow">
+<title>고2 미니모의고사 16회 01–06번</title>
+<style>
+:root{--ink:#1c2430;--sub:#6b7480;--line:#e3e6ea;--bg:#ffffff;--soft:#f5f6f8;--accent:#23406b;--bad:#c2392b;--badbg:#fdeceb;--good:#1f7a4d;--goodbg:#e8f5ee;--hl:#fff3b0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Malgun Gothic','맑은 고딕',-apple-system,sans-serif}
+body{padding-bottom:0}
+#app{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+#app>.wrap{width:100%}
+.wrap{max-width:680px;margin:0 auto;padding:0 14px}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+header .row1{display:flex;align-items:center;justify-content:space-between;min-height:48px}
+h1{font-size:16px;margin:0;font-weight:700;line-height:1.3}
+.tabs{display:flex;gap:0}
+.tab{flex:1;border:0;background:none;font-family:inherit;font-size:15px;font-weight:700;color:var(--sub);padding:11px 0;border-bottom:3px solid transparent}
+.tab.on{color:var(--accent);border-bottom-color:var(--accent)}
+.tab[disabled]{opacity:.35}
+.link{text-decoration:none;border:0;background:none;color:var(--accent);font-size:15px;font-weight:700;padding:10px 4px;font-family:inherit}
+.hd2{display:flex;align-items:center;justify-content:space-between;height:54px}
+.hd2 h1{font-size:17px}
+.row{padding:12px 0;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.no{color:var(--sub);font-size:13px;min-width:20px}
+.word{font-size:19px;font-weight:700}
+.src{color:var(--sub);font-size:12px;margin-left:auto}
+.cells{display:flex;flex-direction:column;gap:6px}
+.cell{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 12px;border-radius:8px;background:var(--soft);border:1.5px solid transparent;font-size:16px;text-align:left;font-family:inherit;color:var(--ink);width:100%}
+.cell .tag,.part .tag{font-size:12px;font-weight:700;color:#fff;border-radius:4px;padding:2px 7px;min-width:34px;text-align:center;background:#7a8594}
+.cell.s .tag,.part.s .tag{background:#2d62a8}.cell.a .tag,.part.a .tag{background:#b4472f}
+.ko{color:var(--sub);font-size:14px;margin-left:6px}
+.cell.bad{background:var(--badbg);border-color:var(--bad)}
+.cell.bad .tag{background:var(--bad)}
+.locked .cell{pointer-events:none}
+.bar{position:sticky;margin-top:auto;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:6}
+.bar .wrap{display:flex;gap:10px;padding:0}
+.btn{flex:1;min-height:50px;border-radius:10px;border:1.5px solid var(--accent);background:var(--bg);color:var(--accent);font-size:15px;line-height:1.25;font-weight:700;font-family:inherit}
+.btn.pri{background:var(--accent);color:#fff}
+.btn.arm{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn[disabled]{opacity:.4}
+.note-item{padding:14px 0;border-bottom:1px solid var(--line)}
+.note-item .w{font-size:19px;font-weight:700}
+.meta{color:var(--sub);font-size:12px;margin-left:8px;font-weight:400}
+.part{display:flex;gap:10px;align-items:baseline;padding:6px 0 0;font-size:16px}
+.part .tag{align-self:center}
+.part.bad{color:var(--bad);font-weight:700}
+.part.bad .tag{background:var(--bad)}
+.part .ko{font-weight:400}
+.part .res{margin-left:auto;font-size:13px;font-weight:700}
+.res.o{color:var(--good)}.res.x{color:var(--bad)}
+.empty{color:var(--sub);text-align:center;padding:60px 0;font-size:16px}
+.q{padding:22px 0 8px}
+.q .cnt{color:var(--sub);font-size:14px}
+.q .ask{font-size:15px;color:var(--sub);margin-top:14px}
+.q .target{font-size:28px;font-weight:700;margin:6px 0 18px}
+.opt{display:block;width:100%;text-align:left;min-height:56px;padding:10px 14px;margin-bottom:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:18px;font-family:inherit;color:var(--ink)}
+.opt .ko{display:block;margin:2px 0 0}
+.opt.right{border-color:var(--good);background:var(--goodbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.done .opt{pointer-events:none}
+.score{font-size:34px;font-weight:700;text-align:center;margin:30px 0 6px}
+.score small{font-size:18px;color:var(--sub);font-weight:400}
+.foot{color:var(--sub);font-size:12px;text-align:center;padding:26px 0 8px}
+/* submit */
+.qrow{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.qno{font-weight:800;font-size:20px;width:34px;flex:none}
+.opts{display:flex;gap:8px;flex:1}
+.opt2{flex:1;min-height:50px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:20px;font-family:inherit;color:var(--ink)}
+.opt2.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt2[disabled]{opacity:.55}
+.opt2.on[disabled]{opacity:1}
+/* explanation */
+h2{font-size:17px;margin:26px 0 10px}
+.quick div{padding:3px 0;font-size:17px}
+.quick .o{color:var(--good)}.quick .x{color:var(--bad)}
+.sub{color:var(--sub)}
+details.qd{border:1px solid var(--line);border-radius:12px;margin:0 0 12px;background:var(--bg)}
+details.qd>summary{list-style:none;cursor:pointer;padding:14px;font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+details.qd>summary::-webkit-details-marker{display:none}
+details.qd>summary small{font-weight:400;color:var(--sub);font-size:13px}
+.res2{margin-left:auto;font-size:14px}
+.res2.o{color:var(--good)}.res2.x{color:var(--bad)}
+.qx{padding:0 14px 14px}
+.qx h4{font-size:15px;margin:18px 0 8px;color:var(--accent)}
+.qx p{margin:6px 0;line-height:1.75;font-size:16px}
+.ansline b{font-size:17px}
+.en{font-size:16px;line-height:1.7;background:var(--soft);padding:10px 12px;border-radius:8px}
+.kolist{list-style:none;margin:6px 0;padding:0}
+.kolist li{font-size:15px;line-height:1.7}
+.kolist .n{font-size:12px;color:var(--sub);margin-right:6px}
+.why p{margin:4px 0;font-size:15px}
+.c{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.c.ok{border-color:var(--good);background:var(--goodbg)}
+.c .ct{font-weight:700;font-size:16px;line-height:1.5}
+.c .tg{display:inline-block;font-size:12px;color:#fff;background:#7a8594;border-radius:4px;padding:1px 7px;margin-right:6px;font-weight:700}
+.c.ok .tg{background:var(--good)}
+.c p{margin:4px 0 0;font-size:15px}
+.r{color:var(--sub);font-size:13px}
+/* direct reading practice */
+details.dk{margin:16px 0 4px;border:1px solid var(--line);border-radius:10px}
+details.dk>summary{cursor:pointer;list-style:none;padding:12px;font-weight:700;color:var(--accent);font-size:15px}
+details.dk>summary::-webkit-details-marker{display:none}
+.dkbody{padding:0 12px 12px}
+.tool{display:flex;gap:8px;margin:2px 0 10px}
+.tbtn{flex:1;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-family:inherit;font-size:14px;font-weight:700;color:var(--accent)}
+.s{padding:10px 0 12px;border-top:1px dashed var(--line)}
+.s.ev{background:linear-gradient(90deg,#fffbe8,#fff);margin:0 -6px;padding-left:6px;padding-right:6px}
+.sn{margin-bottom:6px}
+.lb{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px;background:var(--soft);color:var(--sub);margin-right:6px}
+.lb.ev{background:var(--hl);color:#7a5b00}
+.ch{padding:9px 11px;margin-bottom:6px;border-radius:8px;background:var(--soft);cursor:pointer;border-bottom:2px dotted #c9cfd6}
+.ch .ce{font-size:16px;line-height:1.6}
+.ch .ce b{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+.ch .ck{display:none;margin-top:4px;padding-top:4px;border-top:1px solid var(--line);color:var(--accent);font-size:15px;line-height:1.65}
+.ch.open{background:#eef2f8;border-bottom-color:transparent}
+.ch.open .ck{display:block}
+.lay{display:none;margin:6px 0;padding:8px 10px;border-radius:8px;border:1px solid var(--line);font-size:14px;line-height:1.7}
+.lay.on{display:block}
+.stg{width:100%;min-height:42px;margin-top:6px;border:1px solid var(--accent);border-radius:8px;background:var(--bg);color:var(--accent);font-family:inherit;font-weight:700;font-size:14px}
+
+.tabs .tab{padding:7px 2px 6px;line-height:1.15;font-size:14px}
+.tab .t2{display:block;font-size:10.5px;font-weight:400;margin-top:2px}
+.tab .n{display:inline-block;width:17px;height:17px;line-height:17px;border-radius:50%;background:var(--soft);color:var(--sub);font-size:11px;font-weight:700;margin-right:3px;text-align:center}
+.tab.on .n{background:var(--accent);color:#fff}
+.tab[disabled] .t2{color:var(--bad)}
+.band{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:#eef2f8}
+.band .bn{flex:none;width:34px;height:34px;line-height:34px;border-radius:50%;background:var(--accent);color:#fff;text-align:center;font-weight:800;font-size:17px}
+.band b{display:block;font-size:17px;line-height:1.3}
+.band small{display:block;color:var(--sub);font-size:13px;margin-top:2px}
+.hcards{padding:14px 0 30px;display:flex;flex-direction:column;gap:12px}
+.hcard{display:flex;align-items:center;gap:14px;width:100%;min-height:84px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);font-family:inherit;text-align:left;color:var(--ink)}
+.hcard .bn{flex:none;width:44px;height:44px;line-height:44px;border-radius:50%;background:var(--accent);color:#fff;text-align:center;font-weight:800;font-size:20px}
+.hcard .tx{flex:1;min-width:0}
+.hcard .tx b{display:block;font-size:18px;line-height:1.3}
+.hcard .tx small{display:block;color:var(--sub);font-size:13.5px;margin-top:3px}
+.hcard .chip{flex:none;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--sub)}
+.hcard .chip.ok{background:var(--goodbg);color:var(--good)}
+.hcard .chip.warn{background:var(--badbg);color:var(--bad)}
+.hcard[disabled]{opacity:.55}
+details.qd>summary::after{content:'\25BE';margin-left:auto;color:var(--sub)}
+details.qd[open]>summary::after{content:'\25B4'}
+.cell.s{padding:8px 12px;border:1.5px solid transparent;margin:0;background:var(--soft)}.cell.s.bad{background:var(--badbg);border-color:var(--bad)}
+
+
+/* ---- 읽는 순서 ---- */
+.sc .lay.th{background:#f4f8fd;border:1px solid #cfdcf0;border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.th .hd{font-size:13px;font-weight:800;color:var(--accent);margin-bottom:6px}
+.th ol{list-style:none;margin:0;padding:0;counter-reset:n}
+.th li{counter-increment:n;position:relative;padding:7px 0 7px 30px;font-size:15px;line-height:1.7;border-top:1px dashed #cfdcf0}
+.th li:first-child{border-top:0}
+.th li:before{content:counter(n);position:absolute;left:0;top:9px;width:21px;height:21px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:800;text-align:center;line-height:21px}
+.th li b{background:linear-gradient(transparent 58%,var(--hl) 58%);font-weight:700}
+.th .sub{margin:3px 0 0;color:#444;font-size:14.5px;line-height:1.7}
+.sc .lay.sum{border-left:4px solid #2e7d32;background:#f1f8f1}
+/* ---- 새 직독직해·해설 화면 ---- */
+.sc{border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden;background:var(--bg)}
+.sc-h{padding:11px 14px 10px;background:#eef2f8;border-bottom:1px solid var(--line)}
+.sc-h .no2{display:inline-block;min-width:26px;height:26px;line-height:26px;border-radius:13px;background:var(--accent);color:#fff;font-weight:800;font-size:13px;text-align:center;padding:0 7px;margin-right:8px}
+.sc-h .at{font-size:13px;color:var(--sub)}
+.sc-h .tt{display:block;margin-top:7px;font-size:15.5px;font-weight:800;color:var(--accent);line-height:1.45}
+.sc-b{padding:10px 12px 12px}
+.sc .ch{margin-bottom:6px}
+.sc .ce{font-size:17px}
+.sc .ce sup,.nt sup{font-size:10px;font-weight:800;color:#b8651f;margin-left:1px}
+.nts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.nt{font-size:13.5px;line-height:1.5;background:#fbf6ee;border:1px solid #f0e2cd;border-radius:8px;padding:5px 9px;color:#4a3a22}
+.nt b{color:#33260f}
+.sc .lay{border-radius:10px}
+.sc .lay.nat{border-left:4px solid var(--accent);background:#f7f9fc}
+.sc .lay.ana{background:#fff8e6;border-color:#f0dcc0;color:#4d3b05}
+.sc .lay.ana b,.why2 b,.opx b,.evx b{background:linear-gradient(transparent 58%,var(--hl) 58%);font-weight:700}
+.sc .lb{margin-bottom:4px}
+.qc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.qchip{min-width:56px;padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-family:inherit;font-size:15px;color:var(--ink);font-weight:700}
+.qchip small{display:block;font-size:11px;font-weight:400;color:var(--sub);margin-bottom:1px}
+.qchip.o{border-color:var(--good);background:var(--goodbg)}
+.qchip.x{border-color:var(--bad);background:var(--badbg)}
+.sec{margin:16px 0 6px;font-size:15px;font-weight:800;color:var(--accent);display:flex;align-items:center;gap:8px}
+.sec:before{content:"";width:4px;height:16px;border-radius:2px;background:var(--accent)}
+.trs{list-style:none;margin:0;padding:0;background:var(--soft);border-radius:10px;padding:8px 12px}
+.trs li{font-size:15px;line-height:1.75;padding:2px 0}
+.trs .n{display:inline-block;min-width:20px;font-size:12px;color:var(--sub);font-weight:700}
+.evx{background:var(--goodbg);border:1px solid #bfe0cd;border-radius:10px;padding:10px 12px}
+.evx .en{background:#fff;border:1px solid #d5eadc;font-size:15.5px;margin:0 0 8px}
+.evx p{margin:6px 0;font-size:15.5px;line-height:1.75}
+.evx .evh{font-size:13px;font-weight:800;color:var(--good);margin-bottom:6px}
+.opx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;background:var(--bg)}
+.opx.a{border-color:var(--good);background:var(--goodbg)}
+.opx .ot{font-size:15.5px;font-weight:700;line-height:1.55}
+.opx .mk{display:inline-block;min-width:22px;font-weight:800;color:var(--sub);margin-right:4px}
+.opx.a .mk{color:var(--good)}
+.opx .bd{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.opx .bd.g{background:var(--good)}
+.opx .bd.t{background:#b4472f}
+.opx p{margin:5px 0 0;font-size:14.5px;line-height:1.7;color:#333}
+.opx .xm{color:var(--bad);font-weight:800;margin-right:3px}
+.wds{display:flex;flex-wrap:wrap;gap:6px}
+.wds span{font-size:14px;background:var(--soft);border-radius:8px;padding:5px 9px;line-height:1.45}
+.wds b{margin-right:5px}
+.toq{display:block;width:100%;margin-top:14px;min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--accent);font-family:inherit;font-weight:700;font-size:14px}
+details.sub2{margin:12px 0 0}
+details.sub2>summary{list-style:none;cursor:pointer;font-size:15px;font-weight:800;color:var(--accent);display:flex;align-items:center;gap:8px;padding:6px 0}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary:before{content:"";width:4px;height:16px;border-radius:2px;background:var(--accent)}
+details.sub2>summary:after{content:"+";margin-left:auto;font-size:18px;color:var(--sub)}
+details.sub2[open]>summary:after{content:"\2212"}
+
+.cr{color:#A3102E;font-weight:700}
+.sc .lay.core{border-left:4px solid #2e7d32;background:#f1f8f1}
+.ct{display:none;margin:7px 0 2px;padding:6px 9px;border-left:3px solid #d9a21b;background:#fff8e6;border-radius:6px;font-size:13.5px;line-height:1.55;color:#4d3b05}
+.ch.open .ct{display:block}
+.sc-h{cursor:pointer;position:relative;padding-right:40px;-webkit-tap-highlight-color:transparent}
+.sc-h .chv{position:absolute;right:16px;top:17px;width:9px;height:9px;border-right:2.5px solid var(--sub);border-bottom:2.5px solid var(--sub);transform:rotate(45deg);transition:transform .15s}
+.sc.open .sc-h .chv{transform:rotate(-135deg);top:21px}
+.sc .ch{cursor:default}
+
+/* 직독직해 v2: 전체 펼침, 뼈대 빨강 / 살 회색 */
+.sc .sc-h{cursor:default;padding:9px 14px}.sc .sc-h .chv{display:none}
+.sc .ch{background:#fafbfe;border:1px solid #e8ecf5;border-bottom:1px solid #e8ecf5;padding:10px 12px}
+.sc .ce{font-size:18px;line-height:1.5;font-weight:800;color:#c62828}
+.sc .ce .md,.sc .ck .md{color:#8b95a6;font-weight:500}
+.sc .ce .cr,.sc .ck .cr{color:#c62828;font-weight:800}
+.sc .ck{display:block;word-break:keep-all;font-size:15.5px;font-weight:700;margin-top:6px;padding-top:6px;border-top:1px dashed #d9e0ec;color:#c62828}
+.cks{margin:0 0 6px}.cchip{display:inline-block;font-size:12.5px;font-weight:700;color:#1f6f5f;background:#e5f4f0;border:1px solid #bfe3da;border-radius:999px;padding:4px 10px;text-decoration:none;margin:2px 4px 2px 0}
+
+.sc .sc-b{background:#fff}
+.sc .fin{margin-top:8px;padding:10px 12px;border-radius:10px;background:#f1f8f1;border:1px solid #d3e8d3;border-left:4px solid #2e7d32;font-size:15px;line-height:1.65;word-break:keep-all}
+.sc .fin b{display:block;font-size:12px;font-weight:800;color:#2e7d32;margin-bottom:2px}
+
+.sc .fin.n1{background:#eef4fb;border-color:#d3e0f0;border-left-color:#2d62a8}.sc .fin.n1 b{color:#2d62a8}
+.sc .fin.n2{background:#fff8e1;border-color:#f0e2b0;border-left-color:#d9a21b}.sc .fin.n2 b{color:#8a6d00}
+
+
+.rst{margin-top:8px;background:#fff8e1;border:1px solid #efe3b8;border-left:4px solid #d9a21b;border-radius:8px;padding:8px 10px;font-size:15px;line-height:1.7;word-break:keep-all}
+.rst:before{content:"결국 이 얘기  ";font-size:11.5px;font-weight:800;color:#8a6d00}
+.rst b{color:#1d5fb4}
+.ordc{display:inline-block;font-size:11.5px;font-weight:800;color:#5b6675;background:#eef0f3;border-radius:5px;padding:0 7px;margin-left:5px}
+.stbtn{display:block;width:100%;font:inherit;font-weight:800;font-size:14.5px;color:#8a6d00;background:#fff8e1;border:1.5px solid #d9a21b;border-radius:10px;padding:10px;margin:0 0 6px}
+.rdb{display:flex;flex-direction:column}
+.rdb.story .rc,.rdb.story .rnat{display:none}
+.rdb.story .rds{border-top:0;padding:2px 0 0}
+.rdb.story .rst:before{content:""}
+.rdb.story .rst{font-size:15.5px;margin-top:4px}
+.rdb.story .rds:not(.lastv):after{content:"▼";display:block;text-align:center;color:#c9b26a;font-size:13px;line-height:1.3;padding:2px 0 0}
+.wdb{font:inherit;display:inline-flex;gap:6px;align-items:center;border:1.5px solid transparent;background:#f1f3f5;border-radius:8px;padding:6px 10px;margin:3px 4px 3px 0;font-size:14px;color:var(--ink);text-align:left}
+
+.wc{padding:14px 0;border-bottom:1px solid var(--line)}
+.wc .h{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.wc .h .no{color:var(--sub);font-size:13px;min-width:20px}
+.wc .h .src{color:var(--sub);font-size:12px;margin-left:auto}
+.wc .mean{color:var(--sub);font-size:15px;margin:0 0 10px 28px}
+.wc .chips{display:flex;flex-direction:column;gap:6px;margin-left:28px}
+.ck1{font:inherit;display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:8px 12px;border-radius:10px;border:1.5px solid transparent;background:#f1f3f5;color:var(--ink);text-align:left;font-size:17px}
+.ck1:before{content:"☆";color:#9aa3ad;font-size:18px;flex:none}
+.ck1 b{font-weight:800}
+.ck1 .t{font-size:12px;font-weight:700;color:#fff;border-radius:4px;padding:2px 7px;background:#7a8594;flex:none}
+.ck1.s .t{background:#2d62a8}.ck1.a .t{background:#b4472f}
+.ck1 .ko{color:var(--sub);font-size:14px;margin-left:2px}
+.ck1.bad{background:#fdeceb;border-color:#c2392b}.ck1.bad:before{content:"★";color:#c2392b}
+.locked .ck1{pointer-events:none}
+.dw{border-bottom:1.5px dotted #8a94a0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dw.on{background:#fdeceb;border-bottom:1.5px solid #c2392b;border-radius:3px}
+.wdb b{font-weight:800}
+.wdb:before{content:"☆";color:#9aa3ad;font-size:15px}
+.wdb.on{background:#fdeceb;border-color:#c2392b}.wdb.on:before{content:"★";color:#c2392b}
+
+.stp{margin:14px 0 4px;border:1.5px solid #f0e2b0;border-radius:12px;background:#fffdf3}
+.stp>summary{list-style:none;cursor:pointer;padding:12px 14px;font-weight:800;font-size:15px;color:#8a6d00;display:flex;align-items:center;justify-content:space-between}
+.stp>summary::-webkit-details-marker{display:none}
+.stp>summary:after{content:"";width:8px;height:8px;border-right:2.5px solid #b79a3a;border-bottom:2.5px solid #b79a3a;transform:rotate(45deg);margin-right:4px;transition:transform .15s}
+.stp[open]>summary:after{transform:rotate(-135deg)}
+.stb{padding:0 12px 12px}
+.stf{font-size:13px;font-weight:700;color:#8a6d00;margin:0 0 8px}
+.stl{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid #efe3b8;border-radius:10px;padding:9px 11px;font-size:15px;line-height:1.7;word-break:keep-all}
+.stl.key{border-color:#d9a21b;background:#fff8e1}
+.stl .sn{flex:none;font-size:11.5px;font-weight:800;color:#fff;background:#b79a3a;border-radius:5px;padding:1px 7px;margin-top:3px;white-space:nowrap}
+.stl b{color:#1d5fb4}
+.stj{margin:2px 0 2px 16px;color:#c9b26a;font-size:13px;line-height:1.1}
+/* ===== 해설 개편 샘플: 결정적 단서 + 직독직해 ===== */
+.ck{margin:12px 0 4px;border:1.5px solid #cfe3d6;border-radius:14px;background:#fbfdfb;overflow:hidden}
+.ck-h{background:#1f7a4d;color:#fff;font-weight:800;font-size:14px;padding:8px 14px;letter-spacing:.02em}
+.ck-b{padding:12px 14px 14px}
+.ck-lead{margin:0 0 12px;font-size:16px;line-height:1.65;font-weight:700;color:#1c2430;word-break:keep-all}
+.ck-lead b{color:#1f7a4d}
+.ck-step{position:relative;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px}
+.ck-step .lab{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:#5b6675;border-radius:5px;padding:1px 8px;margin-bottom:5px}
+.ck-step.key{border-color:#1f7a4d;box-shadow:0 0 0 2px #e3f3ea}
+.ck-step.key .lab{background:#1f7a4d}
+.ck-step .en{background:none;padding:0;margin:0;font-size:15.5px;line-height:1.6}
+.ck-step .ko{margin:3px 0 0;font-size:14.5px;line-height:1.6;color:#4a5361;word-break:keep-all}
+.ck mark{background:#e4eefc;color:#1d5fb4;padding:0 3px;border-radius:3px;font-weight:800}
+.ck .bl{display:inline-block;min-width:54px;border-bottom:2.5px solid #c2392b;text-align:center;color:#c2392b;font-weight:800}
+.ck-via{display:flex;align-items:center;gap:8px;margin:2px 0 2px 18px;padding:5px 0;color:#1f7a4d;font-size:13.5px;font-weight:800}
+.ck-via:before{content:"";width:2px;height:22px;background:#9ccbb0;margin-right:2px}
+.ck-via i{font-style:normal;font-size:16px;line-height:1}
+.ck-via span{background:#e3f3ea;border-radius:999px;padding:3px 11px}
+.ck-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.ck-chips span{font-size:13.5px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 9px;line-height:1.4}
+.ck-chips em{font-style:normal;color:#1f7a4d;margin-right:4px}
+.ck-eq{margin-top:7px;font-size:14px;font-weight:800;color:#1f7a4d}
+.ck-ans{margin-top:4px;display:flex;align-items:center;gap:10px;background:#e8f5ee;border:1.5px solid #1f7a4d;border-radius:10px;padding:10px 12px}
+.ck-ans .n{font-size:22px;font-weight:800;color:#1f7a4d;line-height:1}
+.ck-ans .t{font-size:16px;font-weight:800;line-height:1.45}
+.ck-ans .t small{display:block;font-size:13px;font-weight:600;color:#4a5361}
+.xs{margin:14px 0 2px;font-size:15px;font-weight:800;color:#c2392b}
+.xr{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14.5px;line-height:1.55}
+.xr .n{flex:none;width:22px;height:22px;border-radius:50%;background:#fdeceb;color:#c2392b;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.xr .t{font-weight:800}
+.xr .why{display:block;color:#4a5361;word-break:keep-all}
+.xr .trap{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:#c2392b;border-radius:4px;padding:0 6px;margin-left:5px;vertical-align:1px}
+details.rd{margin:14px 0 4px;border:1px solid var(--line);border-radius:12px;background:#fff}
+details.rd>summary{list-style:none;cursor:pointer;padding:12px 14px;font-weight:800;font-size:15px;color:var(--accent);display:flex;align-items:center;justify-content:space-between}
+details.rd>summary::-webkit-details-marker{display:none}
+details.rd>summary:after{content:"";width:8px;height:8px;border-right:2.5px solid var(--sub);border-bottom:2.5px solid var(--sub);transform:rotate(45deg);margin-right:4px;transition:transform .15s}
+details.rd[open]>summary:after{transform:rotate(-135deg)}
+.rdb{padding:0 12px 12px}
+.rds{padding:10px 0 12px;border-top:1px solid var(--line)}
+.rds:first-child{border-top:0}
+.rn{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:#7a8594;border-radius:5px;padding:0 7px;margin-bottom:6px}
+.rds.key .rn{background:#1f7a4d}
+.rc{display:block;margin:6px 0;padding:6px 10px;border-left:3px solid #dfe3e8;border-radius:0 8px 8px 0;overflow-wrap:anywhere}
+.rc.ckc{border-left-color:#1f7a4d;background:#f3faf6}
+.rc .e{font-size:15.5px;line-height:1.55;color:#1c2430;font-weight:600}
+.rc .k{font-size:14.5px;line-height:1.55;color:#4a5361;word-break:keep-all;margin-top:1px}
+.rc .k .r{color:#8b95a6;font-size:.88em}
+.cw{color:#1d5fb4;background:#e4eefc;border-radius:3px;padding:0 3px;font-weight:800}
+.rnat{margin-top:7px;background:#f5f6f8;border-radius:8px;padding:7px 10px;font-size:14.5px;line-height:1.65;color:#1c2430;word-break:keep-all}
+.rnat:before{content:"자연스럽게  ";font-size:11.5px;font-weight:800;color:#1f7a4d}
+.smp{margin:10px 0 0;padding:9px 12px;background:#fff8e6;border-left:3px solid #d9a21b;border-radius:6px;font-size:13.5px;line-height:1.55;color:#4d3b05}
+
+.gm{border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px}
+.gm.wx{margin-top:6px;padding:8px 10px}
+.gm .gt{font-size:15px;font-weight:800;color:#1f7a4d;margin:0 0 4px}
+.gm .gr{font-size:14.5px;line-height:1.65;margin:0 0 8px;word-break:keep-all}
+.gm .ge{border-left:3px solid #9ccbb0;padding:4px 10px;margin:5px 0;background:#f6fbf8;border-radius:0 6px 6px 0}
+.gm .ge.no{border-left-color:#c9ccd1;background:#f5f6f8}
+.gm .ge .en{font-size:15px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.gm .ge .ko{font-size:13.5px;color:#4a5361;line-height:1.5;word-break:keep-all}
+.gm .ge i{font-style:normal;font-size:11.5px;font-weight:800;color:#fff;background:#1f7a4d;border-radius:4px;padding:0 6px;margin-right:6px}
+.gm .ge.no i{background:#7a8594}
+.gm .gb{margin:8px 0 0;font-size:14.5px;line-height:1.65;font-weight:600;word-break:keep-all}
+.gm .gb:before{content:"지문으로  ";font-size:11.5px;font-weight:800;color:#1f7a4d}
+.gm mark,.gm .cw{background:#e4eefc;color:#1d5fb4;padding:0 3px;border-radius:3px;font-weight:800}
+
+.mtr{margin:6px 0 0;font-size:13px;color:#4a5361}.mtr b{color:#1f7a4d}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* 통합 오답노트 연결 스크립트: WN.add([{w,m,src,how,ask}]) 단어 전송, WN.hw(level,day,score) 숙제 기록, WN.gate(cb) 이름 확인 */
+(function(W){
+  if(W.WN)return;
+  var TM=/[?&]t=1(&|$)/.test(W.location.search);if(TM){W.TEACHER_MODE=true;try{W.document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var u=a.getAttribute('href')||'';if(/(^index\.html$)|(\/via\/wn\/$)|(^\d\d[ab]\.html$)/.test(u)){var cm=/[?&]c=([AB])(&|$)/.exec(W.location.search);a.setAttribute('href',u+'?t=1'+(cm?'&c='+cm[1]:''))}},true)}catch(x){}}var URL_=TM?'https://script.google.com/macros/s/AKfycbz0OolJAHbhYzjWxOkRY851Sn1-ZKL3JOYf4eWancUEotJsm4-z6aWzcm-71I9CIWyR/exec':(W.WN_URL||'https://script.google.com/macros/s/AKfycbzc2ei1hfWwFPviIFZndCLPchR7NRlrUtY9IqZ6mL2sruJxshFJMpGaKp3LeHHUEl6Apg/exec'),PIN='6900',QK='wn_q',HK='wn_hq';
+  function ls(){try{return W.localStorage}catch(e){return null}}
+  function g(k){var l=ls();try{return l&&l.getItem(k)}catch(e){return null}}
+  function s(k,v){var l=ls();try{l&&l.setItem(k,v)}catch(e){}}
+  function name(){if(TM)return'신유정'+((/[?&]c=([AB])(&|$)/.exec(W.location.search)||[])[1]||'');return(g('wn_name')||g('recm_name')||g('rec_name')||'').replace(/\s+/g,'')}
+  function jq(k){try{return JSON.parse(g(k)||'[]')}catch(e){return[]}}
+  function post(b){return fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(b),keepalive:true}).then(function(r){return r.json()})}
+  var busy=false,again=false;
+  function flush(){
+    var n=name(),Q=jq(QK),H=jq(HK);
+    if(busy){again=true;return Promise.resolve(false)}
+    if(!n||(!Q.length&&!H.length))return Promise.resolve(false);
+    busy=true;var p=Promise.resolve();
+    if(Q.length){var items=[];Q.forEach(function(b){items=items.concat(b)});
+      p=p.then(function(){return post({act:'add',name:n,pin:PIN,items:items}).then(function(r){if(r&&r.ok)s(QK,JSON.stringify(jq(QK).slice(Q.length)))})})}
+    H.forEach(function(h){p=p.then(function(){return post({act:'hw',name:n,pin:PIN,level:h.level,day:h.day,score:h.score}).then(function(r){if(r&&r.ok)s(HK,JSON.stringify(jq(HK).filter(function(x){return!(x.level===h.level&&x.day===h.day&&x.score===h.score)})))})})});
+    return p.then(function(){busy=false;if(again){again=false;flush()}return true},function(){busy=false;again=false;return false});
+  }
+  function gate(cb){
+    if(name()){cb();flush();return}
+    var d=document.createElement('div');
+    d.style.cssText='position:fixed;inset:0;z-index:99999;background:Canvas;color:CanvasText;display:flex;align-items:center;justify-content:center;padding:20px;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif';
+    d.innerHTML='<div style="width:100%;max-width:420px"><div style="font-size:22px;font-weight:800;margin-bottom:12px">이름</div><input id="wng" type="text" autocomplete="off" style="width:100%;font-size:18px;padding:12px;border:1px solid #8885;border-radius:12px;background:Canvas;color:CanvasText"><button id="wnb" style="width:100%;margin-top:10px;padding:13px;border:0;border-radius:12px;font-size:16px;font-weight:700;background:#2f7d5b;color:#fff">시작</button><div id="wnm" style="margin-top:8px;font-size:14px;opacity:.7;min-height:20px"></div></div>';
+    document.body.appendChild(d);
+    var b=d.querySelector('#wnb'),m=d.querySelector('#wnm'),i=d.querySelector('#wng');
+    function go(){var v=(i.value||'').replace(/\s+/g,'');if(!v)return;b.disabled=true;m.textContent='확인 중...';
+      post({act:'list',name:v,pin:PIN}).then(function(r){
+        if(r&&r.ok){s('wn_name',v);d.remove();cb();flush()}
+        else{b.disabled=false;m.textContent='등록된 이름이 아니에요.'}
+      },function(){b.disabled=false;m.textContent='연결이 안 됐어요. 인터넷을 확인해 주세요.'})}
+    b.onclick=go;i.onkeydown=function(e){if(e.key==='Enter')go()};i.focus();
+  }
+  function DEL(w,src){var k=String(w||'').toLowerCase().trim(),hit=false;
+    if(!busy){var Q=jq(QK).map(function(b){return b.filter(function(it){var m=String(it.w||'').toLowerCase().trim()===k&&it.src===src;if(m)hit=true;return!m})}).filter(function(b){return b.length});if(hit){s(QK,JSON.stringify(Q));return Promise.resolve({ok:true,removed:true})}}
+    var n=name();if(!n)return Promise.resolve(null);
+    function go(){return post({act:'del',name:n,pin:PIN,w:w,src:src})}
+    return flush().then(go).then(function(r){if(r&&r.ok&&r.removed===false&&r.reason==='none')return new Promise(function(z){setTimeout(z,3000)}).then(go);return r}).catch(function(){return null})}
+  W.WN={add:function(items){
+    if(!items||!items.length)return Promise.resolve(false);
+    var Q=jq(QK);Q.push(items);s(QK,JSON.stringify(Q));return flush();
+  },hw:function(level,day,score){
+    var H=jq(HK);H.push({level:level,day:day,score:score});s(HK,JSON.stringify(H));return flush();
+  },del:DEL,gate:gate,flush:flush,name:name};
+  flush();
+})(window);
+
+if(!WN.name())WN.gate(function(){location.reload()});
+</script>
+<script>
+const WORDS={"sets": [{"id": "g2r16p1", "title": "고2 미니모의고사 16회 01–06번", "range": "01–06번", "words": [{"src": "01", "w": "cling to", "m": "고수하다", "s": ["stick to", "고수하다"], "a": null}, {"src": "02", "w": "inherent", "m": "고유한", "s": null, "a": ["acquired", "후천적인"]}, {"src": "03", "w": "overcome", "m": "극복하다", "s": ["conquer", "극복하다"], "a": null}, {"src": "04", "w": "decrease", "m": "감소하다", "s": null, "a": ["increase", "증가하다"]}, {"src": "05", "w": "overall", "m": "전체의", "s": null, "a": null}, {"src": "06", "w": "visitor", "m": "방문객", "s": null, "a": null}, {"src": "07", "w": "capable", "m": "유능한", "s": ["competent", "유능한"], "a": null}, {"src": "08", "w": "priceless", "m": "값을 매길 수 없는", "s": ["invaluable", "매우 귀중한"], "a": null}, {"src": "09", "w": "promote", "m": "증진하다", "s": null, "a": null}, {"src": "10", "w": "relatively", "m": "비교적", "s": null, "a": null}, {"src": "11", "w": "prefer", "m": "선호하다", "s": null, "a": ["dislike", "싫어하다"]}, {"src": "12", "w": "consumption", "m": "섭취, 소비", "s": null, "a": null}, {"src": "13", "w": "shortage", "m": "부족", "s": ["lack", "부족"], "a": null}, {"src": "14", "w": "outstanding", "m": "뛰어난", "s": null, "a": ["mediocre", "평범한"]}, {"src": "15", "w": "adapt", "m": "적응하다", "s": ["adjust", "적응하다"], "a": null}, {"src": "16", "w": "ancient", "m": "아주 오래된", "s": null, "a": ["modern", "현대의"]}, {"src": "17", "w": "conceal", "m": "숨기다", "s": ["hide", "숨기다"], "a": null}, {"src": "18", "w": "reflection", "m": "반사", "s": null, "a": null}, {"src": "19", "w": "elude", "m": "교묘히 벗어나다", "s": null, "a": null}, {"src": "20", "w": "sensation", "m": "감각", "s": null, "a": null}], "dist": [["fade", "희미해지다"], ["rigid", "경직된"], ["shrink", "줄어들다"]]}]};
+var D=[{"no": "01", "typ": "주장", "src": "2015년 11월 20번", "evn": [4, 5], "ev_en": "Don't assume that there is some inherent value to the way you have always done things. / Keep focused on becoming the best you can be, not how you have always been.", "ev_ko": [[4, "당신이 늘 해왔던 방식에 어떤 고유한 가치가 있다고 가정하지 마라."], [5, "당신이 늘 그래왔던 모습이 아니라, 될 수 있는 최고의 모습이 되는 데 계속 집중하라."]], "why": ["과거 방식에 집착하지 말고 목표 달성에 가장 알맞은 새로운 모습으로 바뀌어야 한다는 내용이 반복되므로 이것이 ④의 근거이다."], "ch": [{"n": "①", "t": "우선순위를 결정한 뒤 일을 시작하라.", "g": "", "ok": false, "e": ["우선순위 결정에 대한 언급은 본문에 없다."]}, {"n": "②", "t": "신중하게 판단하고 신속하게 결정하라.", "g": "", "ok": false, "e": ["신중함이나 신속한 결정에 대한 언급은 본문에 없다."]}, {"n": "③", "t": "전문성 개발을 위해 끊임없이 공부하라.", "g": "", "ok": false, "e": ["학습이나 공부에 대한 언급은 본문에 없다."]}, {"n": "④", "t": "목표 달성을 위해 기존의 방식을 버려라.", "g": "", "ok": true, "e": ["과거 방식을 제쳐 두고 목표에 맞는 새로운 모습을 추구해야 한다는 내용과 정확히 일치한다."]}, {"n": "⑤", "t": "실패를 성장과 개선을 위한 기회로 이용하라.", "g": "", "ok": false, "e": ["실패에 대한 언급은 본문에 없다."]}], "tr": ["경영대학원에서는 그것이 효과가 있든 없든 익숙한 것을 고수하려는 우리의 타고난 성향을 극복하도록 고안된 경영 의사결정 접근법을 가르친다.", "만약 경영자가 회사 정책을 검토하고 싶다면, 그는 먼저 과거에 해왔던 것은 무엇이든 제쳐 두고, 대신 그 정책이 어떻게 되어야 하는지에 집중한다.", "당신의 목표를 가장 잘 달성하기 위해 당신이 어떻게 보이고 말하고 행동해야 하는지 검토할 때도 같은 접근법을 따르라.", "당신이 늘 해왔던 방식에 어떤 고유한 가치가 있다고 가정하지 마라.", "당신이 늘 그래왔던 모습이 아니라, 될 수 있는 최고의 모습이 되는 데 계속 집중하라."], "ps": [{"n": 1, "ch": [{"e": "In business school", "k": "경영대학원에서는"}, {"e": "they teach an approach to management decisions", "k": "경영 의사결정에 대한 <b>접근법을 가르친다<\/b>"}, {"e": "that is designed to overcome", "k": "극복하기 위해 고안된"}, {"e": "our natural tendency to cling to the familiar,", "k": "익숙한 것을 <b>고수하고자 하는<\/b> 우리의 타고난 성향을,"}, {"e": "whether or not it works.", "k": "그것이<span class=\"r\">(= 익숙한 것)<\/span> 효과가 있든 없든 간에."}], "easy": "경영대학원에서는, 익숙한 것이 효과가 있든 없든 그것에 매달리려는 타고난 성향을 이겨 내도록 만든 경영 의사결정 방법을 가르쳐요.", "gist": "글의 첫 문장으로, 경영대학원에서 가르치는 접근법이 무엇인지 소개해요."}, {"n": 2, "ch": [{"e": "If an executive wants to examine a company policy,", "k": "경영자가 어떤 회사 정책을 검토하고 싶으면,"}, {"e": "he or she first puts aside", "k": "그나 그녀는<span class=\"r\">(= 경영자)<\/span> 일단 <b>제쳐 두고<\/b>"}, {"e": "whatever has been done historically,", "k": "과거에 행해졌던 것은 어떤 것이든,"}, {"e": "and focuses instead on", "k": "대신 집중한다"}, {"e": "what the policy should be.", "k": "그 정책이 (앞으로) <b>어떤 것이 되어야 하는지에<\/b>."}], "easy": "경영자는 정책을 검토할 때 과거에 해 오던 방식은 일단 제쳐 두고, 그 정책이 앞으로 어떻게 되어야 하는지에 집중해요.", "gist": "앞 문장에서 말한 접근법이 실제로 어떻게 쓰이는지 보여 줘요."}, {"n": 3, "ch": [{"e": "Follow the same approach", "k": "같은 접근법을 따르라"}, {"e": "as you examine", "k": "당신이 검토할 때"}, {"e": "how you should look, speak and act", "k": "당신이 어떻게 보이고, 말하고, 행동해야 할지"}, {"e": "to best achieve your objectives.", "k": "당신의 목표를 가장 잘 달성하기 위해서."}], "easy": "목표를 가장 잘 이루려면 내가 어떻게 보이고 말하고 행동해야 할지 따져 볼 때도, 같은 방법을 쓰라는 뜻이에요.", "gist": "경영자의 방법을 우리 자신에게도 적용하라고 권해요."}, {"n": 4, "ch": [{"e": "Don't assume", "k": "생각하지 마라"}, {"e": "that there is some inherent value", "k": "어떤 고유한 가치가 있다고"}, {"e": "to the way you have always done things.", "k": "당신이 늘 일을 해 왔던 방식에."}], "easy": "늘 하던 방식에 무슨 특별한 가치가 있을 거라고 생각하지 마세요.", "gist": "기존 방식에 대한 믿음을 내려놓으라는 말이에요."}, {"n": 5, "ch": [{"e": "Keep focused on becoming the best you can be,", "k": "될 수 있는 최고가 되는 것에 계속 집중해라,"}, {"e": "not how you have always been.", "k": "당신이 늘 있어왔던 방식이 아니라."}], "easy": "지금까지의 내 모습이 아니라, 앞으로 될 수 있는 최고의 내 모습에 계속 집중하라는 뜻이에요.", "gist": "글 전체의 주장이 마지막에 정리돼요. ④번의 근거 문장이에요."}]}, {"no": "02", "typ": "표 불일치", "src": "2021년 9월 25번", "evn": [6], "ev_en": "In 2019, the number of Korean visitors to Changgyeonggung Palace was more than 10 times the number of foreign visitors.", "ev_ko": [[6, "2019년, 창경궁 한국인 방문객 수는 외국인 방문객 수의 10배보다 많았다."]], "why": ["2019년 창경궁 외국인 방문객은 9만 4천 명으로 그 10배는 94만 명인데, 한국인 방문객은 87만 4천 명에 그쳐 10배에 못 미치므로 표와 일치하지 않는다."], "ch": [{"n": "①", "t": "For the two-year period of 2018 to 2019, the overall total number of visitors to Deoksugung Palace was larger than that to Changgyeonggung Palace.", "g": "2018년부터 2019년까지 2년의 기간 동안, 덕수궁의 전반적인 총 방문객 수는 창경궁의 그것(총 방문객 수)보다 더 컸다.", "ok": false, "e": ["덕수궁 총합 3,627천 명이 창경궁 총합 3,029천 명보다 크므로 표와 일치한다."]}, {"n": "②", "t": "While the total number of visitors to Changgyeonggung Palace decreased from 2018 to 2019, the total number of visitors to Deoksugung Palace increased during the same period.", "g": "창경궁의 총 방문객 수가 2018년에서 2019년으로 감소한 반면, 덕수궁의 총 방문객 수는 같은 기간 동안 증가했다.", "ok": false, "e": ["창경궁은 2,061→968로 감소, 덕수궁은 844→2,783으로 증가했으므로 일치한다."]}, {"n": "③", "t": "During both 2018 and 2019, the two palaces had more Korean visitors than foreign visitors.", "g": "2018년과 2019년 두 해 모두, 두 궁궐은 외국인 방문객보다 한국인 방문객이 더 많았다.", "ok": false, "e": ["두 해 모두 두 궁궐에서 한국인 방문객이 외국인 방문객보다 많으므로 일치한다."]}, {"n": "④", "t": "In 2018, the number of Korean visitors to Deoksugung Palace was less than half the number of Korean visitors to Changgyeonggung Palace.", "g": "2018년에 덕수궁의 한국인 방문객 수는 창경궁의 한국인 방문객 수의 절반보다 더 적었다.", "ok": false, "e": ["덕수궁 767천 명은 창경궁 1,716천 명의 절반(858천 명)보다 적으므로 일치한다."]}, {"n": "⑤", "t": "In 2019, the number of Korean visitors to Changgyeonggung Palace was more than 10 times the number of foreign visitors.", "g": "2019년에 창경궁의 한국인 방문객 수는 외국인 방문객 수의 10배보다 더 많았다.", "ok": true, "e": ["874천 명은 94천 명의 10배인 940천 명에 못 미치므로 표와 일치하지 않는다 — 정답."]}], "tr": ["위 표는 2018년과 2019년의 한국 궁궐에 대한 한국인과 외국인 방문객 수를 보여준다.", "2018년부터 2019년까지 2년간, 덕수궁 총 방문객 수는 창경궁의 그것보다 더 많았다.", "창경궁 총 방문객 수는 2018년에서 2019년으로 감소한 반면, 덕수궁 총 방문객 수는 같은 기간 증가했다.", "2018년과 2019년 모두, 두 궁궐은 외국인 방문객보다 한국인 방문객이 더 많았다.", "2018년, 덕수궁 한국인 방문객 수는 창경궁 한국인 방문객 수의 절반보다 적었다.", "2019년, 창경궁 한국인 방문객 수는 외국인 방문객 수의 10배보다 많았다."], "ps": [{"n": 1, "ch": [{"e": "The tables above show", "k": "위 표는 보여준다"}, {"e": "the number of Korean and foreign visitors", "k": "한국인 및 외국인 방문객의 수를"}, {"e": "to Korean palaces in 2018 and 2019.", "k": "2018년과 2019년의 한국 궁궐에 대한."}], "easy": "위 표는 2018년과 2019년에 한국 궁궐을 찾은 한국인과 외국인 방문객 수를 보여 줘요.", "gist": "표가 무엇을 나타내는지 알려 주는 문장이에요."}, {"n": 2, "ch": [{"e": "① For the two-year period of 2018 to 2019,", "k": "① 2018년부터 2019년까지 2년의 기간 동안,"}, {"e": "the overall total number of visitors to Deoksugung Palace", "k": "덕수궁의 전반적인 총 방문객의 수는"}, {"e": "was larger than that to Changgyeonggung Palace.", "k": "창경궁의 <b>그것(총 방문객의 수)<\/b>보다 더 컸다."}], "easy": "2년 합계로 보면 덕수궁 방문객이 창경궁보다 더 많아요.", "gist": "3,627천 명 > 3,029천 명이라 표와 일치해요."}, {"n": 3, "ch": [{"e": "② While the total number of visitors to Changgyeonggung Palace", "k": "② 창경궁의 총 방문객의 수가"}, {"e": "decreased from 2018 to 2019,", "k": "2018년에서 2019년으로 <b>감소한<\/b> 반면,"}, {"e": "the total number of visitors to Deoksugung Palace", "k": "덕수궁의 총 방문객의 수는"}, {"e": "increased during the same period.", "k": "같은 기간 동안 <b>증가했다<\/b>."}], "easy": "창경궁은 방문객이 줄었고, 덕수궁은 같은 기간에 늘었어요.", "gist": "창경궁 2,061→968, 덕수궁 844→2,783이라 표와 일치해요."}, {"n": 4, "ch": [{"e": "③ During both 2018 and 2019,", "k": "③ 2018년과 2019년 두 해 모두,"}, {"e": "the two palaces had more Korean visitors", "k": "두 개의 궁은 한국인 방문객이 더 많았다"}, {"e": "than foreign visitors.", "k": "외국인 방문객보다."}], "easy": "두 해 모두, 두 궁궐에서 한국인 방문객이 외국인 방문객보다 많았어요.", "gist": "표의 네 칸 모두 한국인이 더 커서 일치해요."}, {"n": 5, "ch": [{"e": "④ In 2018,", "k": "④ 2018년에,"}, {"e": "the number of Korean visitors to Deoksugung Palace", "k": "덕수궁의 한국인 방문객의 수는"}, {"e": "was less than half", "k": "절반보다 더 적었다"}, {"e": "the number of Korean visitors to Changgyeonggung Palace.", "k": "창경궁의 한국인 방문객 수의."}], "easy": "2018년 덕수궁의 한국인 방문객은 창경궁 한국인 방문객의 절반도 안 됐어요.", "gist": "767천 명 < 1,716천 명의 절반(858천 명)이라 표와 일치해요."}, {"n": 6, "ch": [{"e": "⑤ In 2019,", "k": "⑤ 2019년에,"}, {"e": "the number of Korean visitors to Changgyeonggung Palace", "k": "창경궁의 한국인 방문객의 수는"}, {"e": "was more than 10 times", "k": "10배보다 더 많았다"}, {"e": "the number of foreign visitors.", "k": "외국인 방문객 수의."}], "easy": "2019년 창경궁의 한국인 방문객이 외국인 방문객의 10배보다 많았다는 문장이에요.", "gist": "874천 명은 94천 명의 10배(940천 명)에 못 미쳐서 표와 일치하지 않아요. 그래서 정답이에요."}]}, {"no": "03", "typ": "요지", "src": "2020년 3월 22번", "evn": [4], "ev_en": "These are priceless assets, and the right to use them should necessarily carry serious and long-lasting responsibilities to promote the public good.", "ev_ko": [[4, "이것들은 귀한 자산이고, 그것들을 사용할 권리는 공공의 이익을 증진할 중대하고 오래 지속되는 책임을 반드시 가져야 한다."]], "why": ["공중파 등 귀한 자산을 사용할 권리에는 공공의 이익을 증진할 책임이 따라야 한다는 문장이 요지의 핵심 근거이다."], "ch": [{"n": "①", "t": "방송 통신과 관련된 법 개정이 시급하다.", "g": "", "ok": false, "e": ["법 개정에 대한 언급은 본문에 없다."]}, {"n": "②", "t": "공익 방송 시청률이 점점 하락하고 있다.", "g": "", "ok": false, "e": ["시청률에 대한 언급은 본문에 없다."]}, {"n": "③", "t": "미디어 산업은 공익을 증진할 책임이 있다.", "g": "", "ok": true, "e": ["귀한 자산을 사용할 권리에는 공공의 이익을 증진할 책임이 따른다는 내용과 정확히 일치한다."]}, {"n": "④", "t": "미디어 산업은 시설의 현대화를 꾀하고 있다.", "g": "", "ok": false, "e": ["시설 현대화에 대한 언급은 본문에 없다."]}, {"n": "⑤", "t": "미디어에 대한 비판적 시각을 기를 필요가 있다.", "g": "", "ok": false, "e": ["비판적 시각 함양에 대한 언급은 본문에 없다."]}], "tr": ["내가 미디어 업계에서 아는 지도자들 중 다수는 지적이고, 유능하고, 정직하다.", "그러나 그들은 단기의 이익과 '주주 가치'의 한결같은 추구라는 유일한 하나의 목표를 가진 것으로 보이는 회사의 지도자들이다.", "그러나 나는 미디어 산업이 우리 사회와 세계 문화에서의 (그것의) 바로 그 본질과 역할로 인해, 다른 산업들과 다르게 행동해야 한다고 믿는데, 특히 (그것들이) 우리의 공중파와 (우리의) 디지털 스펙트럼을 자유롭게 이용하고, 우리 아이들의 감정과 생각에 거의 제한이 없는 접근을 하기 때문이다.", "이것들은 귀한 자산이고, 그것들을 사용할 권리는 공공의 이익을 증진할 중대하고 오래 지속되는 책임을 반드시 가져야 한다."], "ps": [{"n": 1, "ch": [{"e": "Many of the leaders", "k": "지도자들 중 다수는"}, {"e": "I know in the media industry", "k": "내가 미디어 업계에서 아는"}, {"e": "are intelligent, capable, and honest.", "k": "<b>지적이고, 유능하고, 정직하다<\/b>."}], "easy": "내가 미디어 업계에서 아는 지도자들 중 많은 사람은 똑똑하고 능력 있고 정직해요.", "gist": "처음엔 지도자들을 좋게 평가해요."}, {"n": 2, "ch": [{"e": "But they are leaders of companies", "k": "그러나 그들은 회사의 지도자들이다"}, {"e": "that appear to have only one purpose:", "k": "유일한 하나의 목표를 가진 것으로 보이는"}, {"e": "the single-minded pursuit of short-term profit and “shareholder value.”", "k": "단기의 이익과 '주주 가치'의 <b>한결같은 추구<\/b>라는."}], "easy": "하지만 그들이 이끄는 회사는 단기 이익과 '주주 가치'를 한결같이 쫓는 것이 유일한 목표처럼 보여요.", "gist": "But으로 흐름이 바뀌어, 그 지도자들이 이끄는 회사의 모습을 말해요."}, {"n": 3, "ch": [{"e": "I believe, however,", "k": "그러나 나는 믿는다,"}, {"e": "that the media industry,", "k": "미디어 산업이"}, {"e": "by its very nature and role in our society and global culture,", "k": "우리 사회와 세계 문화에서의 (그것의) <b>바로 그 본질과 역할<\/b>로 인해,"}, {"e": "must act differently than other industries —", "k": "다른 산업들과 <b>다르게 행동해야 한다고<\/b> —"}, {"e": "especially because they have the free use of", "k": "특히 (그것들이) 자유롭게 이용하고"}, {"e": "our public airwaves and our digital spectrum,", "k": "우리의 공중파와 (우리의) 디지털 스펙트럼을,"}, {"e": "and have almost unlimited access to", "k": "거의 제한이 없는 접근을 하기 때문에"}, {"e": "our children's hearts and minds.", "k": "우리 아이들의 감정과 생각에."}], "easy": "하지만 나는, 미디어 산업은 본질과 역할이 다르니 다른 산업과 다르게 행동해야 한다고 믿어요. 공중파와 디지털 스펙트럼을 자유롭게 쓰고, 아이들의 감정과 생각에 거의 제한 없이 접근하기 때문이에요.", "gist": "글쓴이의 핵심 주장이 나오는 문장이에요. 미디어 산업은 다른 산업과 다르게 행동해야 해요."}, {"n": 4, "ch": [{"e": "These are priceless assets,", "k": "이것들은 귀한 자산이고,"}, {"e": "and the right to use them", "k": "그것들을<span class=\"r\">(= 이 자산들)<\/span> 사용할 권리는"}, {"e": "should necessarily carry", "k": "반드시 가져야 한다"}, {"e": "serious and long-lasting responsibilities", "k": "중대하고 오래 지속되는 책임을"}, {"e": "to promote the public good.", "k": "공공의 이익을 증진할."}], "easy": "이것들은 귀한 자산이고, 이것을 쓸 권리에는 공공의 이익을 높일 중대하고 오래가는 책임이 따라야 해요.", "gist": "결론이에요. ③번(공익을 증진할 책임)의 근거 문장이에요."}]}, {"no": "04", "typ": "어법", "src": "2015년 3월 28번", "evn": [7], "ev_en": "Lions and tigers, for instance, first eat the blood, hearts, livers, and brains of the animals they kill, often leaving the muscle meat for eagles. (문제지에는 ⑤가 leave로 되어 있음)", "ev_ko": [[7, "예를 들어, 사자나 호랑이는 그들이 죽인 동물의 피, 심장, 간, 그리고 뇌를 먼저 먹고, 흔히 기름기 없는 고기는 독수리를 위해 남긴다."]], "why": ["often 뒤 leave의 의미상 주어는 주절의 주어인 Lions and tigers이고 문장에 다른 접속사가 없으므로, leave는 분사구문 leaving으로 고쳐야 한다."], "ch": [{"n": "①", "t": "do", "g": "대동사 (앞의 일반동사 ate를 대신함): 그러하다", "ok": false, "e": ["앞의 일반동사 ate를 대신하는 대동사이며, today라는 현재 습관을 나타내는 부사와 어울리므로 적절하다."]}, {"n": "②", "t": "relatively", "g": "부사 (형용사 recent를 수식함): 비교적", "ok": false, "e": ["형용사 recent를 수식하는 부사이므로 어법상 적절하다."]}, {"n": "③", "t": "preferred", "g": "과거시제 (역사적 사실): 선호했다", "ok": false, "e": ["역사적 사실을 나타내는 명사절이므로 과거시제로 쓰는 것이 적절하다."]}, {"n": "④", "t": "while", "g": "접속사가 남아 있는 분사구문: ~하는 동안 주면서", "ok": false, "e": ["접속사 while의 의미를 강조하기 위해 접속사를 남긴 분사구문으로, 의미상 주어(the Inuit)와 일치하므로 적절하다."]}, {"n": "⑤", "t": "leave", "g": "분사구문 leaving으로 고쳐야 함: 남기면서", "ok": true, "e": ["문장에 접속사가 없고 주절의 주어 Lions and tigers와 능동 관계이므로 leave는 현재분사 leaving으로 고쳐야 한다."]}], "tr": ["몇몇 연구자들은 초기 인류가 오늘날 우리가 그러하듯 주로 동물의 근육 살코기(기름기 없는 살코기)를 먹었을 것으로 추정했다.", "그들에게 '고기'는 동물의 기름기 없는 고기를 의미했다.", "하지만 기름기 없는 고기에 주목하는 것은 비교적 최근의 현상으로 보인다.", "이 주제에 관한 모든 역사에서, 초기 인류가 기름기 없는 고기보다는 동물의 비계와 내장육을 더 선호했다는 것을 시사하는 증거가 있다.", "북극 탐험가 Vilhjalmur Stefansson(비얄무르 스테판손)은 이누이트족이 인간의 섭취를 위해 지방이 많은 고기와 내장은 주의 깊게 보관하는 반면 기름기 없는 고기는 개에게 줬다는 사실을 알아냈다.", "이런 식으로, 인간은 다른 큰 육식 포유동물이 먹는 것처럼 먹었다.", "예를 들어, 사자나 호랑이는 그들이 죽인 동물의 피, 심장, 간, 그리고 뇌를 먼저 먹고, 흔히 기름기 없는 고기는 독수리를 위해 남긴다.", "이런 내장은 지방이 훨씬 더 많은 경향이 있다."], "ps": [{"n": 1, "ch": [{"e": "Some researchers assumed", "k": "몇몇 연구자들은 추정했다"}, {"e": "early human beings ate", "k": "초기 인류가 먹었다고"}, {"e": "mainly the muscle flesh of animals,", "k": "주로 동물의 <b>근육 살코기<\/b>를,"}, {"e": "as we do today.", "k": "오늘날 우리가 <b>그러하듯<\/b>."}], "easy": "몇몇 연구자들은 초기 인류가 오늘날 우리처럼 주로 동물의 근육 살코기(기름기 없는 살코기)를 먹었을 것이라고 생각했어요.", "gist": "기존의 추정을 먼저 소개해요. ①번 do가 여기 있어요."}, {"n": 2, "ch": [{"e": "By “meat,”", "k": "'고기'라는 말로,"}, {"e": "they meant", "k": "그들은<span class=\"r\">(= 몇몇 연구자들)<\/span> 의미했다"}, {"e": "the muscle of the animal.", "k": "동물의 근육을."}], "easy": "그 연구자들에게 '고기'란 동물의 근육, 곧 기름기 없는 고기를 뜻했어요.", "gist": "'고기'가 무엇을 가리키는지 정리해요."}, {"n": 3, "ch": [{"e": "Yet focusing on the muscle", "k": "하지만 근육에 주목하는 것은"}, {"e": "appears to be", "k": "~인 것으로 보인다"}, {"e": "a relatively recent phenomenon.", "k": "<b>비교적 최근의<\/b> 현상."}], "easy": "하지만 근육, 곧 기름기 없는 고기에 주목하는 것은 비교적 최근 현상으로 보여요.", "gist": "Yet으로 앞의 추정을 뒤집기 시작해요. ②번 relatively가 여기 있어요."}, {"n": 4, "ch": [{"e": "In every history on the subject,", "k": "이 주제에 관한 모든 역사에서,"}, {"e": "the evidence suggests", "k": "그 증거는 시사한다"}, {"e": "that early human populations preferred", "k": "초기 인류가 선호했다는 것을"}, {"e": "the fat and organ meat of the animal", "k": "동물의 비계와 내장육을"}, {"e": "over its muscle meat.", "k": "그 동물의 기름기 없는 고기보다."}], "easy": "이 주제를 다룬 모든 역사에서, 초기 인류는 기름기 없는 고기보다 동물의 비계와 내장육을 더 좋아했다는 증거가 있어요.", "gist": "앞 문장에서 말한 '최근 현상'의 근거예요. ③번 preferred가 여기 있어요."}, {"n": 5, "ch": [{"e": "Vilhjalmur Stefansson, an arctic explorer,", "k": "북극 탐험가 Vilhjalmur Stefansson(비얄무르 스테판손)은,"}, {"e": "found that the Inuit were careful", "k": "이누이트족이 주의 깊게 했다는 것을 알아냈다"}, {"e": "to save fatty meat and organs for human consumption", "k": "인간의 섭취를 위해 지방이 많은 고기와 내장은 보관하는 데"}, {"e": "while giving muscle meat to the dogs.", "k": "반면 기름기 없는 고기는 개에게 줬다."}], "easy": "북극 탐험가 스테판손은 이누이트족이 지방이 많은 고기와 내장은 사람이 먹으려고 잘 보관하고, 기름기 없는 고기는 개에게 줬다는 것을 알아냈어요.", "gist": "이누이트족의 예를 들어 앞 문장의 증거를 뒷받침해요. ④번 while giving이 여기 있어요."}, {"n": 6, "ch": [{"e": "In this way,", "k": "이런 식으로,"}, {"e": "humans ate", "k": "인간은 먹었다"}, {"e": "as other large, meat-eating mammals eat.", "k": "다른 큰 육식 포유동물이 먹는 것처럼."}], "easy": "이렇게 인간은 다른 큰 육식 포유동물과 비슷하게 먹었어요.", "gist": "이누이트족의 예를 정리해, 다음 문장의 예시로 넘어가요."}, {"n": 7, "ch": [{"e": "Lions and tigers,", "k": "사자나 호랑이는,"}, {"e": "for instance,", "k": "예를 들어,"}, {"e": "first eat the blood, hearts, livers, and brains", "k": "피, 심장, 간, 그리고 뇌를 먼저 먹는다"}, {"e": "of the animals they kill,", "k": "그들이<span class=\"r\">(= 사자나 호랑이)<\/span> 죽인 동물의,"}, {"e": "often leaving the muscle meat for eagles.", "k": "흔히 기름기 없는 고기는 독수리를 위해 <b>남기면서<\/b>. <span class=\"r\">※ 문제지엔 leave로 되어 있음<\/span>"}], "easy": "사자나 호랑이는 잡은 동물의 피, 심장, 간, 뇌를 먼저 먹고, 기름기 없는 고기는 흔히 독수리를 위해 남겨 둬요.", "gist": "육식 포유동물의 예예요. ⑤번 정답 문장이에요. often 뒤는 분사구문이라 leaving이 맞아요."}, {"n": 8, "ch": [{"e": "These organs", "k": "이런 내장은"}, {"e": "tend to be much higher in fat.", "k": "지방이 <b>훨씬 더 많은<\/b> 경향이 있다."}], "easy": "이런 내장은 지방이 훨씬 더 많은 편이에요.", "gist": "앞에서 먼저 먹는다고 한 내장이 지방이 많다는 점을 덧붙이는 마무리 문장이에요."}]}, {"no": "05", "typ": "어휘", "src": "2013년 3월 A형 32번", "evn": [5], "ev_en": "When mountaineers attempt to climb high peaks, they avoid altitude sickness by climbing to one level and then resting for a few days. (문제지에는 ④가 get으로 되어 있음)", "ev_ko": [[5, "산악인들이 높은 봉우리를 오르려고 시도할 때, 그들은 한 지점까지 오른 다음 며칠 쉬는 것으로써 고산병을 피한다."]], "why": ["한 지점까지 오른 뒤 며칠을 쉬는 것은 몸이 산소 부족에 적응할 시간을 벌기 위한 고산병 예방 전략이므로, get은 문맥상 avoid로 고쳐야 한다."], "ch": [{"n": "①", "t": "lack", "g": "부족, 결핍", "ok": false, "e": ["산소의 부족이라는 표현이 앞 문맥과 자연스럽게 연결된다."]}, {"n": "②", "t": "normally", "g": "정상적으로", "ok": false, "e": ["몸이 산소 부족에 적응되어 있으므로 정상적으로 호흡한다는 문맥과 일치한다."]}, {"n": "③", "t": "outstanding", "g": "뛰어난", "ok": false, "e": ["고지대에 적응된 몸으로 저지대에서는 뛰어난 성적을 거둔다는 문맥과 일치한다."]}, {"n": "④", "t": "get", "g": "get → avoid로 고쳐야 함: 얻다 → 피하다", "ok": true, "e": ["고산병을 '피하기' 위한 전략을 설명하는 문맥이므로 get은 avoid로 고쳐야 한다 — 정답."]}, {"n": "⑤", "t": "adapt", "g": "적응하다", "ok": false, "e": ["산소 부족에 적응할 시간을 준다는 문맥과 일치한다."]}], "tr": ["더 높이 더 높이 오를수록, 대기 속 산소의 양은 감소한다.", "저지대 사람들이 고지대 지역을 방문할 때, 그들은 고산병을 겪을 수 있는데, 산소의 부족은 그들을 피곤하고 어지럽고 아프게 느끼게 만든다.", "고지대에 사는 사람들은 그들의 몸이 산소 부족에 익숙해졌기 때문에 정상적으로 호흡할 수 있다.", "이것은 또한 그 지역 출신 선수들이 저지대에서 뛰어난 성적을 거둘 수 있다는 것을 의미한다.", "산악인들이 높은 봉우리를 오르려고 시도할 때, 그들은 한 지점까지 오른 다음 며칠 쉬는 것으로써 고산병을 피한다.", "이것은 그들의 몸이 훨씬 더 높이 오르기 전에 산소 부족에 적응할 시간을 준다."], "ps": [{"n": 1, "ch": [{"e": "As you climb higher and higher,", "k": "더욱 더 높이 등반할수록,"}, {"e": "the amount of oxygen in the atmosphere decreases.", "k": "대기 속의 산소의 양은 <b>감소한다<\/b>."}], "easy": "높이 올라갈수록 공기 중의 산소량이 줄어들어요.", "gist": "글의 출발점이에요. 높이 올라가면 산소가 줄어든다는 기본 정보예요."}, {"n": 2, "ch": [{"e": "When people from lower areas visit areas of high altitude,", "k": "저지대 사람들이 고지대 지역을 방문할 때는,"}, {"e": "they may suffer from altitude sickness;", "k": "그들은 <b>고산병<\/b>을 겪을 수도 있는데,"}, {"e": "the lack of oxygen makes them feel tired, dizzy, and sick.", "k": "다시 말해서 산소의 <b>부족<\/b>이 그들을 피곤하고 어지럽고 아프다고 느끼게 만드는 것이다."}], "easy": "저지대 사람이 높은 곳에 가면 산소가 부족해서 피곤하고 어지럽고 아픈 고산병에 걸릴 수 있어요.", "gist": "산소 부족이 사람에게 어떤 영향을 주는지 말해요. ①번 lack이 여기 있어요."}, {"n": 3, "ch": [{"e": "People living in high altitudes", "k": "고지대에 살고 있는 사람들은"}, {"e": "are able to breathe normally", "k": "정상적으로 호흡할 수 있다"}, {"e": "because their bodies have become used to the shortage of oxygen.", "k": "그들의 몸이 산소의 부족에 적응되어 있기 때문에."}], "easy": "높은 곳에 사는 사람들은 몸이 산소 부족에 익숙해져 있어서 보통 때처럼 숨 쉴 수 있어요.", "gist": "앞 문장과 대비되는 고지대 사람들의 모습이에요. ②번 normally가 여기 있어요."}, {"n": 4, "ch": [{"e": "This also means", "k": "이것은 또한 의미한다"}, {"e": "that athletes from those areas", "k": "그런 지역(고지대)에 사는 운동선수들이"}, {"e": "can achieve outstanding performances at lower altitudes.", "k": "저지대에서 <b>뛰어난 성적<\/b>을 거둘 수 있다는 것을."}], "easy": "그래서 높은 곳에서 온 운동선수들은 낮은 곳에서 아주 좋은 성적을 낼 수 있어요.", "gist": "고지대에 적응한 몸의 장점을 말해요. ③번 outstanding이 여기 있어요."}, {"n": 5, "ch": [{"e": "When mountaineers attempt to climb high peaks,", "k": "산악인들이 높은 봉우리를 오르려고 할 때,"}, {"e": "they avoid altitude sickness", "k": "그들은 고산병을 <b>피한다<\/b>. <span class=\"r\">※ 문제지엔 get으로 되어 있음<\/span>"}, {"e": "by climbing to one level and then resting for a few days.", "k": "어느 지점까지 오르고 나서 며칠을 쉬어줌으로써."}], "easy": "산악인들은 어느 높이까지 오른 뒤 며칠 쉬어서 고산병을 피해요.", "gist": "④번 정답 문장이에요. 쉬는 것은 고산병을 피하는 방법이라 get이 아니라 avoid가 맞아요."}, {"n": 6, "ch": [{"e": "This gives their bodies time", "k": "이것은 그들의 몸이 시간을 갖게 해 준다"}, {"e": "to adapt to the lack of oxygen", "k": "산소의 부족에 <b>적응할<\/b>"}, {"e": "before climbing even higher.", "k": "훨씬 더 높은 곳을 오르기 전에."}], "easy": "이렇게 하면 더 높이 올라가기 전에 몸이 산소 부족에 적응할 시간을 가질 수 있어요.", "gist": "왜 쉬는지 이유를 알려 줘요. ⑤번 adapt가 여기 있어요."}]}, {"no": "06", "typ": "빈칸추론", "src": "2018년 9월 33번", "evn": [7], "ev_en": "Besides faraway things, even the immediate objects around us are all afterimages of the past because there is still a time lag for the reflection of light to reach our eyes.", "ev_ko": [[7, "멀리 떨어진 것들 외에도, 심지어 우리 주변에 아주 가까이 있는 물체들조차도 모두 과거의 잔상인데, 이는 빛의 반사가 우리 눈에 도달하기까지 여전히 시차가 존재하기 때문이다."]], "why": ["가까이 있는 물체조차 빛이 눈에 도달하기까지 시차가 존재하므로, 지금 보는 것은 이미 지나간 과거의 모습 즉 '잔상'이라는 의미가 빈칸에 들어가야 한다."], "ch": [{"n": "①", "t": "results of the big bang", "g": "빅뱅(우주 대폭발)의 결과들", "ok": false, "e": ["빅뱅의 결과라는 언급은 본문에 없다."]}, {"n": "②", "t": "derived from exploration", "g": "(우주) 탐험에서 유래된", "ok": false, "e": ["탐험에서 유래했다는 내용은 본문에 없다."]}, {"n": "③", "t": "all afterimages of the past", "g": "모두 과거의(과거에 존재했던 것의) 잔상들", "ok": true, "e": ["빛의 시차 때문에 지금 보는 모든 것이 과거의 잔상이라는 문맥과 정확히 일치한다."]}, {"n": "④", "t": "mixes of light, colors, and shading", "g": "빛, 색채, 그리고 명암의 혼합물", "ok": false, "e": ["빛·색·음영의 혼합물이라는 내용은 본문에 없다."]}, {"n": "⑤", "t": "signs directly encoded in our genes", "g": "우리의 유전자에 즉시 암호화된 신호들", "ok": false, "e": ["유전자에 대한 언급은 본문에 없다."]}], "tr": ["과학은 세상이 우리가 관찰하는 것과 별개로 어떤지가 아니라, 다만 세상이 우리에게 어떻게 보이는지만을 말해줄 수 있으며, 그렇기 때문에 '지금 이 순간'은 항상 과학을 교묘히 벗어날 것이다.", "당신이 우주를 들여다볼 때, 당신은 아주 오래된 과거를 들여다보고 있는 것이다.", "몇몇 별들은 이미 오래전에 죽었지만, 우리는 그것들이 보낸 빛이 이동해 오고 있기 때문에 여전히 그것들을 본다.", "우리가 대략 6,000만 광년 떨어진 곳에 위치한 그러한 별들 중 하나에 있다고 해보자.", "만약 우리가 지구를 향한 정말 굉장한 망원경을 가지고 있다면, 우리는 공룡들이 돌아다니는 것을 볼 수 있을 것이다.", "우주의 끝은 아마도 너무 오래되어서 만약 우리가 그러한 망원경을 가지고 있다면, 우리는 그 우주의 시작을 볼 수 있을지도 모른다.", "멀리 떨어진 것들 외에도, 심지어 우리 주변에 아주 가까이 있는 물체들조차도 모두 과거의 잔상인데, 이는 빛의 반사가 우리 눈에 도달하기까지 여전히 시차가 존재하기 때문이다.", "우리 몸이 느끼는 모든 감각은 그 정보가 뇌에 전달되기까지 기다려야만 한다."], "ps": [{"n": 1, "ch": [{"e": "Science can only tell us", "k": "과학은 우리에게 말해줄 수 있을 뿐이고"}, {"e": "how the world appears to us,", "k": "세상이 우리에게 어떻게 보이는지를,"}, {"e": "not how it is independent of our observation of it,", "k": "그것이<span class=\"r\">(= 세상)<\/span> 우리의 관찰과 별개로 어떤지가 아니라,"}, {"e": "and therefore right now will always elude science.", "k": "그렇기 때문에 '지금 현재'는 항상 과학을 교묘히 <b>피해갈<\/b> 것이다."}], "easy": "과학은 세상이 우리에게 어떻게 보이는지만 알려 줄 수 있고, 우리의 관찰과 상관없이 세상이 실제로 어떤지는 알려 주지 못해요. 그래서 '지금 현재'는 과학이 늘 놓쳐요.", "gist": "글 전체의 큰 주제를 던지는 문장이에요."}, {"n": 2, "ch": [{"e": "When you look into space,", "k": "당신이 우주를 들여다볼 때,"}, {"e": "you are looking into an ancient past.", "k": "당신은 <b>아주 오래된 과거<\/b>를 들여다보고 있는 것이다."}], "easy": "우주를 바라보면, 사실은 아주 오래된 과거를 보는 거예요.", "gist": "앞 문장의 주장을 구체적으로 풀기 시작해요."}, {"n": 3, "ch": [{"e": "Some of the stars are already long dead", "k": "몇몇 별들은 이미 오랫동안 생명(빛)을 잃은 상태이지만"}, {"e": "yet we still see them", "k": "그럼에도 불구하고 우리는 여전히 그것들을<span class=\"r\">(= 별들)<\/span> 본다"}, {"e": "because of their traveling light.", "k": "그것들의<span class=\"r\">(= 별들의)<\/span> 이동하는 빛 때문에."}], "easy": "어떤 별은 이미 오래전에 빛을 잃었는데도, 그 별에서 출발한 빛이 지금 도착하기 때문에 우리 눈엔 아직 보여요.", "gist": "우주를 보면 과거를 보는 이유를 별빛으로 설명해요."}, {"n": 4, "ch": [{"e": "Let's say that we are on one of those stars", "k": "우리가 그런 별들 중 하나에 있다고 해보자"}, {"e": "situated roughly sixty million light-years away.", "k": "대략 6,000만 광년쯤 떨어져 위치한."}], "easy": "우리가 대략 6,000만 광년 떨어진 별 중 하나에 있다고 가정해 봐요.", "gist": "예시를 위한 상황 설정이에요."}, {"n": 5, "ch": [{"e": "If we had a really awesome telescope pointed at the earth,", "k": "만일 우리가 지구를 향하고 있는 정말 기막히게 좋은 망원경을 가지고 있다면,"}, {"e": "we would see the dinosaurs walking around.", "k": "우리는 공룡들이 <b>걸어 다니는 것<\/b>을 볼 수 있을 것이다."}], "easy": "그 별에서 아주 좋은 망원경으로 지구를 보면, 공룡이 돌아다니는 모습이 보일 거예요.", "gist": "앞 문장의 가정에서 이어져요. 먼 곳의 빛은 과거의 모습을 보여 줘요."}, {"n": 6, "ch": [{"e": "The end of the universe is probably so old", "k": "우주의 끝은 아마도 너무 오래되어서"}, {"e": "that if we had that telescope,", "k": "만일 우리가 그러한 망원경을 가지고 있다면,"}, {"e": "we might be able to see the beginning.", "k": "우리는 그 (우주의) 시작을 볼 수 있을지도 모른다."}], "easy": "우주의 끝은 아마 너무 오래된 곳이라서, 그런 망원경이 있다면 우주의 시작을 볼 수도 있어요.", "gist": "우주의 시작까지 볼 수 있을지도 모른다는 내용이에요."}, {"n": 7, "ch": [{"e": "Besides faraway things,", "k": "멀리 떨어진 것들 외에도,"}, {"e": "even the immediate objects around us are", "k": "심지어 우리 주변에 아주 가까이 있는 물체들조차"}, {"e": "all afterimages of the past", "k": "모두 과거의(과거에 존재했던 것의) <b>잔상들<\/b>인데, <span class=\"r\">※ 문제지엔 빈칸<\/span>"}, {"e": "because there is still a time lag", "k": "이는 여전히 시간상의 차이(시차)가 존재하기 때문이다"}, {"e": "for the reflection of light to reach our eyes.", "k": "빛의 반사가 우리 눈에 도달하는 데 (걸리는)."}], "easy": "멀리 있는 것뿐 아니라 바로 앞의 물체도 과거의 모습이에요. 빛이 눈에 닿는 데 시간이 걸리기 때문이에요.", "gist": "빈칸이 있는 문장이에요. 가까운 물체도 시차 때문에 과거의 잔상이라는 내용이 들어가요."}, {"n": 8, "ch": [{"e": "Every sensation our body feels", "k": "우리 몸이 느끼는 모든 감각은"}, {"e": "has to wait", "k": "기다려야만 한다"}, {"e": "for the information to be carried to the brain.", "k": "그 (감각) 정보가 뇌에 전달되기까지."}], "easy": "우리 몸이 느끼는 모든 감각도, 그 정보가 뇌에 전달될 때까지 기다려야 해요.", "gist": "감각에도 시간이 걸린다는 또 하나의 예로 마무리해요."}]}];
+var ENC="=IakivzoRK+OkGp47IakivDpRK+OjGp4";
+var SETID="g2r16p1", N=D.length, TITLE="고2 미니모의고사 16회 01–06번";
+var CIRC="①②③④⑤";
+function dec(s){var b=atob(s.split("").reverse().join(""));var u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new TextDecoder("utf-8").decode(u);}
+var ANS=dec(ENC).split(";").map(function(x){return x.split("|").map(function(c){return CIRC.indexOf(c)+1;});});
+function isRight(i,a){return ANS[i].indexOf(a)>=0;}
+function ansText(i){return ANS[i].map(function(n){return CIRC[n-1];}).join(", ");}
+
+var GCODE="h2", GRADE="고2", FILE="16a", NEXT="16b.html";
+const KEY='via_mm_'+GCODE+'_'+FILE+'_'+WN.name();
+let S={checks:{},locked:{},res:{},sub:null,q:[]};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+/* 저장된 점수 일괄 재전송 */
+(function(){try{var nm=WN.name();if(!nm)return;var Ls=localStorage,ks=[],i;for(i=0;i<Ls.length;i++){var k=Ls.key(i);if(k&&k.indexOf('via_mm_h')===0)ks.push(k)}ks.forEach(function(k){try{var m=k.match(/^via_mm_(h[12])_(\d\d)([ab])_(.*)$/);if(!m||m[4]!==nm)return;var o=k===KEY?S:JSON.parse(Ls.getItem(k));if(!o||!o.sub||o.mmS||typeof o.sub.s!=='number')return;o.mmS=1;o.mmP=1;if(k===KEY)save();else Ls.setItem(k,JSON.stringify(o));WN.hw('미니모고 '+(m[1]==='h2'?'고2':'고1'),(+m[2])*2-(m[3]==='a'?1:0),o.sub.s+'/'+((o.sub.a&&o.sub.a.length)||6))}catch(e){}})}catch(e){}})();
+/* REC 연결 지점: 지금은 기기 안에 대기열로만 쌓음 */
+function recSend(ev){try{ev.t=Date.now();ev.set=SETID;const q=JSON.parse(localStorage.getItem('via_minimock_rec_queue')||'[]');q.push(ev);localStorage.setItem('via_minimock_rec_queue',JSON.stringify(q));}catch(e){}}
+
+const $=s=>document.querySelector(s);
+const app=$('#app');
+let view='home',quiz=null,armed=null;
+function esc(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function hash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function shuffle(arr,seed){const a=arr.slice();let s=hash(seed)||1;for(let i=a.length-1;i>0;i--){s=Math.imul(s^(s>>>15),2246822519)>>>0;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+const WS=WORDS.sets[0];
+
+function hdr(){
+  const on=id=>(view===id)?'on':'';
+  const tabs=[['word','1','유반의어','답 맞춰보기'],['dk','2','직독직해','해석 맞춰보기'],['submit','3','답안지','정답 입력'],['exp','4','해설',S.sub?'정답·근거':'제출하면 열림']];
+  return `<header><div class="wrap"><div class="row1"><h1>${esc(TITLE)}</h1><span><button class="link gohome" data-v="home">메뉴</button><a class="link" href="index.html">목록</a></span></div><div class="tabs">`+
+    tabs.map(t=>`<button class="tab ${on(t[0])}" data-v="${t[0]}" ${(t[0]==='exp'&&!S.sub)?'disabled':''}><span class="t1"><span class="n">${t[1]}</span>${t[2]}</span><span class="t2">${t[3]}</span></button>`).join('')+
+    `</div></div></header>`;
+}
+function noteList(){
+  const out=[],ck=S.checks[WS.id]||{};
+  WS.words.forEach((w,i)=>{
+    const c=ck[i];if(!c)return;
+    const parts=['m','s','a'].filter(p=>c[p]&&(p==='m'||w[p]));
+    if(parts.length)out.push({i:i,w:w,parts:parts});
+  });
+  return out;
+}
+
+const DW={"01":[["best you can be","될 수 있는 최고의 모습"],["keep focused on","~에 계속 집중하다"],["company policy","회사 정책"],["whether or not","~이든 아니든"],["historically","과거에, 역사적으로"],["designed to","~하도록 고안된"],["management","경영, 관리"],["objectives","목표","objective"],["puts aside","제쳐 두다","put aside"],["decisions","결정","decision"],["executive","경영자, 임원"],["approach","접근법"],["cling to","~을 고수하다"],["inherent","고유한, 본질적인"],["overcome","극복하다"],["tendency","성향, 경향"],["achieve","달성하다, 성취하다"],["examine","검토하다, 조사하다"],["assume","가정하다, 생각하다"],["value","가치"]],"02":[["less than half","절반보다 적은"],["overall total","전체 총합"],["decreased","감소하다","decrease"],["increased","증가하다","increase"],["more than","~보다 많은"],["visitors","방문객","visitor"],["palaces","궁궐, 궁전","palace"],["during","~동안"],["palace","궁궐, 궁전"],["period","기간"],["times","배(倍)"]],"03":[["by its very nature","그 본질상"],["shareholder value","주주 가치"],["short-term profit","단기 이익"],["digital spectrum","디지털 스펙트럼"],["priceless assets","값을 매길 수 없는 귀중한 자산","priceless asset"],["responsibilities","책임","responsibility"],["act differently","다르게 행동하다"],["single-minded","한결같은, 한 가지 목적에만 전 념하는"],["intelligent","지적인"],["public good","공공의 이익"],["capable","유능한"],["promote","증진하다, 촉진하다"],["pursuit","추구"],["honest","정직한"],["carry","지니다, 수반하다"],["role","역할"]],"04":[["arctic explorer","북극 탐험가"],["muscle flesh","근육 살코기"],["consumption","섭취, 소비"],["focusing on","~에 초점을 맞추다","focus on"],["fatty meat","기름진 고기"],["organ meat","내장육"],["phenomenon","현상"],["relatively","비교적, 상대적으로"],["suggested","시사하다","suggest"],["evidence","증거"],["suggests","시사하다","suggest"],["assumed","추정하다","assume"],["mammals","포유동물","mammal"],["tend to","~하는 경향이 있다"],["livers","간","liver"],["meant","의미하다","mean"]],"05":[["outstanding performances","뛰어난 성적","outstanding performance"],["altitude sickness","고산병"],["breathe normally","정상적으로 호흡하다"],["mountaineers","산악인","mountaineer"],["atmosphere","대기"],["attempt to","~하려고 시도하다"],["decreases","감소하다","decrease"],["adapt to","~에 적응하다"],["climbing","오르다","climb"],["shortage","부족"],["lack of","~의 부족"],["resting","쉬다","rest"],["climb","오르다"],["dizzy","어지러운"],["peaks","봉우리, 정상","peak"]],"06":[["traveling light","이동하는 빛"],["independent of","~와 무관한, ~로부터 독립된"],["observation","관찰"],["reflection","반사"],["sensation","감각"],["telescope","망원경"],["situated","위치한"],["time lag","시차"],["ancient","고대의, 아주 오래된"],["carried","전달하다, 나르다","carry"],["elude","교묘히 벗어나다, 피하다"]]};
+function dwToast(m){let t=document.getElementById('wnt');if(!t){t=document.createElement('div');t.id='wnt';t.style.cssText='position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#222;color:#fff;font-size:14px;font-weight:700;padding:9px 16px;border-radius:20px;z-index:9;pointer-events:none;transition:opacity .25s;max-width:88%;text-align:center';document.body.appendChild(t);}t.textContent=m;t.style.opacity='1';clearTimeout(t._h);t._h=setTimeout(function(){t.style.opacity='0'},1800);}
+function dwItem(q,k){const L=DW[q]||[];for(let i=0;i<L.length;i++)if(L[i][0]===k)return L[i];return null;}
+function dwMark(head,on){document.querySelectorAll('.dw').forEach(function(x){const p=x.closest('[data-q]');const y=p&&dwItem(p.dataset.q,x.dataset.k);if(y&&(y[2]||y[0])===head)x.classList.toggle('on',on);});}
+function dwWrap(){
+  S.dw=S.dw||{};
+  const roots=[];
+  document.querySelectorAll('.sc[data-q]').forEach(function(sc){roots.push([sc.dataset.q,sc.querySelectorAll('.ce')]);});
+  document.querySelectorAll('details.qd[data-q]').forEach(function(d){roots.push([d.dataset.q,d.querySelectorAll('.e,.en')]);});
+  roots.forEach(function(r){
+    const q=r[0],L=DW[q]||[];if(!L.length)return;
+    const re=new RegExp("(^|[^A-Za-z])("+L.map(function(x){return x[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/'/g,"['\u2019]")}).join('|')+")(?![A-Za-z])",'gi');
+    r[1].forEach(function(el){
+      const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];let n;while((n=w.nextNode()))nodes.push(n);
+      nodes.forEach(function(nd){
+        if(nd.parentNode.closest('.dw'))return;
+        const s=nd.nodeValue;re.lastIndex=0;let m,last=0,frag=null;
+        while((m=re.exec(s))){
+          const st=m.index+m[1].length,surf=m[2],key=surf.toLowerCase().replace(/\u2019/g,"'");
+          const it=dwItem(q,key);if(!it)continue;
+          if(!frag)frag=document.createDocumentFragment();
+          if(st>last)frag.appendChild(document.createTextNode(s.slice(last,st)));
+          const sp=document.createElement('span');sp.className='dw'+(S.dw[it[2]||it[0]]?' on':'');sp.dataset.k=key;sp.textContent=surf;frag.appendChild(sp);
+          last=st+surf.length;
+        }
+        if(frag){if(last<s.length)frag.appendChild(document.createTextNode(s.slice(last)));nd.parentNode.replaceChild(frag,nd);}
+      });
+    });
+  });
+}
+document.addEventListener('click',function(e){
+  const el=e.target.closest&&e.target.closest('.dw');if(!el)return;
+  e.stopPropagation();e.preventDefault();
+  const p=el.closest('[data-q]');const it=p&&dwItem(p.dataset.q,el.dataset.k);if(!it)return;
+  const head=it[2]||it[0],mean=it[1];S.dw=S.dw||{};const on=!S.dw[head];
+  if(on)S.dw[head]=1;else delete S.dw[head];save();dwMark(head,on);
+  if(on){try{WN.add([{w:head,m:mean,src:'미니모고',how:'별표',ask:true}]);}catch(err){}dwToast(head.replace(/\s+[AB](?=\s|$)/g,'').trim()+'  '+mean.replace(/\bA(?=[에를은는이가와과의도]|\s)|\bB(?=[에를은는이가와과의도]|\s)/g,'').replace(/\s+/g,' ').trim()+'  담음');}
+  else{let pr=null;try{pr=WN.del(head,'미니모고');}catch(err){}
+    if(pr&&pr.then)pr.then(function(r){if(r&&r.removed===false&&r.reason==='late'){S.dw[head]=1;save();dwMark(head,true);dwToast('이미 쌓인 단어라 뺄 수 없어요');}else if(r&&r.removed)dwToast(head+'  뺌');});
+    else dwToast(head+'  뺌');}
+},true);
+
+function render(){
+  if(view==='home')renderHome();
+  else if(view==='dk')renderDk();
+  else if(view==='word')renderWord();
+  else if(view==='note')renderNote();
+  else if(view==='quiz')renderQuiz();
+  else if(view==='result')renderResult();
+  else if(view==='submit')renderSubmit();
+  else if(view==='exp')renderExp();
+  window.scrollTo(0,0);
+  dwWrap();
+}
+
+const CF={"sn": [{"i": "01", "q": "01", "s": "1", "title": "If절 + S+V+O (동사구 병렬, 명사절 2개)", "eng": "If an executive wants to examine a company policy, / he or she first puts aside<sup>1</sup> whatever has been done historically<sup>2</sup>, / and focuses instead on what the policy should be.", "notes": [["1", "put aside", "제쳐 두다"], ["2", "historically", "과거에, 역사적으로"]], "lit": "만약 경영자가 회사 정책을 검토하고 싶다면, / 그 사람은 먼저 과거에 행해져 온 것은 무엇이든 제쳐 두고, / 대신 그 정책이 어떻게 되어야 하는지에 집중한다.", "nat": "만약 경영자가 회사 정책을 검토하고 싶다면, 그는 먼저 과거에 해왔던 것은 제쳐 두고 그 정책이 어떻게 되어야 하는지에 집중한다.", "ana": "puts aside와 focuses가 and로 병렬 연결되며, whatever와 what이 이끄는 명사절이 각각 목적어로 쓰였다.", "pe": "\u0001If an executive wants to examine a company policy\u0002, / he or she \u0001first\u0002 puts aside<sup>1</sup> whatever has been done \u0001historically<sup>2</sup>\u0002, / and focuses \u0001instead\u0002 \u0001on what the policy should be\u0002.", "pk": "\u0001만약 경영자가 회사 정책을 검토하고 싶다면\u0002, / 그 사람은 \u0001먼저\u0002 \u0001과거에\u0002 행해져 온 것은 무엇이든 제쳐 두고, / \u0001대신\u0002 \u0001그 정책이 어떻게 되어야 하는지에\u0002 집중한다.", "core": "그 사람은 행해져 온 것은 무엇이든 제쳐 두고 집중한다.", "tags": ["If절 = 조건 부사절: 주절 전체를 꾸밈. 안의 to examine ~ = wants의 목적어", "he or she puts aside + 목적어 <b>whatever절</b>(명사절). first = 부사: puts 꾸밈. historically = 부사: 절 안 has been done 꾸밈", "and: <b>동사구 병렬</b>(puts aside, focuses). instead = 부사: focuses 꾸밈. on what ~ = 전치사구(부사구): focuses 꾸밈, 거의 필수에 가까운 부사구(focus on)"], "steps": [{"t": "이 문장은 <b>If 조건절 + S+V+O(3형식)</b>이다. 주절에 동사가 둘 병렬이고 명사절이 들어 있어 길어 보인다."}, {"t": "뼈대(주절)부터 찾는다.", "sub": ["S: he or she (= an executive, 경영자)", "V: puts aside (put aside 제쳐 두다) / focuses (focus on ~에 집중하다). 두 동사구가 and로 병렬", "O: whatever has been done historically (과거에 행해져 온 것은 무엇이든)", "뼈대 = <b>he or she puts aside ~ and focuses</b>"]}, {"t": "맨 앞 <b>If an executive wants to examine a company policy</b>는 조건 부사절이다.", "sub": ["S: an executive / V: wants (원하다) / O: to examine a company policy (회사 정책을 검토하는 것)", "examine 검토하다, policy 정책"]}, {"t": "<b>whatever has been done historically</b>는 whatever절(명사절)이다. puts aside의 목적어이다.", "sub": ["whatever = ~하는 것은 무엇이든", "has been done = do 하다의 현재완료 수동태, historically 과거에"]}, {"t": "<b>on what the policy should be</b>는 focuses를 꾸미는 전치사구이다 (focus on ~). 그 안의 what절은 '그 정책이 어떠해야 하는지'이다.", "sub": ["S: the policy / V: should be (~해야 한다) / C: what", "instead(대신)는 focuses를 꾸미는 부사", "판정 기준: focus on ~은 거의 필수에 가까운 부사구로 보되 뼈대에는 넣지 않음"]}], "sum": "경영자, 과거 관행은 제쳐 두고 정책이 어떠해야 하는지에 집중"}, {"i": "02", "q": "01", "s": "2", "title": "명령문 + as절 (동사 3개 병렬) + 목적 to부정사", "eng": "Follow the same approach<sup>1</sup> / as you examine how you should look, speak and act / to best achieve your objectives<sup>2</sup>.", "notes": [["1", "approach", "접근법"], ["2", "objective", "목표"]], "lit": "같은 접근법을 따르라 / 당신이 어떻게 보이고, 말하고, 행동해야 하는지를 검토할 때 / 목표를 가장 잘 달성하기 위해.", "nat": "당신의 목표를 가장 잘 달성하기 위해 당신이 어떻게 보이고 말하고 행동해야 하는지 검토할 때도 같은 접근법을 따르라.", "ana": "look, speak, act 세 동사가 병렬로 이어지고, to best achieve는 목적을 나타내는 to부정사이다.", "pe": "Follow the \u0001same\u0002 approach<sup>1</sup> / \u0001as you examine how you should look, speak and act\u0002 / \u0001to best achieve your objectives<sup>2</sup>\u0002.", "pk": "같은 접근법을 따르라 / \u0001당신이 어떻게 보이고, 말하고, 행동해야 하는지를 검토할 때\u0002 / \u0001목표를 가장 잘 달성하기 위해\u0002.", "core": "같은 접근법을 따르라.", "tags": ["Follow the approach: 명령문 3형식 SVO. same = 형용사: approach 꾸밈", "as절 = 부사절(때): Follow를 꾸밈. 안의 how ~ act = examine의 목적어(<b>동사 3개 병렬</b>: look, speak, act)", "to achieve ~ = to부정사(부사적: 목적): examine을 꾸밈. best = 부사: achieve 꾸밈"], "steps": [{"t": "이 문장은 <b>명령문 V+O(3형식)</b>이다. 주어 You는 생략되어 동사 Follow로 시작한다."}, {"t": "뼈대부터 찾는다.", "sub": ["V: Follow (따르다. 명령문)", "O: the same approach (같은 접근법. approach 접근법)", "뼈대 = <b>Follow the same approach</b>"]}, {"t": "<b>as you examine ~ act</b>는 as 부사절이다. '~할 때'로 읽는다 (직독 해석 기준).", "sub": ["S: you / V: examine (검토하다) / O: how you should look, speak and act", "how절(명사절) 안: S you / V: look (보이다), speak (말하다), act (행동하다) 세 개 병렬 / should ~해야 한다"]}, {"t": "<b>to best achieve your objectives</b>는 목적을 나타내는 to부정사이다 ('목표를 가장 잘 달성하기 위해'). best는 achieve를 꾸미는 부사이다.", "sub": ["achieve 달성하다, objective 목표"]}, {"t": "함정: 이 to부정사는 앞의 examine 덩어리에 붙여 읽는다 (자연스러운 해석 기준). 동사 look, speak, act 세 개는 모두 should 뒤에 걸린다."}], "sum": "목표를 잘 이루려 어떻게 보이고 말하고 행동할지 따질 때도 같은 접근법 적용"}, {"i": "03", "q": "02", "s": "1", "title": "While 대조절 + S+V (1형식)", "eng": "While the total number of visitors to Changgyeonggung Palace decreased<sup>1</sup> from 2018 to 2019, / the total number of visitors to Deoksugung Palace increased<sup>2</sup> during the same period.", "notes": [["1", "decrease", "감소했다"], ["2", "increase", "증가했다"]], "lit": "창경궁 방문객 총수는 2018년에서 2019년으로 감소한 반면, / 덕수궁 방문객 총수는 같은 기간 동안 증가했다.", "nat": "창경궁 방문객 총수는 2018년에서 2019년 사이 감소한 반면, 덕수궁 방문객 총수는 같은 기간 증가했다.", "ana": "While이 이끄는 대조의 부사절과 주절이 반대되는 내용(감소↔증가)으로 대비를 이룬다.", "pe": "\u0001While the total number of visitors to Changgyeonggung Palace decreased<sup>1</sup> from 2018 to 2019\u0002, / the total number \u0001of visitors to Deoksugung Palace\u0002 increased<sup>2</sup> \u0001during the same period\u0002.", "pk": "\u0001창경궁 방문객 총수는 2018년에서 2019년으로 감소한 반면\u0002, / 덕수궁 방문객 총수는 \u0001같은 기간 동안\u0002 증가했다.", "core": "총수는 증가했다.", "tags": ["While절 = <b>대조</b> 부사절('~한 반면'): 주절을 꾸밈. 안은 SV (number decreased)", "the number increased: 1형식 SV. total = 형용사: number 꾸밈. of visitors to ~ = 전치사구(형용사구): number 꾸밈. during the period = 전치사구(부사구): increased 꾸밈"], "steps": [{"t": "이 문장은 <b>While 대조 부사절 + S+V(1형식)</b>이다. 앞뒤가 같은 모양이라 길어 보인다."}, {"t": "뼈대(주절)부터 찾는다.", "sub": ["S: the total number (총수. total 전체의, number 수)", "V: increased (increase 증가하다의 과거형)", "뼈대 = <b>the total number increased</b>"]}, {"t": "주어 뒤 <b>of visitors to Deoksugung Palace</b>는 number를 꾸민다 (덕수궁 방문객의. visitor 방문객, palace 궁). <b>during the same period</b>는 '같은 기간 동안'이라는 전치사구로 increased를 꾸민다."}, {"t": "맨 앞 <b>While ~ 2019</b>는 대조를 나타내는 부사절이다 ('~한 반면').", "sub": ["S: the total number of visitors to Changgyeonggung Palace (창경궁 방문객 총수)", "V: decreased (decrease 감소하다의 과거형) / from 2018 to 2019 (2018년에서 2019년으로)"]}, {"t": "함정: 여기서 While은 '~하는 동안'이 아니라 '~한 반면'이다. 앞(감소)과 뒤(증가)가 대조된다."}], "sum": "창경궁 방문객은 감소한 반면, 덕수궁 방문객은 같은 기간 증가"}, {"i": "04", "q": "03", "s": "1", "title": "S+V+C + 관계절 + 콜론 부연", "eng": "But they are leaders of companies / that appear to have only one purpose<sup>1</sup>: / the single-minded<sup>2</sup> pursuit<sup>3</sup> of short-term profit and \"shareholder value.\"", "notes": [["1", "purpose", "목적"], ["2", "single-minded", "한결같은"], ["3", "pursuit", "추구"]], "lit": "그러나 그들은 회사의 지도자들이다 / 오직 하나의 목적만 있는 것처럼 보이는 / 단기 이익과 '주주 가치'의 한결같은 추구라는.", "nat": "그러나 그들은 단기 이익과 '주주 가치'를 한결같이 추구하는 것이 유일한 목적인 것처럼 보이는 회사의 지도자들이다.", "ana": "that appear to have~는 companies를 수식하는 관계대명사절이고, 콜론(:) 뒤에서 one purpose의 내용을 구체적으로 설명한다.", "pe": "But they are leaders \u0001of companies\u0002 / \u0001that appear to have only one purpose<sup>1</sup>\u0002: / \u0001the single-minded<sup>2</sup> pursuit<sup>3</sup> of short-term profit and \"shareholder value\u0002.\"", "pk": "그러나 그들은 \u0001회사의\u0002 지도자들이다 / 오직 하나의 목적만 있는 것처럼 보이는 / \u0001단기 이익과 '주주 가치'의 한결같은 추구라는\u0002.", "core": "그러나 그들은 지도자들이다.", "tags": ["But + they are leaders: 2형식 SVC. of companies = 전치사구(형용사구): leaders 꾸밈", "that appear ~ = 주격 관계절(형용사절): companies 꾸밈. appear to have = ~인 것처럼 보임", "콜론 이하 = 동격 명사구: one purpose를 구체적으로 설명"], "steps": [{"t": "이 문장은 <b>S+V+C(2형식)</b>이다. 보어 뒤에 관계절과 콜론(:) 설명이 붙어 길어 보인다."}, {"t": "뼈대부터 찾는다.", "sub": ["S: they (그들)", "V: are (be ~이다)", "C: leaders (지도자들)", "뼈대 = <b>they are leaders</b> (But 그러나, 접속사)"]}, {"t": "<b>of companies</b>는 leaders를 꾸미는 전치사구이다 (회사의 지도자들)."}, {"t": "<b>that appear to have only one purpose</b>는 관계절(형용사절)이다. companies를 꾸민다.", "sub": ["appear to ~ = ~인 것처럼 보이다 (appear + to부정사는 2형식이고 to have only one purpose가 보어), have 가지다, purpose 목적"]}, {"t": "콜론(:) 뒤 <b>the single-minded pursuit of short-term profit and 'shareholder value'</b>는 one purpose를 구체적으로 풀어 주는 동격 명사구이다.", "sub": ["single-minded 한결같은, pursuit 추구, short-term 단기의, profit 이익, shareholder 주주"]}], "sum": "그들은 단기 이익과 주주 가치만 좇는 것처럼 보이는 회사의 지도자들"}, {"i": "05", "q": "04", "s": "1", "title": "동격 삽입 + S+V+O (that절) + while 분사구문", "eng": "Vilhjalmur Stefansson, an arctic explorer<sup>1</sup>, / found / that the Inuit were careful to save fatty meat<sup>2</sup> and organs for human consumption<sup>3</sup> / while giving muscle meat to the dogs.", "notes": [["1", "arctic explorer", "북극 탐험가"], ["2", "fatty meat", "기름진 고기"], ["3", "consumption", "섭취, 소비"]], "lit": "북극 탐험가인 비얄무르 스테판손은, / 알아냈다 / 이누이트족이 기름진 고기와 내장을 인간 섭취를 위해 남겨두는 데 신경 썼다는 것을 / 개들에게 근육 살코기를 주는 동안.", "nat": "북극 탐험가인 비얄무르 스테판손은 이누이트족이 개들에게 근육 살코기를 주는 반면 기름진 고기와 내장은 사람이 먹도록 신경 써서 남겨두었다는 것을 알아냈다.", "ana": "Vilhjalmur Stefansson과 an arctic explorer는 동격이며, found의 목적어로 that절이 오고, while giving은 접속사를 남긴 분사구문이다.", "pe": "Vilhjalmur Stefansson, \u0001an arctic explorer<sup>1</sup>\u0002, / found / that the Inuit were careful \u0001to save fatty meat<sup>2</sup> and organs for human consumption<sup>3</sup>\u0002 / \u0001while giving muscle meat to the dogs\u0002.", "pk": "\u0001북극 탐험가인\u0002 비얄무르 스테판손은, / 알아냈다 / 이누이트족이 \u0001기름진 고기와 내장을 인간 섭취를 위해 남겨두는 데\u0002 신경 썼다는 것을 / \u0001개들에게 근육 살코기를 주는 동안\u0002.", "core": "스테판손은 이누이트족이 신경 썼다는 것을 알아냈다.", "tags": ["Vilhjalmur Stefansson = 주어. an arctic explorer = 동격 명사구: 주어를 설명 (콤마 사이 삽입)", "found: 동사. 뒤에 <b>목적어 that절</b>이 이어짐", "that절: the Inuit were careful (2형식 SVC). to save ~ = to부정사(부사적): careful 꾸밈", "while giving ~ = 분사구문(접속사 while 남김, 부사적): save를 꾸밈 ('~하는 동안')"], "steps": [{"t": "이 문장은 <b>S+V+O(3형식)</b>이다. 주어 뒤에 동격이 끼어들고, 목적어가 that절이라 길어 보인다."}, {"t": "뼈대부터 찾는다.", "sub": ["S: Vilhjalmur Stefansson (사람 이름)", "V: found (find 알아내다의 과거형)", "O: that the Inuit were careful ~ (이누이트족이 ~에 신경 썼다는 것)", "뼈대 = <b>Vilhjalmur Stefansson found that ~</b>"]}, {"t": "콤마 사이 <b>an arctic explorer</b>는 주어를 설명하는 동격 명사구이다 ('북극 탐험가인'. arctic 북극의, explorer 탐험가)."}, {"t": "found의 목적어 <b>that절</b> 안의 구조를 본다.", "sub": ["S: the Inuit (이누이트족) / V: were / C: careful (신경 쓰는)", "to save fatty meat and organs for human consumption = careful을 꾸미는 to부정사 (기름진 고기와 내장을 인간 섭취용으로 남겨 두는 데)", "save 남겨 두다, fatty 기름진, organ 내장, consumption 섭취"]}, {"t": "<b>while giving muscle meat to the dogs</b>는 접속사 while을 남긴 분사구문이다 ('개들에게 근육 살코기를 주는 동안').", "sub": ["muscle meat 근육 살코기", "함정: found는 '찾았다'가 아니라 that절을 목적어로 하는 '알아냈다'이다."]}], "sum": "탐험가 스테판손, 이누이트가 개에겐 살코기를 주고 기름진 부위는 사람 몫으로 남김을 발견"}, {"i": "06", "q": "05", "s": "1", "title": "현재분사구 수식 S+V + because절", "eng": "People living in high altitudes<sup>1</sup> are able to breathe normally / because their bodies have become used to the shortage<sup>2</sup> of oxygen.", "notes": [["1", "altitude", "고도"], ["2", "shortage", "부족"]], "lit": "고지대에 사는 사람들은 정상적으로 호흡할 수 있다 / 그들의 몸이 산소 부족에 익숙해졌기 때문에.", "nat": "고지대에 사는 사람들은 몸이 산소 부족에 익숙해졌기 때문에 정상적으로 호흡할 수 있다.", "ana": "living in high altitudes는 People을 수식하는 현재분사구이고, have become used to는 '~에 익숙해지다'의 현재완료 표현이다.", "pe": "People \u0001living in high altitudes<sup>1</sup>\u0002 are able to breathe \u0001normally\u0002 / \u0001because their bodies have become used to the shortage<sup>2</sup> of oxygen\u0002.", "pk": "\u0001고지대에 사는\u0002 사람들은 \u0001정상적으로\u0002 호흡할 수 있다 / \u0001그들의 몸이 산소 부족에 익숙해졌기 때문에\u0002.", "core": "사람들은 호흡할 수 있다.", "tags": ["People are able to breathe: <b>be able to</b>. living ~ = 현재분사구(형용사적): People 꾸밈. normally = 부사: breathe 꾸밈", "because절 = 이유 부사절: are able to breathe 꾸밈. <b>become used to</b> + 명사 = ~에 익숙해지다"], "steps": [{"t": "이 문장은 <b>S+V(1형식) + because 이유절</b>이다. 주어 뒤에 현재분사구가 붙어 있다."}, {"t": "뼈대(주절)부터 찾는다.", "sub": ["S: People (사람들)", "V: are able to breathe (~할 수 있다. be able to + 동사원형, 한 덩어리의 동사)", "뼈대 = <b>People are able to breathe</b> (normally 정상적으로)"]}, {"t": "<b>living in high altitudes</b>는 현재분사구(형용사적)이다. People을 꾸민다 ('고지대에 사는'. altitude 고도)."}, {"t": "<b>because their bodies have become used to the shortage of oxygen</b>는 이유 부사절이다.", "sub": ["S: their bodies (그들의 몸. their = People) / V: have become (become 되다의 현재완료) / C: used (익숙한)", "become used to + 명사 = ~에 익숙해지다 (2형식)", "the shortage of oxygen = 산소 부족 (shortage 부족, oxygen 산소)"]}, {"t": "함정: used to는 '~하곤 했다'가 아니라 become used to ~ (~에 익숙해지다)이다. to 뒤에는 명사가 온다."}], "sum": "고지대 사람들, 몸이 산소 부족에 익숙해져 정상적으로 호흡 가능"}, {"i": "07", "q": "06", "s": "1", "title": "yet으로 이은 두 문장 (2형식 + 3형식)", "eng": "Some of the stars are already long dead / yet we still see them / because of their traveling light<sup>1</sup>.", "notes": [["1", "traveling light", "이동하는 빛"]], "lit": "몇몇 별들은 이미 오래전에 죽었다 / 그러나 우리는 여전히 그것들을 본다 / 그것들의 이동하는 빛 때문에.", "nat": "몇몇 별들은 이미 오래전에 죽었지만, 우리는 그것들이 보낸 빛이 이동해 오고 있기 때문에 여전히 그것들을 본다.", "ana": "yet은 역접의 등위접속사이고, because of는 이유를 나타내는 전치사구이다.", "pe": "Some of the stars are \u0001already long\u0002 dead / yet we \u0001still\u0002 see them / \u0001because of their traveling light<sup>1</sup>\u0002.", "pk": "몇몇 별들은 \u0001이미 오래전에\u0002 죽었다 / 그러나 우리는 \u0001여전히\u0002 그것들을 본다 / \u0001그것들의 이동하는 빛 때문에\u0002.", "core": "몇몇 별들은 죽었고, 우리는 그것들을 본다.", "tags": ["Some of the stars are dead: 2형식 SVC. already long = 부사: dead 꾸밈", "yet: 역접 연결(등위접속사). we see them: 3형식 SVO. still = 부사: see 꾸밈", "because of ~ = 전치사구(부사구, 이유): see를 꾸밈. 전치사라서 뒤에 절이 아닌 명사구"], "steps": [{"t": "이 문장은 <b>yet(그러나)으로 이은 두 개의 문장</b>이다. 앞은 S+V+C(2형식), 뒤는 S+V+O(3형식)이다."}, {"t": "앞 문장의 뼈대부터 찾는다.", "sub": ["S: Some of the stars (별들 중 몇몇)", "V: are (be ~이다)", "C: dead (죽은)", "뼈대 = <b>Some of the stars are dead</b> (already long 이미 오래전에, dead를 꾸미는 부사)"]}, {"t": "yet 뒤 문장의 뼈대를 찾는다.", "sub": ["S: we (우리)", "V: see (보다)", "O: them (= the stars, 별들)", "뼈대 = <b>we see them</b> (still 여전히)"]}, {"t": "<b>because of their traveling light</b>는 이유를 나타내는 전치사구이다. see를 꾸민다 ('그것들의 이동하는 빛 때문에').", "sub": ["their = the stars", "traveling 이동하는, light 빛"]}, {"t": "함정: because of 뒤에는 절이 아니라 명사구가 온다. because(접속사) 뒤에는 절이 온다."}], "sum": "일부 별은 이미 죽었어도 이동하는 빛 덕에 우리는 여전히 봄"}, {"i": "08", "q": "06", "s": "2", "title": "가정법 과거 If절 + S+V+O+C (5형식)", "eng": "If we had a really awesome telescope<sup>1</sup> pointed at<sup>2</sup> the earth, / we would see the dinosaurs walking around.", "notes": [["1", "telescope", "망원경"], ["2", "point at", "~을 향하다"]], "lit": "만약 우리가 지구를 향한 정말 굉장한 망원경을 가지고 있다면, / 우리는 공룡들이 돌아다니는 것을 볼 것이다.", "nat": "만약 지구를 향한 정말 굉장한 망원경이 있다면, 우리는 공룡들이 돌아다니는 모습을 볼 수 있을 것이다.", "ana": "If + 과거동사(had), 주절에 would + 동사원형이 쓰인 가정법 과거이며, pointed at the earth는 telescope를 수식하는 과거분사구이다.", "pe": "\u0001If we had a really awesome telescope<sup>1</sup> pointed at<sup>2</sup> the earth\u0002, / we would see the dinosaurs walking around.", "pk": "\u0001만약 우리가 지구를 향한 정말 굉장한 망원경을 가지고 있다면\u0002, / 우리는 공룡들이 돌아다니는 것을 볼 것이다.", "core": "우리는 공룡들이 돌아다니는 것을 볼 것이다.", "tags": ["If절 = 조건 부사절(<b>가정법 과거</b>): 주절을 꾸밈. 안의 pointed at ~ = 과거분사구(형용사적): telescope 꾸밈", "we would see the dinosaurs walking around: 5형식 SVOC (지각동사 see + 목적어 + 현재분사 보어)"], "steps": [{"t": "이 문장은 <b>가정법 과거 If절 + S+V+O+C(5형식)</b>이다. 주절은 지각동사 see를 쓴 5형식이다."}, {"t": "뼈대(주절)부터 찾는다.", "sub": ["S: we (우리)", "V: would see (보다. would + 동사원형 = 가정법 과거의 주절)", "O: the dinosaurs (공룡들)", "C: walking around (돌아다니는 것. 현재분사 보어. walk around 돌아다니다)", "뼈대 = <b>we would see the dinosaurs walking around</b>"]}, {"t": "맨 앞 <b>If we had a really awesome telescope</b>는 가정법 과거 조건절이다 ('만약 ~을 가지고 있다면').", "sub": ["S: we / V: had (have의 과거형, 현재 사실의 반대 가정) / O: a really awesome telescope (정말 굉장한 망원경. awesome 굉장한, telescope 망원경)"]}, {"t": "<b>pointed at the earth</b>는 과거분사구(형용사적)이다. telescope를 꾸민다 ('지구를 향한'. point at ~을 향하다).", "sub": ["함정: pointed는 동사처럼 보이지만 had가 이미 동사이므로, pointed는 telescope를 꾸미는 분사이다."]}], "sum": "지구를 향한 굉장한 망원경이 있다면 공룡이 돌아다니는 모습이 보일 것"}], "qs": [{"q": "01", "type": "주장", "src": "2015년 11월 20번", "ans": "④", "tr": [["1", "경영대학원에서는 그것이 효과가 있든 없든 익숙한 것을 고수하려는 우리의 타고난 성향을 극복하도록 고안된 경영 의사결정 접근법을 가르친다."], ["2", "만약 경영자가 회사 정책을 검토하고 싶다면, 그는 먼저 과거에 해왔던 것은 무엇이든 제쳐 두고, 대신 그 정책이 어떻게 되어야 하는지에 집중한다."], ["3", "당신의 목표를 가장 잘 달성하기 위해 당신이 어떻게 보이고 말하고 행동해야 하는지 검토할 때도 같은 접근법을 따르라."], ["4", "당신이 늘 해왔던 방식에 어떤 고유한 가치가 있다고 가정하지 마라."], ["5", "당신이 늘 그래왔던 모습이 아니라, 될 수 있는 최고의 모습이 되는 데 계속 집중하라."]], "evh": "5번 문장", "ev": [{"en": true, "h": "Don't assume that there is some inherent value to the way you have always done things. Keep focused on becoming the best you can be, not how you have always been."}, {"en": false, "h": "과거 방식에 집착하지 말고 목표 달성에 가장 알맞은 새로운 모습으로 바뀌어야 한다는 내용이 반복되므로 이것이 ④의 근거이다."}], "opts": [{"n": "①", "t": "우선순위를 결정한 뒤 일을 시작하라.", "a": false, "x": true, "trap": false, "e": "우선순위 결정에 대한 언급은 본문에 없다."}, {"n": "②", "t": "신중하게 판단하고 신속하게 결정하라.", "a": false, "x": true, "trap": false, "e": "신중함이나 신속한 결정에 대한 언급은 본문에 없다."}, {"n": "③", "t": "전문성 개발을 위해 끊임없이 공부하라.", "a": false, "x": true, "trap": false, "e": "학습이나 공부에 대한 언급은 본문에 없다."}, {"n": "④", "t": "목표 달성을 위해 기존의 방식을 버려라.", "a": true, "x": false, "trap": false, "e": "과거 방식을 제쳐 두고 목표에 맞는 새로운 모습을 추구해야 한다는 내용과 정확히 일치한다."}, {"n": "⑤", "t": "실패를 성장과 개선을 위한 기회로 이용하라.", "a": false, "x": true, "trap": true, "e": "실패에 대한 언급은 본문에 없다 — 가장 많이 걸리는 오답(자기계발 상식과 혼동하기 쉬움)."}], "w": [["cling to", "고수하다"], ["historically", "과거에"], ["assume", "가정하다"], ["inherent", "고유한"]]}, {"q": "02", "type": "표 불일치", "src": "2021년 9월 25번", "ans": "⑤", "tr": [["1", "위 표는 2018년과 2019년의 한국 궁궐에 대한 한국인과 외국인 방문객 수를 보여준다."], ["2", "2018년부터 2019년까지 2년간, 덕수궁 총 방문객 수는 창경궁의 그것보다 더 많았다."], ["3", "창경궁 총 방문객 수는 2018년에서 2019년으로 감소한 반면, 덕수궁 총 방문객 수는 같은 기간 증가했다."], ["4", "2018년과 2019년 모두, 두 궁궐은 외국인 방문객보다 한국인 방문객이 더 많았다."], ["5", "2018년, 덕수궁 한국인 방문객 수는 창경궁 한국인 방문객 수의 절반보다 적었다."], ["6", "2019년, 창경궁 한국인 방문객 수는 외국인 방문객 수의 10배보다 많았다."]], "evh": "6번 문장", "ev": [{"en": true, "h": "In 2019, the number of Korean visitors to Changgyeonggung Palace was more than 10 times the number of foreign visitors."}, {"en": false, "h": "2019년 창경궁 외국인 방문객은 9만 4천 명으로 그 10배는 94만 명인데, 한국인 방문객은 87만 4천 명에 그쳐 10배에 못 미치므로 표와 일치하지 않는다."}], "opts": [{"n": "①", "t": "For the two-year period of 2018 to 2019, the overall total number of visitors to Deoksugung Palace was larger than that to Changgyeonggung Palace.", "a": false, "x": false, "trap": false, "e": "덕수궁 총합 3,627천 명이 창경궁 총합 3,029천 명보다 크므로 표와 일치한다."}, {"n": "②", "t": "While the total number of visitors to Changgyeonggung Palace decreased from 2018 to 2019, the total number of visitors to Deoksugung Palace increased during the same period.", "a": false, "x": false, "trap": false, "e": "창경궁은 2,061→968로 감소, 덕수궁은 844→2,783으로 증가했으므로 일치한다."}, {"n": "③", "t": "During both 2018 and 2019, the two palaces had more Korean visitors than foreign visitors.", "a": false, "x": false, "trap": false, "e": "두 해 모두 두 궁궐 모두 한국인 방문객이 외국인 방문객보다 많으므로 일치한다."}, {"n": "④", "t": "In 2018, the number of Korean visitors to Deoksugung Palace was less than half the number of Korean visitors to Changgyeonggung Palace.", "a": false, "x": false, "trap": false, "e": "덕수궁 767천 명은 창경궁 1,716천 명의 절반(858천 명)보다 적으므로 일치한다."}, {"n": "⑤", "t": "In 2019, the number of Korean visitors to Changgyeonggung Palace was more than 10 times the number of foreign visitors.", "a": true, "x": true, "trap": false, "e": "874천 명은 94천 명의 10배인 940천 명에 못 미치므로 표와 일치하지 않는다 — 정답."}], "w": [["overall total", "전체 총합"], ["decrease", "감소하다"], ["less than half", "절반보다 적은"], ["times", "배"]]}, {"q": "03", "type": "요지", "src": "2020년 3월 22번", "ans": "③", "tr": [["1", "내가 미디어 업계에서 아는 지도자들 중 다수는 지적이고, 유능하고, 정직하다."], ["2", "그러나 그들은 단 하나의 목적, 즉 단기 이익과 '주주 가치'를 한결같이 추구하는 것만 있는 것처럼 보이는 회사의 지도자들이다."], ["3", "하지만 나는 미디어 산업이 우리 사회와 세계 문화에서의 그 본질과 역할로 인해 다른 산업과는 다르게 행동해야 한다고 믿는다 — 특히 그들이 우리의 공중파와 디지털 스펙트럼을 자유롭게 사용하고, 우리 아이들의 마음과 정신에 거의 무제한으로 접근할 수 있기 때문이다."], ["4", "이것들은 값을 매길 수 없는 자산이며, 그것을 사용할 권리는 반드시 공공의 이익을 증진할 진지하고 오래 지속되는 책임을 수반해야 한다."]], "evh": "4번 문장", "ev": [{"en": true, "h": "These are priceless assets, and the right to use them should necessarily carry serious and long-lasting responsibilities to promote the public good."}, {"en": false, "h": "공중파 등 귀중한 자산을 사용할 권리에는 공공의 이익을 증진할 책임이 따라야 한다는 문장이 요지의 핵심 근거이다."}], "opts": [{"n": "①", "t": "방송 통신과 관련된 법 개정이 시급하다.", "a": false, "x": true, "trap": false, "e": "법 개정에 대한 언급은 본문에 없다."}, {"n": "②", "t": "공익 방송 시청률이 점점 하락하고 있다.", "a": false, "x": true, "trap": false, "e": "시청률에 대한 언급은 본문에 없다."}, {"n": "③", "t": "미디어 산업은 공익을 증진할 책임이 있다.", "a": true, "x": false, "trap": false, "e": "귀중한 자산을 사용할 권리에는 공공의 이익을 증진할 책임이 따른다는 내용과 정확히 일치한다."}, {"n": "④", "t": "미디어 산업은 시설의 현대화를 꾀하고 있다.", "a": false, "x": true, "trap": false, "e": "시설 현대화에 대한 언급은 본문에 없다."}, {"n": "⑤", "t": "미디어에 대한 비판적 시각을 기를 필요가 있다.", "a": false, "x": true, "trap": true, "e": "비판적 시각 함양에 대한 언급은 본문에 없다 — 가장 많이 걸리는 오답(미디어 리터러시 상식과 혼동하기 쉬움)."}], "w": [["single-minded", "한결같은"], ["shareholder value", "주주 가치"], ["priceless asset", "값진 자산"], ["public good", "공공의 이익"]]}, {"q": "04", "type": "어법", "src": "2015년 3월 28번", "ans": "⑤", "tr": [["1", "몇몇 연구자들은 초기 인류가 오늘날 우리가 그러하듯 주로 동물의 근육 살코기를 먹었을 것으로 추정했다."], ["2", "'고기'라는 말로, 그들은 동물의 근육을 의미했다."], ["3", "하지만 근육에 초점을 맞추는 것은 비교적 최근의 현상으로 보인다."], ["4", "이 주제에 관한 모든 역사적 증거에서, 초기 인류 집단은 동물의 근육육보다 지방과 내장육을 선호했다는 것을 시사한다."], ["5", "북극 탐험가인 비얄무르 스테판손은, 이누이트족이 개들에게 근육 살코기를 주는 동안 인간 섭취를 위해 기름진 고기와 내장을 남겨두는 데 신경 썼다는 것을 알아냈다."], ["6", "이런 식으로, 인간은 다른 큰 육식 포유동물들이 먹는 것처럼 먹었다."], ["7", "예를 들어, 사자와 호랑이는 그들이 죽인 동물의 피, 심장, 간, 그리고 뇌를 먼저 먹고, 흔히 근육 살코기는 독수리를 위해 남기면서(→남긴다 아님, 분사구문)."], ["8", "이런 내장은 지방이 훨씬 더 많은 경향이 있다."]], "evh": "7번 문장", "ev": [{"en": true, "h": "Lions and tigers, for instance, first eat the blood, hearts, livers, and brains of the animals they kill, often leave the muscle meat for eagles."}, {"en": false, "h": "often 뒤 leave의 의미상 주어는 주절의 주어인 Lions and tigers이고 문장에 다른 접속사가 없으므로, leave는 분사구문 leaving으로 고쳐야 한다."}], "opts": [{"n": "①", "t": "do", "a": false, "x": true, "trap": false, "e": "앞의 일반동사 ate를 대신하는 대동사이며, today라는 현재 습관을 나타내는 부사와 어울리므로 적절하다."}, {"n": "②", "t": "relatively", "a": false, "x": true, "trap": false, "e": "형용사 recent를 수식하는 부사이므로 어법상 적절하다."}, {"n": "③", "t": "preferred", "a": false, "x": true, "trap": false, "e": "역사적 사실을 나타내는 명사절이므로 과거시제로 쓰는 것이 적절하다."}, {"n": "④", "t": "while giving", "a": false, "x": true, "trap": false, "e": "접속사 while의 의미를 강조하기 위해 접속사를 남긴 분사구문으로, 의미상 주어(the Inuit)와 일치하므로 적절하다."}, {"n": "⑤", "t": "leave", "a": true, "x": false, "trap": false, "e": "문장에 접속사가 없고 주절의 주어 Lions and tigers와 능동 관계이므로 leave는 현재분사 leaving으로 고쳐야 한다."}], "w": [["relatively", "비교적"], ["prefer A over B", "B보다 A를 선호하다"], ["mammal", "포유동물"], ["consumption", "섭취"]]}, {"q": "05", "type": "어휘", "src": "2013년 3월 A형 32번", "ans": "④", "tr": [["1", "더 높이 더 높이 오를수록, 대기 속 산소의 양은 감소한다."], ["2", "저지대 사람들이 고지대 지역을 방문할 때, 그들은 고산병을 겪을 수 있는데, 산소의 부족은 그들을 피곤하고 어지럽고 아프게 느끼게 만든다."], ["3", "고지대에 사는 사람들은 그들의 몸이 산소 부족에 익숙해졌기 때문에 정상적으로 호흡할 수 있다."], ["4", "이것은 또한 그 지역 출신 선수들이 저지대에서 뛰어난 성적을 거둘 수 있다는 것을 의미한다."], ["5", "산악인들이 높은 봉우리를 오르려고 시도할 때, 그들은 한 지점까지 오른 다음 며칠 쉬는 것으로써 고산병을 얻는다(→피한다)."], ["6", "이것은 그들의 몸이 훨씬 더 높이 오르기 전에 산소 부족에 적응할 시간을 준다."]], "evh": "5번 문장", "ev": [{"en": true, "h": "When mountaineers attempt to climb high peaks, they get altitude sickness by climbing to one level and then resting for a few days."}, {"en": false, "h": "한 지점까지 오른 뒤 며칠을 쉬는 것은 몸이 산소 부족에 적응할 시간을 벌기 위한 고산병 예방 전략이므로, get은 문맥상 avoid로 고쳐야 한다."}], "opts": [{"n": "①", "t": "lack", "a": false, "x": true, "trap": false, "e": "산소의 부족이라는 표현이 앞 문맥과 자연스럽게 연결된다."}, {"n": "②", "t": "normally", "a": false, "x": true, "trap": false, "e": "몸이 산소 부족에 적응되어 있으므로 정상적으로 호흡한다는 문맥과 일치한다."}, {"n": "③", "t": "outstanding", "a": false, "x": true, "trap": false, "e": "고지대에 적응된 몸으로 저지대에서는 뛰어난 성적을 거둔다는 문맥과 일치한다."}, {"n": "④", "t": "get", "a": true, "x": false, "trap": false, "e": "고산병을 '피하기' 위한 전략을 설명하는 문맥이므로 get은 avoid로 고쳐야 한다 — 정답."}, {"n": "⑤", "t": "adapt", "a": false, "x": true, "trap": false, "e": "산소 부족에 적응할 시간을 준다는 문맥과 일치한다."}], "w": [["altitude sickness", "고산병"], ["shortage", "부족"], ["outstanding performance", "뛰어난 성적"], ["adapt to", "적응하다"]]}, {"q": "06", "type": "빈칸추론", "src": "2018년 9월 33번", "ans": "③", "tr": [["1", "과학은 세상이 우리가 관찰하는 것과 별개로 어떤지가 아니라, 다만 세상이 우리에게 어떻게 보이는지만을 말해줄 수 있으며, 그렇기 때문에 '지금 이 순간'은 항상 과학을 교묘히 벗어날 것이다."], ["2", "당신이 우주를 들여다볼 때, 당신은 아주 오래된 과거를 들여다보고 있는 것이다."], ["3", "몇몇 별들은 이미 오래전에 죽었지만, 우리는 그것들이 보낸 빛이 이동해 오고 있기 때문에 여전히 그것들을 본다."], ["4", "우리가 대략 6,000만 광년 떨어진 곳에 위치한 그러한 별들 중 하나에 있다고 해보자."], ["5", "만약 우리가 지구를 향한 정말 굉장한 망원경을 가지고 있다면, 우리는 공룡들이 돌아다니는 것을 볼 수 있을 것이다."], ["6", "우주의 끝은 아마도 너무 오래되어서 만약 우리가 그러한 망원경을 가지고 있다면, 우리는 그 우주의 시작을 볼 수 있을지도 모른다."], ["7", "멀리 떨어진 것들 외에도, 심지어 우리 주변에 아주 가까이 있는 물체들조차도 모두 과거의 잔상인데, 이는 빛의 반사가 우리 눈에 도달하기까지 여전히 시차가 존재하기 때문이다."], ["8", "우리 몸이 느끼는 모든 감각은 그 정보가 뇌에 전달되기까지 기다려야만 한다."]], "evh": "7번 문장", "ev": [{"en": true, "h": "Besides faraway things, even the immediate objects around us are ___ because there is still a time lag for the reflection of light to reach our eyes."}, {"en": false, "h": "가까이 있는 물체조차 빛이 눈에 도달하기까지 시차가 존재하므로, 지금 보는 것은 이미 지나간 과거의 모습 즉 '잔상'이라는 의미가 빈칸에 들어가야 한다."}], "opts": [{"n": "①", "t": "results of the big bang", "a": false, "x": true, "trap": false, "e": "빅뱅의 결과라는 언급은 본문에 없다."}, {"n": "②", "t": "derived from exploration", "a": false, "x": true, "trap": false, "e": "탐험에서 유래했다는 내용은 본문에 없다."}, {"n": "③", "t": "all afterimages of the past", "a": true, "x": false, "trap": false, "e": "빛의 시차 때문에 지금 보는 모든 것이 과거의 잔상이라는 문맥과 정확히 일치한다."}, {"n": "④", "t": "mixes of light, colors, and shading", "a": false, "x": true, "trap": false, "e": "빛·색·음영의 혼합물이라는 내용은 본문에 없다."}, {"n": "⑤", "t": "signs directly encoded in our genes", "a": false, "x": true, "trap": true, "e": "유전자에 대한 언급은 본문에 없다 — 가장 많이 걸리는 오답(추상적 과학 표현이라 혼동하기 쉬움)."}], "w": [["elude", "교묘히 벗어나다"], ["light-year", "광년"], ["time lag", "시차"], ["reflection", "반사"]]}]};
+const BANDS={1:['유·반의어 답 맞춰보기','단어 '+WS.words.length+'개 · 책에 쓴 답과 확인'],2:['직독직해 해석 맞춰보기','워크북 '+CF.sn.length+'문장 · 내 해석과 맞춰보기'],3:['모의고사 답안지 입력','문항별 정답 입력'],4:['정답 · 해설','번호별 정답 근거와 해설']};
+function band(k){return '<div class="wrap"><div class="band"><span class="bn">'+k+'</span><div><b>'+BANDS[k][0]+'</b><small>'+BANDS[k][1]+'</small></div></div></div>';}
+function renderHome(){
+  const nm=noteList().length,sub=S.sub;
+  const cards=[
+    ['word',1,BANDS[1][0],BANDS[1][1],S.locked[WS.id]?['ok','확인 끝']:(nm?['warn','표시 '+nm]:null),false],
+    ['dk',2,BANDS[2][0],BANDS[2][1],null,false],
+    ['submit',3,BANDS[3][0],BANDS[3][1],sub?['ok','제출 '+sub.s+' / '+N]:['','미제출'],false],
+    ['exp',4,BANDS[4][0],BANDS[4][1],sub?['ok','열림']:['','제출하면 열림'],!sub]
+  ];
+  let h='<header><div class="wrap"><div class="row1"><h1>'+esc(TITLE)+'</h1><a class="link" href="index.html">목록</a></div></div></header><div class="wrap hcards">';
+  cards.forEach(c=>{
+    h+='<button class="hcard" data-v="'+c[0]+'" '+(c[5]?'disabled':'')+'><span class="bn">'+c[1]+'</span><span class="tx"><b>'+c[2]+'</b><small>'+c[3]+'</small></span>'+(c[4]?'<span class="chip '+c[4][0]+'">'+c[4][1]+'</span>':'')+'</button>';
+  });
+  h+='</div>';
+  app.innerHTML=h;
+}
+function sHtmlP(s){
+  let x='<div class="s"><div class="sn"><span class="lb">문장 '+s.n+'</span></div>';
+  s.ch.forEach(c=>{x+='<div class="ch"><div class="ce">'+String(c.e).replace(/<\/?b>/g,'')+'</div><div class="ck">'+c.k+'</div></div>';});
+  const lays=[];
+  if(s.link)lays.push(['이어 읽으면',s.link]);
+  if(s.easy)lays.push(['쉬운 말로',s.easy]);
+  if(s.gist)lays.push(['결국 이 얘기',s.gist]);
+  lays.forEach(l=>{x+='<div class="lay"><span class="lb">'+l[0]+'</span>'+l[1]+'</div>';});
+  if(lays.length)x+='<button class="stg" data-names="'+lays.map(l=>l[0]).join('|')+'">'+lays[0][0]+'</button>';
+  return x+'</div>';
+}
+function esc2(s){return String(s)}
+function mdWrap(s){s=String(s);let o='',d=0,buf='',i=0;
+const flush=()=>{if(buf){o+=(d===0&&/[A-Za-z0-9가-힣]/.test(buf))?'<span class="cr">'+buf+'</span>':buf;buf='';}};
+while(i<s.length){const ch=s[i];
+if(ch==='<'){const j=s.indexOf('>',i);buf+=s.slice(i,j+1);i=j+1;continue;}
+if(ch==='\x01'){flush();if(d===0)o+='<span class="md">';o+='(';d++;i++;continue;}
+if(ch==='\x02'){flush();o+=')';d--;if(d===0)o+='</span>';i++;continue;}
+buf+=ch;i++;}
+flush();return o;}
+function chunkSplit(s){return String(s).split(' / ')}
+const CMAP={"01-1": [["037-H1", "병렬 구조"]], "01-2": [["025", "to부정사 부사적 용법"], ["037-H1", "병렬 구조"]], "02-1": [["041", "시간 접속사"]], "03-1": [["078", "관계대명사"]], "04-1": [["072", "분사구문"], ["039", "명사절 접속사 that"]], "05-1": [["068", "현재분사 · 과거분사"]], "06-2": [["088", "가정법"], ["030", "5형식"]]};
+function scHtml(c){
+  const esc=String;
+  const E=chunkSplit(c.pe||c.eng),K=chunkSplit(c.pk||c.lit);
+  const cc=(CMAP[c.q+'-'+c.s]||[]);
+  const back=encodeURIComponent(location.origin+location.pathname);
+  let x='<div class="sc open" data-q="'+c.q+'"><div class="sc-h"><span class="no2">'+(+c.i)+'</span><span class="at">'+esc(c.q)+'번 문제 · '+esc(c.s)+'번 문장</span></div><div class="sc-b">';
+  if(cc.length){x+='<div class="cks">'+cc.map(k=>'<a class="cchip" href="https://nolbada.github.io/via-mid/m/grammarcock/?c='+k[0]+'&back='+back+'">개념톡 · '+k[1]+' →</a>').join('')+'</div>';}
+  for(let j=0;j<E.length;j++)x+='<div class="ch open"><div class="ce">'+mdWrap(E[j])+'</div><div class="ck">'+mdWrap(K[j]||'')+'</div></div>';
+  x+='<div class="fin n1"><b>자연스러운 해석</b>'+esc(c.nat)+'</div>';
+  const sm=c.sum||c.core;
+  if(sm)x+='<div class="fin n2"><b>한 줄 정리</b>'+esc(sm)+'</div>';
+  x+='</div></div>';
+  return x;
+}
+function renderDk(){
+  let h=hdr()+band(2)+'<div class="wrap"><div class="dkbody" style="padding:8px 0 12px">';
+  CF.sn.forEach(c=>{h+=scHtml(c);});
+  h+='</div></div>';
+  app.innerHTML=h;
+}
+/* ---- 단어 확인 ---- */
+function renderWord(){
+  const ck=S.checks[WS.id]||{},locked=!!S.locked[WS.id],n=noteList().length;
+  let h=hdr()+band(1)+`<div class="wrap ${locked?'locked':''}">`;
+  WS.words.forEach((w,i)=>{
+    const c=ck[i]||{};
+    h+=`<div class="wc"><div class="h"><span class="no">${i+1}</span><span class="src">${esc(w.src)}번</span></div><div class="chips">`;
+    h+=`<button class="ck1 m ${c.m?'bad':''}" data-i="${i}" data-p="m"><b>${esc(w.w)}</b><span class="ko">${esc(w.m)}</span></button>`;
+    if(w.s)h+=`<button class="ck1 s ${c.s?'bad':''}" data-i="${i}" data-p="s"><span class="t">유</span><b>${esc(w.s[0])}</b><span class="ko">${esc(w.s[1])}</span></button>`;
+    if(w.a)h+=`<button class="ck1 a ${c.a?'bad':''}" data-i="${i}" data-p="a"><span class="t">반</span><b>${esc(w.a[0])}</b><span class="ko">${esc(w.a[1])}</span></button>`;
+    h+=`</div></div>`;
+  });
+  h+=`</div><div class="bar"><div class="wrap">`;
+  h+=locked?`<button class="btn" disabled>확인 끝</button>`:`<button class="btn ${armed==='lock'?'arm':''}" id="lock">${armed==='lock'?'한 번 더 누르면 확인 끝':'확인 끝'}</button>`;
+  h+=`<a class="btn pri" id="gonote" href="https://nolbada.github.io/via/wn/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">오답노트장 가기</a></div></div>`;
+  app.innerHTML=h;
+  app.querySelectorAll('.ck1').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,p=b.dataset.p;
+    S.checks[WS.id]=S.checks[WS.id]||{};
+    const c=S.checks[WS.id][i]=S.checks[WS.id][i]||{};
+    c[p]=c[p]?0:1;save();
+    if(c[p]){const ww=WS.words[i],x=p==='m'?[ww.w,ww.m]:p==='s'?ww.s:ww.a;if(x&&x[0]&&x[1])WN.add([{w:x[0],m:x[1],src:'미니모고',how:'별표',ask:true}]);}
+    b.classList.toggle('bad',!!c[p]);
+    const tw=(m)=>{let t=document.getElementById('wnt');if(!t){t=document.createElement('div');t.id='wnt';t.style.cssText='position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#222;color:#fff;font-size:14px;font-weight:700;padding:9px 16px;border-radius:20px;z-index:9;pointer-events:none;transition:opacity .25s';document.body.appendChild(t);}t.textContent=m;t.style.opacity='1';clearTimeout(t._h);t._h=setTimeout(()=>{t.style.opacity='0'},1600);};
+    if(c[p])tw('오답노트장에 담았어요');
+    else{const ww=WS.words[i],x=p==='m'?[ww.w,ww.m]:p==='s'?ww.s:ww.a;if(x&&x[0])WN.del(x[0],'미니모고').then(r=>{if(r&&r.removed===false&&r.reason==='late'){c[p]=1;save();b.classList.add('bad');tw('이미 쌓인 단어라 뺄 수 없어요')}else if(r&&r.removed)tw('오답노트장에서 뺐어요')});}
+  });
+  const lk=$('#lock');if(lk)lk.onclick=()=>{
+    if(armed==='lock'){S.locked[WS.id]=1;armed=null;save();
+      recSend({type:'word',marks:noteList().map(it=>({w:it.w.w,parts:it.parts}))});}
+    else armed='lock';
+    render();
+  };
+}
+function renderNote(){
+  const list=noteList();
+  let h=`<header><div class="wrap hd2"><h1>단어 오답노트 <span class="meta">${list.length}개</span></h1><button class="link" id="back">확인표</button></div></header><div class="wrap">`;
+  if(!list.length)h+=`<div class="empty">아직 표시한 단어가 없습니다</div>`;
+  list.forEach(it=>{
+    const w=it.w,r=(S.res[WS.id]||{})[it.i]||{};
+    h+=`<div class="note-item"><span class="w">${esc(w.w)}</span><span class="meta">${esc(w.src)}번</span>`;
+    const row=(p,tag,txt,ko)=>{
+      const bad=it.parts.includes(p);
+      const rs=r[p]===1?'<span class="res o">맞춤</span>':r[p]===0?'<span class="res x">틀림</span>':'';
+      return `<div class="part ${p} ${bad?'bad':''}"><span class="tag">${tag}</span><span>${esc(txt)}${ko?`<span class="ko"> ${esc(ko)}</span>`:''}</span>${bad?rs:''}</div>`;
+    };
+    h+=row('m','뜻',w.m,'');
+    if(w.s)h+=row('s','유',w.s[0],w.s[1]);
+    if(w.a)h+=row('a','반',w.a[0],w.a[1]);
+    h+=`</div>`;
+  });
+  h+=`</div><div class="bar"><div class="wrap"><button class="btn" id="back2">확인표</button><button class="btn pri" id="start" ${list.length?'':'disabled'}>복습 시작</button></div></div>`;
+  app.innerHTML=h;
+  $('#back').onclick=()=>{view='word';armed=null;render();};
+  $('#back2').onclick=()=>{view='word';render();};
+  $('#start').onclick=()=>{quiz={qs:buildQuestions(),n:0,right:0,done:false,shown:false};view='quiz';render();};
+}
+function buildQuestions(){
+  const qs=[];
+  noteList().forEach(it=>{
+    const w=it.w;
+    it.parts.forEach(p=>{
+      let q={i:it.i,p:p,w:w.w};
+      if(p==='m'){
+        const toks=x=>x.split(/[,，]\s*/).map(t=>t.trim());
+        const ct=toks(w.m);
+        const pool=[...new Set(WS.words.filter(o=>o!==w).map(o=>o.m))].filter(m=>!toks(m).some(t=>ct.includes(t)));
+        const wrong=shuffle(pool,WS.id+w.w+'m').slice(0,3);
+        q.type='choice';q.ask='뜻을 고르세요';
+        q.opts=shuffle([{t:w.m,ok:1}].concat(wrong.map(t=>({t:t,ok:0}))),WS.id+w.w+'mo');
+      }else{
+        const ans=w[p],d=WS.dist||[];
+        q.ask=p==='s'?'유의어를 고르세요':'반의어를 고르세요';
+        if(d.length>=3){
+          q.type='choice';
+          q.opts=shuffle([{t:ans[0],ko:ans[1],ok:1}].concat(shuffle(d,WS.id+w.w+p).slice(0,3).map(x=>({t:x[0],ko:x[1],ok:0}))),WS.id+w.w+p+'o');
+        }else{q.type='flip';q.ans=ans;}
+      }
+      qs.push(q);
+    });
+  });
+  return qs;
+}
+function recordRes(q,ok){S.res[WS.id]=S.res[WS.id]||{};const r=S.res[WS.id][q.i]=S.res[WS.id][q.i]||{};r[q.p]=ok?1:0;save();}
+function renderQuiz(){
+  const q=quiz.qs[quiz.n];
+  let h=`<header><div class="wrap hd2"><h1>복습</h1><button class="link" id="back">오답노트</button></div></header><div class="wrap ${quiz.done?'done':''}"><div class="q"><div class="cnt">${quiz.n+1} / ${quiz.qs.length}</div><div class="ask">${q.ask}</div><div class="target">${esc(q.w)}</div>`;
+  if(q.type==='choice'){
+    q.opts.forEach((o,k)=>{
+      let cls='';
+      if(quiz.done){if(o.ok)cls='right';else if(k===quiz.pick)cls='wrong';}
+      h+=`<button class="opt ${cls}" data-k="${k}">${esc(o.t)}${o.ko?`<span class="ko">${esc(o.ko)}</span>`:''}</button>`;
+    });
+  }else if(quiz.shown)h+=`<div class="opt right">${esc(q.ans[0])}<span class="ko">${esc(q.ans[1])}</span></div>`;
+  h+=`</div></div><div class="bar"><div class="wrap">`;
+  if(q.type==='flip'&&!quiz.shown)h+=`<button class="btn pri" id="show">정답 보기</button>`;
+  else if(q.type==='flip')h+=`<button class="btn" id="no">몰랐음</button><button class="btn pri" id="yes">알았음</button>`;
+  else h+=`<button class="btn pri" id="next" ${quiz.done?'':'disabled'}>${quiz.n+1===quiz.qs.length?'결과':'다음'}</button>`;
+  h+=`</div></div>`;
+  app.innerHTML=h;
+  $('#back').onclick=()=>{view='note';render();};
+  app.querySelectorAll('.opt[data-k]').forEach(b=>b.onclick=()=>{
+    if(quiz.done)return;
+    const k=+b.dataset.k;quiz.pick=k;quiz.done=true;
+    const ok=q.opts[k].ok===1;if(ok)quiz.right++;recordRes(q,ok);render();
+  });
+  const nx=$('#next');if(nx)nx.onclick=()=>advance();
+  const sh=$('#show');if(sh)sh.onclick=()=>{quiz.shown=true;render();};
+  const yes=$('#yes');if(yes)yes.onclick=()=>{quiz.right++;recordRes(q,true);advance();};
+  const no=$('#no');if(no)no.onclick=()=>{recordRes(q,false);advance();};
+}
+function advance(){
+  if(quiz.n+1>=quiz.qs.length){view='result';render();return;}
+  quiz.n++;quiz.done=false;quiz.shown=false;quiz.pick=null;render();
+}
+function renderResult(){
+  app.innerHTML=`<header><div class="wrap hd2"><h1>복습 결과</h1></div></header><div class="wrap"><div class="score">${quiz.right} <small>/ ${quiz.qs.length}</small></div></div><div class="bar"><div class="wrap"><button class="btn" id="a">오답노트</button><button class="btn pri" id="b">확인표</button></div></div>`;
+  $('#a').onclick=()=>{view='note';render();};
+  $('#b').onclick=()=>{view='word';render();};
+}
+/* ---- 답 제출 ---- */
+function renderSubmit(){
+  const done=!!S.sub;
+  while(S.q.length<N)S.q.push(0);
+  let h=hdr()+band(3)+'<div class="wrap">';
+  for(let i=0;i<N;i++){
+    const sel=done?S.sub.a[i]:S.q[i];
+    h+=`<div class="qrow"><div class="qno">${esc(D[i].no)}</div><div class="opts">`;
+    for(let k=1;k<=5;k++)h+=`<button class="opt2 ${sel===k?'on':''}" data-q="${i}" data-k="${k}" ${done?'disabled':''}>${CIRC[k-1]}</button>`;
+    h+='</div></div>';
+  }
+  h+='</div><div class="bar"><div class="wrap">';
+  if(done)h+='<button class="btn pri" id="toexp">해설 보기</button>';
+  else h+=`<button class="btn pri" id="sub" ${S.q.every(v=>v>0)?'':'disabled'}>답안지 제출</button>`;
+  h+='</div></div>';
+  app.innerHTML=h;
+  app.querySelectorAll('.opt2').forEach(b=>b.onclick=()=>{
+    if(S.sub)return;
+    const q=+b.dataset.q,k=+b.dataset.k;S.q[q]=k;save();
+    b.parentNode.querySelectorAll('.opt2').forEach(x=>x.classList.toggle('on',+x.dataset.k===k));
+    $('#sub').disabled=!S.q.every(v=>v>0);
+  });
+  const sb=$('#sub');if(sb)sb.onclick=()=>{
+    let s=0;for(let i=0;i<N;i++)if(isRight(i,S.q[i]))s++;
+    S.sub={t:Date.now(),a:S.q.slice(),s:s};save();
+    recSend({type:'submit',a:S.sub.a,s:s,n:N});try{var _m=String(FILE).match(/^(\d\d)([ab])$/);if(_m&&window.WN)WN.hw('미니모고 '+(GCODE==='h2'?'고2':'고1'),(+_m[1])*2-(_m[2]==='a'?1:0),s+'/'+N);}catch(e){}
+    view='exp';render();
+  };
+  const te=$('#toexp');if(te)te.onclick=()=>{view='exp';render();};
+}
+
+var EXP={"01": "<p class=\"mtr\">마더텅 정답률 <b>75%</b></p><div class=\"ck\"><div class=\"ck-h\">결정적 단서</div><div class=\"ck-b\"><p class=\"ck-lead\">주장은 <b>명령문</b>에 있어요. 1~2번 경영대학원 이야기는 비유일 뿐이고, 3번 <b>Follow</b>(따르라)·4번 <b>Don't assume</b>(생각하지 마라)·5번 <b>Keep focused</b>(계속 집중해라)가 반복하는 ‘늘 해 오던 방식을 버려라’를 잡으세요.</p><div class=\"ck-step\"><span class=\"lab\">2번 문장 · 비유의 핵심</span><div class=\"en\">he or she first <mark>puts aside</mark> whatever has been done historically, and focuses instead on what the policy should be.</div><p class=\"ko\">그나 그녀는(= 경영자) 과거에 행해졌던 것은 어떤 것이든 일단 <mark>제쳐 두고</mark>, 대신 그 정책이 (앞으로) 어떤 것이 되어야 하는지에 집중한다.</p></div><div class=\"ck-via\"><i>▼</i><span>경영자 이야기를 ‘당신’에게로 옮겨 와요</span></div><div class=\"ck-step\"><span class=\"lab\">3번 문장 · 명령문 시작</span><div class=\"en\"><mark>Follow the same approach</mark> as you examine how you should look, speak and act to best achieve your objectives.</div><p class=\"ko\">당신의 목표를 가장 잘 달성하기 위해 어떻게 보이고, 말하고, 행동해야 할지 검토할 때 <mark>같은 접근법을 따르라</mark>.</p></div><div class=\"ck-via\"><i>▼</i><span>‘같은 접근법’이 무엇인지 부정 명령문으로 못 박아요</span></div><div class=\"ck-step key\"><span class=\"lab\">4번 문장 · 결정적 단서</span><div class=\"en\"><mark>Don't assume</mark> that there is some inherent value to <mark>the way you have always done things</mark>.</div><p class=\"ko\"><mark>당신이 늘 일을 해 왔던 방식에</mark> 어떤 고유한 가치가 있다고 <mark>생각하지 마라</mark>.</p></div><div class=\"ck-via\"><i>▼</i><span>명령문으로 결론을 반복해요: 옛 모습이 아니라 최고의 모습</span></div><div class=\"ck-step key\"><span class=\"lab\">5번 문장 · 한 번 더 확인</span><div class=\"en\"><mark>Keep focused on becoming the best you can be</mark>, not how you have always been.</div><p class=\"ko\">당신이 늘 있어왔던 방식이 아니라, <mark>될 수 있는 최고가 되는 것에 계속 집중해라</mark>.</p></div><div class=\"ck-via\"><i>▼</i><span>그래서 정답</span></div><div class=\"ck-ans\"><span class=\"n\">④</span><span class=\"t\">목표 달성을 위해 기존의 방식을 버려라.<small>3번 objectives(목표) + 4번 the way you have always done things(늘 해 오던 방식)를 그대로 옮긴 말이에요</small></span></div><div class=\"xs\">이래서 오답</div><div class=\"xr\"><span class=\"n\">①</span><span><span class=\"t\">우선순위를 결정한 뒤 일을 시작하라.</span><span class=\"why\">[지문에 없음] 2번에 policy(정책) 검토가 나오지만, 무엇을 먼저 할지 순서를 정하라는 말은 없어요. 지문의 핵심은 옛 방식을 제쳐 두는 거예요.</span></span></div><div class=\"xr\"><span class=\"n\">②</span><span><span class=\"t\">신중하게 판단하고 신속하게 결정하라.</span><span class=\"why\">[지문에 없음] 1번 management decisions(경영 의사결정)라는 말 때문에 끌리지만, 판단의 속도 이야기는 한 번도 안 나와요.</span></span></div><div class=\"xr\"><span class=\"n\">③</span><span><span class=\"t\">전문성 개발을 위해 끊임없이 공부하라.</span><span class=\"why\">[지문에 없음] 1번 business school(경영대학원)은 비유의 배경일 뿐이에요. 공부를 계속하라는 문장은 없어요.</span></span></div><div class=\"xr\"><span class=\"n\">⑤</span><span><span class=\"t\">실패를 성장과 개선을 위한 기회로 이용하라.</span><span class=\"why\">[지문에 없음] 실패 이야기는 없어요. 4번은 실패가 아니라 늘 해 오던 방식(the way you have always done things)을 버리라고 해요.</span></span></div></div></div><details class=\"rd\" open><summary>직독직해 + 자연스러운 해석 + 결국 이 얘기</summary><div class=\"rdb\"><button type=\"button\" class=\"stbtn\">이야기로 이어 읽기</button><div class=\"rds\" data-ord=\"1\"><span class=\"rn\">1번</span><div class=\"rc\"><div class=\"e\">In business school</div><div class=\"k\">경영대학원에서는</div></div><div class=\"rc\"><div class=\"e\">they teach an approach to management decisions</div><div class=\"k\">경영 의사결정에 대한 접근법을 가르친다</div></div><div class=\"rc\"><div class=\"e\">that is designed to overcome</div><div class=\"k\">극복하기 위해 고안된</div></div><div class=\"rc\"><div class=\"e\">our natural tendency to cling to the familiar,</div><div class=\"k\">익숙한 것을 고수하고자 하는 우리의 타고난 성향을,</div></div><div class=\"rc\"><div class=\"e\">whether or not it works.</div><div class=\"k\">그것이(= 익숙한 것) 효과가 있든 없든 간에.</div></div><div class=\"rnat\">경영대학원에서는 그것이 효과가 있든 없든 익숙한 것을 고수하려는 우리의 타고난 성향을 극복하도록 고안된 경영 의사결정 접근법을 가르친다.</div><div class=\"rst\">늘 쓰던 공부법이 안 맞아도 사람은 익숙해서 계속 써요. = 지문 1번, 익숙한 것에 <b>매달리는 성향</b>(cling to the familiar)을 극복하는 방법을 가르친대요.</div></div><div class=\"rds\" data-ord=\"2\"><span class=\"rn\">2번</span><div class=\"rc\"><div class=\"e\">If an executive wants to examine a company policy,</div><div class=\"k\">경영자가 어떤 회사 정책을 검토하고 싶으면,</div></div><div class=\"rc\"><div class=\"e\">he or she first puts aside</div><div class=\"k\">그나 그녀는(= 경영자) 일단 제쳐 두고</div></div><div class=\"rc\"><div class=\"e\">whatever has been done historically,</div><div class=\"k\">과거에 행해졌던 것은 어떤 것이든,</div></div><div class=\"rc\"><div class=\"e\">and focuses instead on</div><div class=\"k\">대신 집중한다</div></div><div class=\"rc\"><div class=\"e\">what the policy should be.</div><div class=\"k\">그 정책이 (앞으로) 어떤 것이 되어야 하는지에.</div></div><div class=\"rnat\">만약 경영자가 회사 정책을 검토하고 싶다면, 그는 먼저 과거에 해왔던 것은 무엇이든 제쳐 두고, 대신 그 정책이 어떻게 되어야 하는지에 집중한다.</div><div class=\"rst\">새 학기 공부 계획을 짤 때, 작년에 하던 방식은 일단 <b>제쳐 두고</b>(puts aside) ‘어떻게 해야 하지?’부터 생각해요. = 지문 2번 경영자의 방식이에요.</div></div><div class=\"rds\" data-ord=\"3\"><span class=\"rn\">3번</span><div class=\"rc\"><div class=\"e\">Follow the same approach</div><div class=\"k\">같은 접근법을 따르라</div></div><div class=\"rc\"><div class=\"e\">as you examine</div><div class=\"k\">당신이 검토할 때</div></div><div class=\"rc\"><div class=\"e\">how you should look, speak and act</div><div class=\"k\">당신이 어떻게 보이고, 말하고, 행동해야 할지</div></div><div class=\"rc\"><div class=\"e\">to best achieve your objectives.</div><div class=\"k\">당신의 목표를 가장 잘 달성하기 위해서.</div></div><div class=\"rnat\">당신의 목표를 가장 잘 달성하기 위해 당신이 어떻게 보이고 말하고 행동해야 하는지 검토할 때도 같은 접근법을 따르라.</div><div class=\"rst\">내가 어떻게 말하고 행동해야 목표를 이룰지 볼 때도 <b>같은 방법을 따르라</b>(Follow the same approach)고 지문 3번은 말해요.</div></div><div class=\"rds key\" data-ord=\"4\"><span class=\"rn\">4번 · 단서</span><div class=\"rc ckc\"><div class=\"e\"><span class=\"cw\">Don't assume</span></div><div class=\"k\"><span class=\"cw\">생각하지 마라</span></div></div><div class=\"rc\"><div class=\"e\">that there is some inherent value</div><div class=\"k\">어떤 고유한 가치가 있다고</div></div><div class=\"rc ckc\"><div class=\"e\">to <span class=\"cw\">the way you have always done things.</span></div><div class=\"k\"><span class=\"cw\">당신이 늘 일을 해 왔던 방식에.</span></div></div><div class=\"rnat\">당신이 늘 해왔던 방식에 어떤 고유한 가치가 있다고 가정하지 마라.</div><div class=\"rst\">“난 원래 이렇게 해 왔으니까 이게 맞아” 하고 <b>생각하지 마세요</b>(Don't assume). = 지문 4번, 늘 하던 방식에 특별한 가치가 있는 게 아니에요.</div></div><div class=\"rds key\" data-ord=\"5\"><span class=\"rn\">5번 · 단서</span><div class=\"rc ckc\"><div class=\"e\"><span class=\"cw\">Keep focused on becoming the best you can be,</span></div><div class=\"k\"><span class=\"cw\">될 수 있는 최고가 되는 것에 계속 집중해라,</span></div></div><div class=\"rc\"><div class=\"e\">not how you have always been.</div><div class=\"k\">당신이 늘 있어왔던 방식이 아니라.</div></div><div class=\"rnat\">당신이 늘 그래왔던 모습이 아니라, 될 수 있는 최고의 모습이 되는 데 계속 집중하라.</div><div class=\"rst\">예전의 나 말고, 내가 될 수 있는 <b>최고의 나</b>에 집중해요. 지문 5번이 결론, 옛 방식을 버리고 목표를 향해 바뀌라는 거예요.</div></div></div></details><div class=\"qh\">단어 </div><div class=\"wds\"><button type=\"button\" class=\"wdb\" data-w=\"cling to\" data-m=\"~을 고수하다, ~에 매달리다\"><b>cling to</b>~을 고수하다, ~에 매달리다</button><button type=\"button\" class=\"wdb\" data-w=\"the familiar\" data-m=\"익숙한 것\"><b>the familiar</b>익숙한 것</button><button type=\"button\" class=\"wdb\" data-w=\"put aside\" data-m=\"~을 제쳐 두다\"><b>put aside</b>~을 제쳐 두다</button><button type=\"button\" class=\"wdb\" data-w=\"historically\" data-m=\"과거에\"><b>historically</b>과거에</button><button type=\"button\" class=\"wdb\" data-w=\"assume\" data-m=\"가정하다, (당연히) 생각하다\"><b>assume</b>가정하다, (당연히) 생각하다</button><button type=\"button\" class=\"wdb\" data-w=\"inherent\" data-m=\"고유한, 타고난\"><b>inherent</b>고유한, 타고난</button></div>", "02": "<p class=\"mtr\">마더텅 정답률 <b>90%</b></p><div class=\"ck\"><div class=\"ck-h\">결정적 단서</div><div class=\"ck-b\"><p class=\"ck-lead\">표 불일치는 선지의 <b>배수·비율</b>(몇 배, 절반)부터 직접 계산하세요. 대소 비교는 눈으로 끝나지만, <b>몇 배</b>는 곱해 봐야 틀린 게 보여요.</p><div class=\"ck-step\"><div class=\"ck-chips\"><span><em>①</em>2번 문장: 2년 총합, 덕수궁이 창경궁보다 많음 → 표와 같음</span><span><em>②</em>3번 문장: 창경궁 감소, 덕수궁 증가 → 표와 같음</span><span><em>③</em>4번 문장: 두 해 모두 두 궁 다 한국인이 더 많음 → 표와 같음</span><span><em>④</em>5번 문장: 2018년 덕수궁 한국인이 창경궁 한국인의 절반보다 적음 → 표와 같음</span></div><div class=\"ck-eq\">⇒ 네 개는 표와 같아요 → 남은 ⑤의 ‘10배’를 직접 곱해 보기</div></div><div class=\"ck-via\"><i>▼</i></div><div class=\"ck-step\"><span class=\"lab\">⑤ 앞부분 (6번)</span><div class=\"en\">In 2019, the number of <mark>Korean visitors</mark> to Changgyeonggung Palace</div><p class=\"ko\">2019년에, 창경궁의 <mark>한국인 방문객</mark>의 수는</p></div><div class=\"ck-via\"><i>▼</i><span>외국인 9만 4천 명 × 10 = 94만 명인데, 한국인은 87만 4천 명뿐이에요</span></div><div class=\"ck-step key\"><span class=\"lab\">6번 · 결정적 단서</span><div class=\"en\">was <mark>more than 10 times</mark> the number of foreign visitors.</div><p class=\"ko\">외국인 방문객 수의 <mark>10배보다 더 많았다</mark>.</p></div><div class=\"ck-via\"><i>▼</i><span>그래서 정답</span></div><div class=\"ck-ans\"><span class=\"n\">⑤</span><span class=\"t\">2019년 창경궁 한국인 방문객이 외국인의 10배보다 많았다<small>외국인 9만 4천 명의 10배는 94만 명인데 한국인은 87만 4천 명이라 10배가 안 돼요</small></span></div><div class=\"xs\">이래서 오답</div><div class=\"xr\"><span class=\"n\">④</span><span><span class=\"t\">2018년 덕수궁 한국인 방문객이 창경궁 한국인의 절반보다 적었다(less than half)</span><span class=\"why\">5번과 표가 같아요. 이것도 계산 선지라 헷갈리지만, 창경궁 한국인 수를 반으로 나눠 보면 덕수궁 쪽이 그보다 적어서 맞는 문장이에요.</span></span></div><div class=\"xr\"><span class=\"n\">①</span><span><span class=\"t\">2년 동안 덕수궁 총 방문객이 창경궁보다 많았다(larger)</span><span class=\"why\">2번과 표가 같아요. 2018년과 2019년을 더한 overall total(전체 총합)을 비교하면 덕수궁이 더 커요.</span></span></div><div class=\"xr\"><span class=\"n\">②</span><span><span class=\"t\">창경궁은 감소하고(decreased) 덕수궁은 증가했다(increased)</span><span class=\"why\">3번과 표가 같아요. 창경궁 총합은 줄고 덕수궁 총합은 늘어서, 두 궁의 방향이 서로 반대예요.</span></span></div><div class=\"xr\"><span class=\"n\">③</span><span><span class=\"t\">두 해 모두 두 궁 다 한국인 방문객이 외국인보다 많았다(more)</span><span class=\"why\">4번과 표가 같아요. 2018년·2019년, 덕수궁·창경궁 네 칸 모두 Korean(한국인) 수가 foreign(외국인) 수보다 커요.</span></span></div></div></div><details class=\"rd\" open><summary>직독직해 + 자연스러운 해석 + 결국 이 얘기</summary><div class=\"rdb\"><button type=\"button\" class=\"stbtn\">이야기로 이어 읽기</button><div class=\"rds\" data-ord=\"1\"><span class=\"rn\">1번</span><div class=\"rc\"><div class=\"e\">The tables above show</div><div class=\"k\">위 표는 보여준다</div></div><div class=\"rc\"><div class=\"e\">the number of Korean and foreign visitors</div><div class=\"k\">한국인 및 외국인 방문객의 수를</div></div><div class=\"rc\"><div class=\"e\">to Korean palaces in 2018 and 2019.</div><div class=\"k\">2018년과 2019년의 한국 궁궐에 대한.</div></div><div class=\"rnat\">위 표는 2018년과 2019년의 한국 궁궐에 대한 한국인과 외국인 방문객 수를 보여준다.</div><div class=\"rst\">우리 학교 축제와 옆 학교 축제에 온 ‘학생’과 ‘손님’ 수를 두 해 동안 센 표라고 생각해요. = 지문 1번, 덕수궁·창경궁의 한국인·외국인 방문객 표예요.</div></div><div class=\"rds\" data-ord=\"2\"><span class=\"rn\">2번</span><div class=\"rc\"><div class=\"e\">① For the two-year period of 2018 to 2019,</div><div class=\"k\">① 2018년부터 2019년까지 2년의 기간 동안,</div></div><div class=\"rc\"><div class=\"e\">the overall total number of visitors to Deoksugung Palace</div><div class=\"k\">덕수궁의 전반적인 총 방문객의 수는</div></div><div class=\"rc\"><div class=\"e\">was larger than that to Changgyeonggung Palace.</div><div class=\"k\">창경궁의 그것(총 방문객의 수)보다 더 컸다.</div></div><div class=\"rnat\">2018년부터 2019년까지 2년간, 덕수궁 총 방문객 수는 창경궁의 그것보다 더 많았다.</div><div class=\"rst\">두 해를 더하면 우리 학교 축제에 온 사람이 더 많아요. = 지문 2번, 2년 <b>전체 총합</b>(overall total)은 덕수궁이 더 커요.</div></div><div class=\"rds\" data-ord=\"3\"><span class=\"rn\">3번</span><div class=\"rc\"><div class=\"e\">② While the total number of visitors to Changgyeonggung Palace</div><div class=\"k\">② 창경궁의 총 방문객의 수가</div></div><div class=\"rc\"><div class=\"e\">decreased from 2018 to 2019,</div><div class=\"k\">2018년에서 2019년으로 감소한 반면,</div></div><div class=\"rc\"><div class=\"e\">the total number of visitors to Deoksugung Palace</div><div class=\"k\">덕수궁의 총 방문객의 수는</div></div><div class=\"rc\"><div class=\"e\">increased during the same period.</div><div class=\"k\">같은 기간 동안 증가했다.</div></div><div class=\"rnat\">창경궁 총 방문객 수는 2018년에서 2019년으로 감소한 반면, 덕수궁 총 방문객 수는 같은 기간 증가했다.</div><div class=\"rst\">옆 학교 축제는 작년보다 사람이 줄고, 우리 학교는 늘었어요. = 지문 3번 창경궁 <b>decreased</b>(감소했다)·덕수궁 <b>increased</b>(증가했다)예요.</div></div><div class=\"rds\" data-ord=\"4\"><span class=\"rn\">4번</span><div class=\"rc\"><div class=\"e\">③ During both 2018 and 2019,</div><div class=\"k\">③ 2018년과 2019년 두 해 모두,</div></div><div class=\"rc\"><div class=\"e\">the two palaces had more Korean visitors</div><div class=\"k\">두 개의 궁은 한국인 방문객이 더 많았다</div></div><div class=\"rc\"><div class=\"e\">than foreign visitors.</div><div class=\"k\">외국인 방문객보다.</div></div><div class=\"rnat\">2018년과 2019년 모두, 두 궁궐은 외국인 방문객보다 한국인 방문객이 더 많았다.</div><div class=\"rst\">두 축제 모두, 두 해 내내 손님보다 학생이 더 많이 왔어요. = 지문 4번, 두 궁 다 한국인이 외국인보다 <b>더 많았다</b>(more)는 말이에요.</div></div><div class=\"rds\" data-ord=\"5\"><span class=\"rn\">5번</span><div class=\"rc\"><div class=\"e\">④ In 2018,</div><div class=\"k\">④ 2018년에,</div></div><div class=\"rc\"><div class=\"e\">the number of Korean visitors to Deoksugung Palace</div><div class=\"k\">덕수궁의 한국인 방문객의 수는</div></div><div class=\"rc\"><div class=\"e\">was less than half</div><div class=\"k\">절반보다 더 적었다</div></div><div class=\"rc\"><div class=\"e\">the number of Korean visitors to Changgyeonggung Palace.</div><div class=\"k\">창경궁의 한국인 방문객 수의.</div></div><div class=\"rnat\">2018년, 덕수궁 한국인 방문객 수는 창경궁 한국인 방문객 수의 절반보다 적었다.</div><div class=\"rst\">첫해 우리 학교 축제에 온 학생은 옆 학교 학생의 반도 안 돼요. = 지문 5번, 2018년 덕수궁 한국인이 창경궁의 <b>절반보다 더 적었다</b>(less than half)예요.</div></div><div class=\"rds key\" data-ord=\"6\"><span class=\"rn\">6번 · 단서</span><div class=\"rc\"><div class=\"e\">⑤ In 2019,</div><div class=\"k\">⑤ 2019년에,</div></div><div class=\"rc\"><div class=\"e\">the number of Korean visitors to Changgyeonggung Palace</div><div class=\"k\">창경궁의 한국인 방문객의 수는</div></div><div class=\"rc ckc\"><div class=\"e\">was <span class=\"cw\">more than 10 times</span></div><div class=\"k\"><span class=\"cw\">10배보다 더 많았다</span></div></div><div class=\"rc ckc\"><div class=\"e\"><span class=\"cw\">the number of foreign visitors.</span></div><div class=\"k\"><span class=\"cw\">외국인 방문객 수의.</span></div></div><div class=\"rnat\">2019년, 창경궁 한국인 방문객 수는 외국인 방문객 수의 10배보다 많았다.</div><div class=\"rst\">옆 학교 손님의 10배보다 학생이 많다고요? 지문의 2019년 창경궁 외국인은 9만 4천 명, 10배면 94만 명인데 한국인은 87만 4천 명이라 <b>10배보다 많다</b>는 틀렸어요.</div></div></div></details><div class=\"qh\">단어 </div><div class=\"wds\"><button type=\"button\" class=\"wdb\" data-w=\"overall total\" data-m=\"전체 총합\"><b>overall total</b>전체 총합</button><button type=\"button\" class=\"wdb\" data-w=\"decreased\" data-m=\"감소했다 (decrease 감소하다)\"><b>decreased</b>감소했다 (decrease 감소하다)</button><button type=\"button\" class=\"wdb\" data-w=\"increased\" data-m=\"증가했다 (increase 증가하다)\"><b>increased</b>증가했다 (increase 증가하다)</button><button type=\"button\" class=\"wdb\" data-w=\"less than half\" data-m=\"절반보다 적은\"><b>less than half</b>절반보다 적은</button><button type=\"button\" class=\"wdb\" data-w=\"more than 10 times\" data-m=\"10배보다 더 많은\"><b>more than 10 times</b>10배보다 더 많은</button><button type=\"button\" class=\"wdb\" data-w=\"foreign visitors\" data-m=\"외국인 방문객\"><b>foreign visitors</b>외국인 방문객</button></div>", "03": "<p class=\"mtr\">마더텅 정답률 <b>80%</b></p><div class=\"ck\"><div class=\"ck-h\">결정적 단서</div><div class=\"ck-b\"><p class=\"ck-lead\">요지는 <b>however</b>(그러나)·<b>must</b>(~해야 한다)·<b>should</b>(~해야 한다)가 있는 문장에 있어요. 1번 칭찬 뒤 2번 But(그러나)으로 돈벌이만 쫓는 문제를 말하고, 3번에서 방향을 틀어 4번 <b>책임</b>(responsibilities)으로 결론을 맺어요.</p><div class=\"ck-step\"><span class=\"lab\">2번 문장 · 반대편 이야기</span><div class=\"en\">But they are leaders of companies that appear to have only one purpose: the single-minded pursuit of <mark>short-term profit</mark> and “shareholder value.”</div><p class=\"ko\">그러나 그들은 <mark>단기의 이익</mark>과 '주주 가치'의 한결같은 추구라는 유일한 하나의 목표를 가진 것으로 보이는 회사의 지도자들이다.</p></div><div class=\"ck-via\"><i>▼</i><span>however(그러나)로 돈벌이 이야기를 뒤집어요</span></div><div class=\"ck-step\"><span class=\"lab\">3번 문장 · 결론 신호</span><div class=\"en\">I believe, <mark>however</mark>, that the media industry … <mark>must act differently</mark> than other industries</div><p class=\"ko\"><mark>그러나</mark> 나는 미디어 산업이 … 다른 산업들과 <mark>다르게 행동해야 한다고</mark> 믿는다</p></div><div class=\"ck-via\"><i>▼</i><span>‘다르게 행동해야’가 무엇인지 should(~해야 한다)로 풀어 줘요</span></div><div class=\"ck-step key\"><span class=\"lab\">4번 문장 · 결정적 요지</span><div class=\"en\">the right to use them <mark>should necessarily carry</mark> serious and long-lasting <mark>responsibilities</mark> to <mark>promote the public good</mark>.</div><p class=\"ko\">그것들을(= 이 자산들) 사용할 권리는 <mark>공공의 이익을 증진할</mark> 중대하고 오래 지속되는 <mark>책임을</mark> <mark>반드시 가져야 한다</mark>.</p></div><div class=\"ck-via\"><i>▼</i><span>그래서 정답</span></div><div class=\"ck-ans\"><span class=\"n\">③</span><span class=\"t\">미디어 산업은 공익을 증진할 책임이 있다.<small>4번 responsibilities(책임) + promote the public good(공공의 이익을 증진하다)을 그대로 옮겼어요</small></span></div><div class=\"xs\">이래서 오답</div><div class=\"xr\"><span class=\"n\">①</span><span><span class=\"t\">방송 통신과 관련된 법 개정이 시급하다.</span><span class=\"why\">[지문에 없음] 3번 public airwaves(공중파)가 나와서 끌리지만, 법을 바꾸자는 말은 없어요. 필자는 법이 아니라 미디어의 책임을 말해요.</span></span></div><div class=\"xr\"><span class=\"n\">②</span><span><span class=\"t\">공익 방송 시청률이 점점 하락하고 있다.</span><span class=\"why\">[지문에 없음] 시청률이나 하락하는 숫자 이야기는 한 번도 안 나와요. 4번 public good(공공의 이익)과 단어만 비슷해요.</span></span></div><div class=\"xr\"><span class=\"n\">④</span><span><span class=\"t\">미디어 산업은 시설의 현대화를 꾀하고 있다.</span><span class=\"why\">[지문에 없음] 4번 priceless assets(귀한 자산)는 시설이 아니라 공중파·디지털 스펙트럼, 아이들의 마음에 닿는 통로예요. 현대화 이야기는 없어요.</span></span></div><div class=\"xr\"><span class=\"n\">⑤</span><span><span class=\"t\">미디어에 대한 비판적 시각을 기를 필요가 있다.</span><span class=\"why\">[지문에 없음] 시청자에게 비판적 시각을 기르라는 말은 없어요. 필자는 미디어 산업 쪽이 must act differently(다르게 행동해야 한다)고 말해요.</span></span></div></div></div><details class=\"rd\" open><summary>직독직해 + 자연스러운 해석 + 결국 이 얘기</summary><div class=\"rdb\"><button type=\"button\" class=\"stbtn\">이야기로 이어 읽기</button><div class=\"rds\" data-ord=\"1\"><span class=\"rn\">1번</span><div class=\"rc\"><div class=\"e\">Many of the leaders</div><div class=\"k\">지도자들 중 다수는</div></div><div class=\"rc\"><div class=\"e\">I know in the media industry</div><div class=\"k\">내가 미디어 업계에서 아는</div></div><div class=\"rc\"><div class=\"e\">are intelligent, capable, and honest.</div><div class=\"k\">지적이고, 유능하고, 정직하다.</div></div><div class=\"rnat\">내가 미디어 업계에서 아는 지도자들 중 다수는 지적이고, 유능하고, 정직하다.</div><div class=\"rst\">우리 학교 방송부 선배들은 똑똑하고 성실하고 정직해요. = 지문 1번, 미디어 업계 지도자들 다수가 유능하고 정직하다는 말이에요.</div></div><div class=\"rds\" data-ord=\"2\"><span class=\"rn\">2번</span><div class=\"rc\"><div class=\"e\">But they are leaders of companies</div><div class=\"k\">그러나 그들은 회사의 지도자들이다</div></div><div class=\"rc\"><div class=\"e\">that appear to have only one purpose:</div><div class=\"k\">유일한 하나의 목표를 가진 것으로 보이는</div></div><div class=\"rc\"><div class=\"e\">the single-minded pursuit of short-term profit and “shareholder value.”</div><div class=\"k\">단기의 이익과 '주주 가치'의 한결같은 추구라는.</div></div><div class=\"rnat\">그러나 그들은 단기의 이익과 '주주 가치'의 한결같은 추구라는 유일한 하나의 목표를 가진 것으로 보이는 회사의 지도자들이다.</div><div class=\"rst\"><b>그런데</b> 방송부가 인기만 노려 조회수 올리는 데만 정신이 팔려 있대요. = 지문 2번, 회사들이 <b>단기 이익</b>만 쫓는다는 말이에요.</div></div><div class=\"rds\" data-ord=\"3\"><span class=\"rn\">3번</span><div class=\"rc ckc\"><div class=\"e\">I believe, <span class=\"cw\">however,</span></div><div class=\"k\"><span class=\"cw\">그러나 나는 믿는다,</span></div></div><div class=\"rc\"><div class=\"e\">that the media industry,</div><div class=\"k\">미디어 산업이</div></div><div class=\"rc\"><div class=\"e\">by its very nature and role in our society and global culture,</div><div class=\"k\">우리 사회와 세계 문화에서의 (그것의) 바로 그 본질과 역할로 인해,</div></div><div class=\"rc ckc\"><div class=\"e\"><span class=\"cw\">must act differently than other industries</span> —</div><div class=\"k\"><span class=\"cw\">다른 산업들과 다르게 행동해야 한다고</span> —</div></div><div class=\"rc\"><div class=\"e\">especially because they have the free use of</div><div class=\"k\">특히 (그것들이) 자유롭게 이용하고</div></div><div class=\"rc\"><div class=\"e\">our public airwaves and our digital spectrum,</div><div class=\"k\">우리의 공중파와 (우리의) 디지털 스펙트럼을,</div></div><div class=\"rc\"><div class=\"e\">and have almost unlimited access to</div><div class=\"k\">거의 제한이 없는 접근을 하기 때문에</div></div><div class=\"rc\"><div class=\"e\">our children's hearts and minds.</div><div class=\"k\">우리 아이들의 감정과 생각에.</div></div><div class=\"rnat\">그러나 나는 미디어 산업이 우리 사회와 세계 문화에서의 (그것의) 바로 그 본질과 역할로 인해, 다른 산업들과 다르게 행동해야 한다고 믿는데, 특히 (그것들이) 우리의 공중파와 (우리의) 디지털 스펙트럼을 자유롭게 이용하고, 우리 아이들의 감정과 생각에 거의 제한이 없는 접근을 하기 때문이다.</div><div class=\"rst\"><b>하지만</b>(however) 필자는 방송부는 달라야 한다고 믿어요. 교내 방송을 마음껏 쓰고 아이들 귀에 바로 닿으니까요. = 지문 3번이에요.</div></div><div class=\"rds key\" data-ord=\"4\"><span class=\"rn\">4번 · 단서</span><div class=\"rc\"><div class=\"e\">These are priceless assets,</div><div class=\"k\">이것들은 귀한 자산이고,</div></div><div class=\"rc\"><div class=\"e\">and the right to use them</div><div class=\"k\">그것들을(= 이 자산들) 사용할 권리는</div></div><div class=\"rc\"><div class=\"e\">should necessarily carry</div><div class=\"k\">반드시 가져야 한다</div></div><div class=\"rc ckc\"><div class=\"e\"><span class=\"cw\">serious and long-lasting responsibilities</span></div><div class=\"k\"><span class=\"cw\">중대하고 오래 지속되는 책임을</span></div></div><div class=\"rc ckc\"><div class=\"e\"><span class=\"cw\">to promote the public good.</span></div><div class=\"k\"><span class=\"cw\">공공의 이익을 증진할.</span></div></div><div class=\"rnat\">이것들은 귀한 자산이고, 그것들을 사용할 권리는 공공의 이익을 증진할 중대하고 오래 지속되는 책임을 반드시 가져야 한다.</div><div class=\"rst\">그 방송 시간은 정말 귀한 거라, 쓰는 만큼 모두에게 도움이 되는 방송을 할 <b>책임</b>이 따라요. 지문 4번이 요지, 공공의 이익을 증진할 책임이에요.</div></div></div></details><div class=\"qh\">단어 </div><div class=\"wds\"><button type=\"button\" class=\"wdb\" data-w=\"single-minded\" data-m=\"한결같은, 오로지 한 가지만 생각하는\"><b>single-minded</b>한결같은, 오로지 한 가지만 생각하는</button><button type=\"button\" class=\"wdb\" data-w=\"pursuit\" data-m=\"추구\"><b>pursuit</b>추구</button><button type=\"button\" class=\"wdb\" data-w=\"shareholder value\" data-m=\"주주 가치\"><b>shareholder value</b>주주 가치</button><button type=\"button\" class=\"wdb\" data-w=\"airwaves\" data-m=\"공중파, 방송 전파\"><b>airwaves</b>공중파, 방송 전파</button><button type=\"button\" class=\"wdb\" data-w=\"priceless assets\" data-m=\"귀한(값진) 자산\"><b>priceless assets</b>귀한(값진) 자산</button><button type=\"button\" class=\"wdb\" data-w=\"public good\" data-m=\"공공의 이익\"><b>public good</b>공공의 이익</button></div>", "04": "<p class=\"mtr\">마더텅 정답률 <b>45%</b></p><div class=\"ck\"><div class=\"ck-h\">결정적 단서</div><div class=\"ck-b\"><p class=\"ck-lead\">밑줄 동사 앞에 <b>이미 동사가 있는지</b>, 두 동사를 잇는 <b>접속사(and 등)가 있는지</b> 보세요. 동사는 있는데 접속사가 없으면 뒤 동사는 <b>분사구문 -ing</b>(~하면서)로 바꿔야 해요.</p><div class=\"ck-step\"><span class=\"lab\">문제지 ⑤번 자리 (7번)</span><div class=\"en\">Lions and tigers, for instance, first eat the blood, … of the animals they kill, often <u>⑤ leave</u> the muscle meat for eagles.</div><p class=\"ko\">사자나 호랑이는 먼저 먹는다 … 흔히 기름기 없는 고기는 독수리를 위해 ( 남긴다? ) — 동사 eat 뒤에 접속사 없이 또 동사</p></div><div class=\"ck-via\"><i>▼</i><span>주어 Lions and tigers(사자나 호랑이)의 동사는 eat(먹는다)로 이미 나왔어요</span></div><div class=\"ck-step\"><span class=\"lab\">7번 · 이미 있는 동사</span><div class=\"en\">Lions and tigers, for instance, <mark>first eat</mark> the blood, hearts, livers, and brains</div><p class=\"ko\">사자나 호랑이는, 예를 들어, 피, 심장, 간, 그리고 뇌를 <mark>먼저 먹는다</mark></p></div><div class=\"ck-via\"><i>▼</i><span>쉼표 뒤에 and(그리고)가 없으니 동사를 또 쓸 수 없어요 → leaving(남기면서)</span></div><div class=\"ck-step key\"><span class=\"lab\">7번 문장 · 결정적 단서</span><div class=\"en\">of the animals they kill, <mark>often leaving</mark> the muscle meat for eagles.</div><p class=\"ko\">그들이(= 사자나 호랑이) 죽인 동물의, 흔히 기름기 없는 고기는 독수리를 위해 <mark>남기면서</mark>.</p></div><div class=\"ck-via\"><i>▼</i><span>문법 포인트</span></div><div class=\"gm\"><p class=\"gt\">분사구문: 접속사 없이 동사 두 개를 이을 때는 -ing(~하면서)</p><p class=\"gr\">한 문장에 주어 하나, 동사 하나가 기본이에요. 쉼표 뒤에 and(그리고) 같은 접속사 없이 동작을 하나 더 붙이려면 동사를 -ing(~하면서)로 바꿔 분사구문으로 써요.</p><div class=\"ge\"><div class=\"en\"><i>맞음</i>My dog ate the meat, leaving the vegetables.</div><div class=\"ko\">우리 개는 고기를 먹었다, 채소는 남기면서. (접속사가 없으니 leaving(남기면서)이 맞아요)</div></div><div class=\"ge no\"><div class=\"en\"><i>틀림</i>My dog ate the meat, left the vegetables.</div><div class=\"ko\">접속사 없이 동사 ate(먹었다)와 left(남겼다)를 나란히 써서 틀려요.</div></div><div class=\"ge\"><div class=\"en\"><i>맞음</i>My dog ate the meat and left the vegetables.</div><div class=\"ko\">and(그리고)로 이으면 동사 left(남겼다)를 그대로 써도 맞아요.</div></div><p class=\"gb\">지문 7번도 eat(먹는다)가 이미 동사이고 쉼표 뒤에 and(그리고)가 없어요. 그래서 leave(남기다)가 아니라 leaving(남기면서)이에요.</p></div><div class=\"ck-via\"><i>▼</i><span>그래서 정답</span></div><div class=\"ck-ans\"><span class=\"n\">⑤</span><span class=\"t\">leave → leaving (남기면서)<small>eat(먹는다)가 이미 동사이고 접속사가 없으니 분사구문 leaving(남기면서)이에요</small></span></div><div class=\"xs\">이래서 오답</div><div class=\"xr\"><span class=\"n\">③</span><span><span class=\"t\">preferred 선호했다</span><span class=\"why\">4번 the evidence suggests(증거는 시사한다) 뒤 that(~라는 것)절의 동사 자리예요. 여기 suggest(시사하다)는 ‘해야 한다’는 제안이 아니라 사실을 보여 주는 뜻이라 과거 사실 preferred(선호했다)가 그대로 맞아요.</span><div class=\"gm wx\"><p class=\"gt\">suggest(시사하다)가 ‘사실을 보여 주다’ 뜻이면 that(~라는 것)절은 그냥 시제대로</p><div class=\"ge\"><div class=\"en\"><i>맞음</i>The dirty plate suggests that Minsu ate the cake.</div><div class=\"ko\">더러운 접시는 민수가 케이크를 먹었다는 것을 보여 준다. (이미 일어난 사실이라 과거형 ate(먹었다)가 맞아요)</div></div><div class=\"ge no\"><div class=\"en\"><i>틀림</i>The dirty plate suggests that Minsu eat the cake.</div><div class=\"ko\">‘먹어야 한다’는 제안이 아니라 사실을 말하는데 동사원형 eat(먹다)을 써서 틀려요.</div></div><div class=\"ge\"><div class=\"en\"><i>맞음</i>Mom suggested that we eat more vegetables.</div><div class=\"ko\">엄마는 우리가 채소를 더 먹어야 한다고 제안했다. (이건 ‘제안하다’ 뜻이라 동사원형 eat(먹다)이 맞아요)</div></div><p class=\"gb\">지문 4번은 증거가 과거 인류가 실제로 비계·내장을 더 좋아했다는 사실을 보여 주니 preferred(선호했다)가 맞아요.</p></div></span></div><div class=\"xr\"><span class=\"n\">①</span><span><span class=\"t\">do 그러하다</span><span class=\"why\">1번 as we do today(오늘날 우리가 그러하듯)의 do(그러하다)는 앞의 동사 ate(먹었다)를 대신하는 대동사예요. 주어 we(우리)의 지금 일이라 현재형 do(그러하다)가 맞아요.</span><div class=\"gm wx\"><p class=\"gt\">대동사 do(그러하다): 앞에 나온 일반동사를 되풀이하지 않고 do(그러하다)로 대신함</p><div class=\"ge\"><div class=\"en\"><i>맞음</i>My friend likes pizza, as I do.</div><div class=\"ko\">내 친구는 피자를 좋아한다, 나도 그러하듯. (do = like pizza(피자를 좋아하다)라서 맞아요)</div></div><div class=\"ge no\"><div class=\"en\"><i>틀림</i>My friend likes pizza, as I am.</div><div class=\"ko\">likes(좋아하다)는 일반동사인데 be동사 am으로 받아서 틀려요.</div></div><div class=\"ge no\"><div class=\"en\"><i>틀림</i>My friend likes pizza, as I does.</div><div class=\"ko\">주어가 I(나)인데 does를 써서 틀려요.</div></div><p class=\"gb\">지문 1번도 일반동사 ate(먹었다)를 받는 자리이고 주어가 we(우리)라 do(그러하다)가 딱 맞아요.</p></div></span></div><div class=\"xr\"><span class=\"n\">②</span><span><span class=\"t\">relatively 비교적</span><span class=\"why\">3번 a relatively recent phenomenon(비교적 최근의 현상)에서 relatively(비교적)는 형용사 recent(최근의)를 꾸며요. 형용사를 꾸미는 건 부사라서 맞아요.</span><div class=\"gm wx\"><p class=\"gt\">형용사를 꾸미는 말은 부사: a + 부사 + 형용사 + 명사</p><div class=\"ge\"><div class=\"en\"><i>맞음</i>It was a really cold day.</div><div class=\"ko\">정말 추운 날이었다. (부사 really(정말)가 형용사 cold(추운)를 꾸며서 맞아요)</div></div><div class=\"ge no\"><div class=\"en\"><i>틀림</i>It was a real cold day.</div><div class=\"ko\">형용사 real(진짜의)이 형용사 cold(추운)를 꾸밀 수 없어서 틀려요.</div></div><p class=\"gb\">지문 3번도 relatively(비교적)가 형용사 recent(최근의)를 꾸미니 부사가 맞아요.</p></div></span></div><div class=\"xr\"><span class=\"n\">④</span><span><span class=\"t\">while giving 주는 반면</span><span class=\"why\">5번 the Inuit were careful to save(이누이트족이 주의 깊게 보관했다) 뒤에 ‘개에게 주는 반면’이 붙는 자리예요. 이누이트족이 직접 주는 쪽이라 능동 giving(주는)이고, 접속사 while(~하는 반면)을 남긴 분사구문이라 맞아요.</span><div class=\"gm wx\"><p class=\"gt\">접속사 + 분사구문: while(~하는 동안/반면) + -ing(능동)</p><div class=\"ge\"><div class=\"en\"><i>맞음</i>I did my homework while listening to music.</div><div class=\"ko\">나는 음악을 들으면서 숙제를 했다. (내가 직접 듣는 거라 능동 listening(듣는)이 맞아요)</div></div><div class=\"ge no\"><div class=\"en\"><i>틀림</i>I did my homework while listened to music.</div><div class=\"ko\">while(~하면서) 뒤에 주어 없이 과거형 listened(들었다)를 써서 틀려요.</div></div><div class=\"ge\"><div class=\"en\"><i>맞음</i>I did my homework while I listened to music.</div><div class=\"ko\">주어 I(나)를 다 쓰면 과거형 listened(들었다)도 맞아요.</div></div><p class=\"gb\">지문 5번도 주어가 없는 while(~하는 반면) 뒤라서, 이누이트족이 직접 주는 능동 giving(주는)이 맞아요.</p></div></span></div></div></div><details class=\"rd\" open><summary>직독직해 + 자연스러운 해석 + 결국 이 얘기</summary><div class=\"rdb\"><button type=\"button\" class=\"stbtn\">이야기로 이어 읽기</button><div class=\"rds\" data-ord=\"1\"><span class=\"rn\">1번</span><div class=\"rc\"><div class=\"e\">Some researchers assumed</div><div class=\"k\">몇몇 연구자들은 추정했다</div></div><div class=\"rc\"><div class=\"e\">early human beings ate</div><div class=\"k\">초기 인류가 먹었다고</div></div><div class=\"rc\"><div class=\"e\">mainly the muscle flesh of animals,</div><div class=\"k\">주로 동물의 근육 살코기를,</div></div><div class=\"rc\"><div class=\"e\">as we do today.</div><div class=\"k\">오늘날 우리가 그러하듯.</div></div><div class=\"rnat\">몇몇 연구자들은 초기 인류가 오늘날 우리가 그러하듯 주로 동물의 근육 살코기(기름기 없는 살코기)를 먹었을 것으로 추정했다.</div><div class=\"rst\">몇몇 연구자는 옛날 사람도 지금 우리처럼 살코기를 먹었다고 생각했어요. as we do(우리가 그러하듯)의 do(그러하다)는 앞의 ate(먹었다)를 대신해요.</div></div><div class=\"rds\" data-ord=\"2\"><span class=\"rn\">2번</span><div class=\"rc\"><div class=\"e\">By “meat,”</div><div class=\"k\">'고기'라는 말로,</div></div><div class=\"rc\"><div class=\"e\">they meant</div><div class=\"k\">그들은(= 몇몇 연구자들) 의미했다</div></div><div class=\"rc\"><div class=\"e\">the muscle of the animal.</div><div class=\"k\">동물의 근육을.</div></div><div class=\"rnat\">그들에게 '고기'는 동물의 기름기 없는 고기를 의미했다.</div><div class=\"rst\">그 연구자들이 말한 ‘고기’는 동물의 근육, 즉 살코기였어요. = 지문 2번이에요.</div></div><div class=\"rds\" data-ord=\"3\"><span class=\"rn\">3번</span><div class=\"rc\"><div class=\"e\">Yet focusing on the muscle</div><div class=\"k\">하지만 근육에 주목하는 것은</div></div><div class=\"rc\"><div class=\"e\">appears to be</div><div class=\"k\">~인 것으로 보인다</div></div><div class=\"rc\"><div class=\"e\">a relatively recent phenomenon.</div><div class=\"k\">비교적 최근의 현상.</div></div><div class=\"rnat\">하지만 기름기 없는 고기에 주목하는 것은 비교적 최근의 현상으로 보인다.</div><div class=\"rst\">하지만 살코기를 중심으로 먹는 건 <b>비교적</b>(relatively) 최근 일이래요. 부사 relatively(비교적)가 형용사 recent(최근의)를 꾸며요.</div></div><div class=\"rds\" data-ord=\"4\"><span class=\"rn\">4번</span><div class=\"rc\"><div class=\"e\">In every history on the subject,</div><div class=\"k\">이 주제에 관한 모든 역사에서,</div></div><div class=\"rc\"><div class=\"e\">the evidence suggests</div><div class=\"k\">그 증거는 시사한다</div></div><div class=\"rc\"><div class=\"e\">that early human populations preferred</div><div class=\"k\">초기 인류가 선호했다는 것을</div></div><div class=\"rc\"><div class=\"e\">the fat and organ meat of the animal</div><div class=\"k\">동물의 비계와 내장육을</div></div><div class=\"rc\"><div class=\"e\">over its muscle meat.</div><div class=\"k\">그 동물의 기름기 없는 고기보다.</div></div><div class=\"rnat\">이 주제에 관한 모든 역사에서, 초기 인류가 기름기 없는 고기보다는 동물의 비계와 내장육을 더 선호했다는 것을 시사하는 증거가 있다.</div><div class=\"rst\">증거를 보면 옛날 사람은 살코기보다 비계와 내장을 더 <b>좋아했어요</b>(preferred 선호했다). 이미 있었던 사실이라 과거형이에요.</div></div><div class=\"rds\" data-ord=\"5\"><span class=\"rn\">5번</span><div class=\"rc\"><div class=\"e\">Vilhjalmur Stefansson, an arctic explorer,</div><div class=\"k\">북극 탐험가 Vilhjalmur Stefansson(비얄무르 스테판손)은,</div></div><div class=\"rc\"><div class=\"e\">found that the Inuit were careful</div><div class=\"k\">이누이트족이 주의 깊게 했다는 것을 알아냈다</div></div><div class=\"rc\"><div class=\"e\">to save fatty meat and organs for human consumption</div><div class=\"k\">인간의 섭취를 위해 지방이 많은 고기와 내장은 보관하는 데</div></div><div class=\"rc\"><div class=\"e\">while giving muscle meat to the dogs.</div><div class=\"k\">반면 기름기 없는 고기는 개에게 줬다.</div></div><div class=\"rnat\">북극 탐험가 Vilhjalmur Stefansson(비얄무르 스테판손)은 이누이트족이 인간의 섭취를 위해 지방이 많은 고기와 내장은 주의 깊게 보관하는 반면 기름기 없는 고기는 개에게 줬다는 사실을 알아냈다.</div><div class=\"rst\">이누이트족도 비계와 내장은 사람 몫으로 챙기고, 살코기는 개에게 줬어요. while giving(주는 반면)은 접속사를 남긴 분사구문이에요.</div></div><div class=\"rds\" data-ord=\"6\"><span class=\"rn\">6번</span><div class=\"rc\"><div class=\"e\">In this way,</div><div class=\"k\">이런 식으로,</div></div><div class=\"rc\"><div class=\"e\">humans ate</div><div class=\"k\">인간은 먹었다</div></div><div class=\"rc\"><div class=\"e\">as other large, meat-eating mammals eat.</div><div class=\"k\">다른 큰 육식 포유동물이 먹는 것처럼.</div></div><div class=\"rnat\">이런 식으로, 인간은 다른 큰 육식 포유동물이 먹는 것처럼 먹었다.</div><div class=\"rst\">이런 식으로 사람도 다른 큰 육식 동물처럼 먹었다는 거예요. = 지문 6번이에요.</div></div><div class=\"rds key\" data-ord=\"7\"><span class=\"rn\">7번 · 단서</span><div class=\"rc\"><div class=\"e\">Lions and tigers,</div><div class=\"k\">사자나 호랑이는,</div></div><div class=\"rc\"><div class=\"e\">for instance,</div><div class=\"k\">예를 들어,</div></div><div class=\"rc ckc\"><div class=\"e\"><span class=\"cw\">first eat</span> the blood, hearts, livers, and brains</div><div class=\"k\">피, 심장, 간, 그리고 뇌를 <span class=\"cw\">먼저 먹는다</span></div></div><div class=\"rc\"><div class=\"e\">of the animals they kill,</div><div class=\"k\">그들이(= 사자나 호랑이) 죽인 동물의,</div></div><div class=\"rc ckc\"><div class=\"e\"><span class=\"cw\">often leaving</span> the muscle meat for eagles.</div><div class=\"k\">흔히 기름기 없는 고기는 독수리를 위해 <span class=\"cw\">남기면서</span>. ※ 문제지엔 leave로 되어 있음</div></div><div class=\"rnat\">예를 들어, 사자나 호랑이는 그들이 죽인 동물의 피, 심장, 간, 그리고 뇌를 먼저 먹고, 흔히 기름기 없는 고기는 독수리를 위해 남긴다.</div><div class=\"rst\">사자와 호랑이도 피·심장·간·뇌를 <b>먼저 먹고</b>, 살코기는 독수리에게 <b>남기면서</b>(leaving) 가요. 동사 eat(먹는다) 뒤라 leave(남기다)는 못 와요.</div></div><div class=\"rds\" data-ord=\"8\"><span class=\"rn\">8번</span><div class=\"rc\"><div class=\"e\">These organs</div><div class=\"k\">이런 내장은</div></div><div class=\"rc\"><div class=\"e\">tend to be much higher in fat.</div><div class=\"k\">지방이 훨씬 더 많은 경향이 있다.</div></div><div class=\"rnat\">이런 내장은 지방이 훨씬 더 많은 경향이 있다.</div><div class=\"rst\">이런 내장에는 지방이 훨씬 많아요. 그래서 동물들이 내장부터 먹는다는 거예요.</div></div></div></details><div class=\"qh\">단어 </div><div class=\"wds\"><button type=\"button\" class=\"wdb\" data-w=\"muscle flesh\" data-m=\"근육 살코기\"><b>muscle flesh</b>근육 살코기</button><button type=\"button\" class=\"wdb\" data-w=\"relatively\" data-m=\"비교적\"><b>relatively</b>비교적</button><button type=\"button\" class=\"wdb\" data-w=\"phenomenon\" data-m=\"현상\"><b>phenomenon</b>현상</button><button type=\"button\" class=\"wdb\" data-w=\"organ meat\" data-m=\"내장육\"><b>organ meat</b>내장육</button><button type=\"button\" class=\"wdb\" data-w=\"consumption\" data-m=\"섭취\"><b>consumption</b>섭취</button><button type=\"button\" class=\"wdb\" data-w=\"mammal\" data-m=\"포유동물\"><b>mammal</b>포유동물</button></div>", "05": "<p class=\"mtr\">마더텅 정답률 <b>60%</b></p><div class=\"ck\"><div class=\"ck-h\">결정적 단서</div><div class=\"ck-b\"><p class=\"ck-lead\">5번은 산악인의 <b>방법</b>(by ~함으로써)을 말하고, 6번은 그 방법의 <b>목적</b>(몸이 적응할 시간)을 말해요. 쉬어 가며 오르는 건 고산병을 <b>막는 쪽</b>이니, 그 방향과 거꾸로인 낱말을 찾으세요.</p><div class=\"ck-step\"><span class=\"lab\">2번 · 고산병의 원인</span><div class=\"en\">the <mark>lack of oxygen</mark> makes them feel tired, dizzy, and sick.</div><p class=\"ko\">다시 말해서 <mark>산소의 부족</mark>이 그들을 피곤하고 어지럽고 아프다고 느끼게 만드는 것이다.</p></div><div class=\"ck-via\"><i>▼</i><span>문제지 ④번 자리엔 get(걸리다)이 있지만, 쉬어 가며 오르는 건 고산병을 ‘피하는’ 방법이라 방향이 거꾸로예요</span></div><div class=\"ck-step\"><span class=\"lab\">문제지 ④번 자리 (5번)</span><div class=\"en\">they <mark>avoid</mark> altitude sickness by climbing to one level and then resting for a few days.</div><p class=\"ko\">그들은 어느 지점까지 오르고 나서 며칠을 쉬어줌으로써 고산병을 <mark>피한다</mark>.</p></div><div class=\"ck-via\"><i>▼</i><span>쉬는 이유 = 산소 부족에 적응할 시간 벌기 → 고산병 예방</span></div><div class=\"ck-step key\"><span class=\"lab\">6번 · 결정적 단서</span><div class=\"en\">This gives their bodies time <mark>to adapt to the lack of oxygen</mark> before climbing even higher.</div><p class=\"ko\">이것은 그들의 몸이 시간을 갖게 해 준다 <mark>산소의 부족에 적응할</mark> 훨씬 더 높은 곳을 오르기 전에.</p></div><div class=\"ck-via\"><i>▼</i><span>문법 포인트</span></div><div class=\"gm\"><p class=\"gt\">get(걸리다, 얻다) ↔ avoid(피하다)</p><p class=\"gr\">‘조심하는 행동’ 뒤에는 나쁜 일을 avoid(피하다)가 와요. 쉬기·준비하기 같은 예방 행동으로 병을 get(걸리다)한다고 하면 원인과 결과의 방향이 거꾸로예요.</p><div class=\"ge\"><div class=\"en\"><i>맞음</i>I avoid a cold by washing my hands.</div><div class=\"ko\">나는 손을 씻음으로써 감기를 피한다. (예방 행동 → 피한다)</div></div><div class=\"ge no\"><div class=\"en\"><i>틀림</i>I get a cold by washing my hands.</div><div class=\"ko\">손을 씻어서 감기에 걸린다? 예방 행동인데 방향이 거꾸로라 틀려요.</div></div><div class=\"ge\"><div class=\"en\"><i>맞음</i>I get a cold by playing in the rain.</div><div class=\"ko\">나는 빗속에서 놀아서 감기에 걸린다. (나쁜 행동 → 걸린다)</div></div><p class=\"gb\">지문 5번의 resting for a few days(며칠 쉬는 것)는 6번처럼 몸이 적응하게 돕는 예방 행동이라, get(걸리다)이 아니라 avoid(피하다)여야 해요.</p></div><div class=\"ck-via\"><i>▼</i><span>그래서 정답</span></div><div class=\"ck-ans\"><span class=\"n\">④</span><span class=\"t\">get → avoid (피하다)<small>쉬어 가며 오르는 건 몸이 적응할 시간을 벌어 고산병을 avoid(피하다)하려는 거예요</small></span></div><div class=\"xs\">이래서 오답</div><div class=\"xr\"><span class=\"n\">③</span><span><span class=\"t\">outstanding 뛰어난</span><span class=\"why\">4번 This(이것)는 3번 ‘고지대 사람 몸은 산소 부족에 익숙하다’를 가리켜요. 산소가 적은 곳에 익숙한 선수가 산소 많은 저지대로 오면 더 잘하니 outstanding(뛰어난)이 맞아요.</span></span></div><div class=\"xr\"><span class=\"n\">①</span><span><span class=\"t\">lack 부족</span><span class=\"why\">1번에서 높이 오를수록 산소가 decreases(감소한다)라고 했어요. 그래서 피곤하고 어지러운 원인은 산소의 lack(부족)이 맞아요.</span></span></div><div class=\"xr\"><span class=\"n\">②</span><span><span class=\"t\">normally 정상적으로</span><span class=\"why\">3번 because(~때문에) 뒤에서 몸이 산소 부족에 used to(익숙해진) 상태라고 했어요. 익숙하니 고지대 사람은 normally(정상적으로) 숨 쉬는 게 맞아요.</span></span></div><div class=\"xr\"><span class=\"n\">⑤</span><span><span class=\"t\">adapt 적응하다</span><span class=\"why\">5번에서 며칠씩 resting(쉬는 것)을 하는 이유가 6번이에요. 더 높이 오르기 전에 몸이 산소 부족에 adapt(적응하다)할 시간을 주는 거라 맞아요.</span></span></div></div></div><details class=\"rd\" open><summary>직독직해 + 자연스러운 해석 + 결국 이 얘기</summary><div class=\"rdb\"><button type=\"button\" class=\"stbtn\">이야기로 이어 읽기</button><div class=\"rds\" data-ord=\"1\"><span class=\"rn\">1번</span><div class=\"rc\"><div class=\"e\">As you climb higher and higher,</div><div class=\"k\">더욱 더 높이 등반할수록,</div></div><div class=\"rc\"><div class=\"e\">the amount of oxygen in the atmosphere decreases.</div><div class=\"k\">대기 속의 산소의 양은 감소한다.</div></div><div class=\"rnat\">더 높이 더 높이 오를수록, 대기 속 산소의 양은 감소한다.</div><div class=\"rst\">학교 뒷산을 높이 오를수록 공기 속 산소가 줄어요. = 지문 1번, 높이 갈수록 산소 양이 <b>감소한다</b>(decreases)는 말이에요.</div></div><div class=\"rds\" data-ord=\"2\"><span class=\"rn\">2번</span><div class=\"rc\"><div class=\"e\">When people from lower areas visit areas of high altitude,</div><div class=\"k\">저지대 사람들이 고지대 지역을 방문할 때는,</div></div><div class=\"rc\"><div class=\"e\">they may suffer from altitude sickness;</div><div class=\"k\">그들은 고산병을 겪을 수도 있는데,</div></div><div class=\"rc\"><div class=\"e\">the lack of oxygen makes them feel tired, dizzy, and sick.</div><div class=\"k\">다시 말해서 산소의 부족이 그들을 피곤하고 어지럽고 아프다고 느끼게 만드는 것이다.</div></div><div class=\"rnat\">저지대 사람들이 고지대 지역을 방문할 때, 그들은 고산병을 겪을 수 있는데, 산소의 부족은 그들을 피곤하고 어지럽고 아프게 느끼게 만든다.</div><div class=\"rst\">평지에 사는 우리가 높은 산에 가면 고산병에 걸릴 수 있어요. 산소가 <b>부족해서</b>(lack 부족) 피곤하고 어지러워요.</div></div><div class=\"rds\" data-ord=\"3\"><span class=\"rn\">3번</span><div class=\"rc\"><div class=\"e\">People living in high altitudes</div><div class=\"k\">고지대에 살고 있는 사람들은</div></div><div class=\"rc\"><div class=\"e\">are able to breathe normally</div><div class=\"k\">정상적으로 호흡할 수 있다</div></div><div class=\"rc\"><div class=\"e\">because their bodies have become used to the shortage of oxygen.</div><div class=\"k\">그들의 몸이 산소의 부족에 적응되어 있기 때문에.</div></div><div class=\"rnat\">고지대에 사는 사람들은 그들의 몸이 산소 부족에 익숙해졌기 때문에 정상적으로 호흡할 수 있다.</div><div class=\"rst\">산 위 마을 친구는 산소가 적어도 <b>정상적으로</b>(normally) 숨 쉬어요. 몸이 산소 부족에 익숙해졌거든요.</div></div><div class=\"rds\" data-ord=\"4\"><span class=\"rn\">4번</span><div class=\"rc\"><div class=\"e\">This also means</div><div class=\"k\">이것은 또한 의미한다</div></div><div class=\"rc\"><div class=\"e\">that athletes from those areas</div><div class=\"k\">그런 지역(고지대)에 사는 운동선수들이</div></div><div class=\"rc\"><div class=\"e\">can achieve outstanding performances at lower altitudes.</div><div class=\"k\">저지대에서 뛰어난 성적을 거둘 수 있다는 것을.</div></div><div class=\"rnat\">이것은 또한 그 지역 출신 선수들이 저지대에서 뛰어난 성적을 거둘 수 있다는 것을 의미한다.</div><div class=\"rst\">그래서 그 친구가 평지 운동회에 오면 달리기에서 <b>뛰어난</b>(outstanding) 성적을 내요. = 지문 4번이에요.</div></div><div class=\"rds key\" data-ord=\"5\"><span class=\"rn\">5번 · 단서</span><div class=\"rc\"><div class=\"e\">When mountaineers attempt to climb high peaks,</div><div class=\"k\">산악인들이 높은 봉우리를 오르려고 할 때,</div></div><div class=\"rc ckc\"><div class=\"e\">they <span class=\"cw\">avoid</span> altitude sickness</div><div class=\"k\">그들은 고산병을 <span class=\"cw\">피한다</span>.</div></div><div class=\"rc ckc\"><div class=\"e\">by climbing to one level and then <span class=\"cw\">resting for a few days.</span></div><div class=\"k\">어느 지점까지 오르고 나서 <span class=\"cw\">며칠을 쉬어줌으로써.</span></div></div><div class=\"rnat\">산악인들이 높은 봉우리를 오르려고 시도할 때, 그들은 한 지점까지 오른 다음 며칠 쉬는 것으로써 고산병을 피한다.</div><div class=\"rst\">등산부는 높은 산을 오를 때 한 지점까지 가서 며칠 쉬어요. 그래야 고산병을 <b>피해요</b>(avoid 피하다). 문제지의 get(걸리다)은 거꾸로예요.</div></div><div class=\"rds\" data-ord=\"6\"><span class=\"rn\">6번</span><div class=\"rc\"><div class=\"e\">This gives their bodies time</div><div class=\"k\">이것은 그들의 몸이 시간을 갖게 해 준다</div></div><div class=\"rc ckc\"><div class=\"e\"><span class=\"cw\">to adapt to the lack of oxygen</span></div><div class=\"k\"><span class=\"cw\">산소의 부족에 적응할</span></div></div><div class=\"rc\"><div class=\"e\">before climbing even higher.</div><div class=\"k\">훨씬 더 높은 곳을 오르기 전에.</div></div><div class=\"rnat\">이것은 그들의 몸이 훨씬 더 높이 오르기 전에 산소 부족에 적응할 시간을 준다.</div><div class=\"rst\">그렇게 쉬면 몸이 산소 부족에 <b>적응할</b>(adapt) 시간이 생겨요. = 지문 6번, 쉬는 이유가 바로 이거예요.</div></div></div></details><div class=\"qh\">단어 </div><div class=\"wds\"><button type=\"button\" class=\"wdb\" data-w=\"atmosphere\" data-m=\"대기\"><b>atmosphere</b>대기</button><button type=\"button\" class=\"wdb\" data-w=\"altitude sickness\" data-m=\"고산병\"><b>altitude sickness</b>고산병</button><button type=\"button\" class=\"wdb\" data-w=\"dizzy\" data-m=\"어지러운\"><b>dizzy</b>어지러운</button><button type=\"button\" class=\"wdb\" data-w=\"shortage\" data-m=\"부족\"><b>shortage</b>부족</button><button type=\"button\" class=\"wdb\" data-w=\"outstanding performances\" data-m=\"뛰어난 성적\"><b>outstanding performances</b>뛰어난 성적</button><button type=\"button\" class=\"wdb\" data-w=\"adapt to\" data-m=\"~에 적응하다\"><b>adapt to</b>~에 적응하다</button></div>", "06": "<p class=\"mtr\">마더텅 정답률 <b>55%</b></p><div class=\"ck\"><div class=\"ck-h\">결정적 단서</div><div class=\"ck-b\"><p class=\"ck-lead\">빈칸 바로 뒤 <b>because</b>(~ 때문에)가 이유를 알려 줘요. 빛이 눈에 오기까지 <b>시차</b>(time lag)가 있으니, 앞의 별 이야기처럼 가까운 물체도 <b>과거의 모습</b>이라는 말을 찾으세요.</p><div class=\"ck-step\"><span class=\"lab\">빈칸 문장 (7번)</span><div class=\"en\"><mark>Besides faraway things</mark>, even the immediate objects around us are <span style=\"white-space:nowrap\"><span class=\"bl\">&nbsp;&nbsp;?&nbsp;&nbsp;</span></span> because there is still a time lag …</div><p class=\"ko\">멀리 떨어진 것들 외에도, 심지어 우리 주변 가까운 물체들조차 ( ? )이다 — 빛이 눈에 오는 데 시차가 있기 때문에</p></div><div class=\"ck-via\"><i>▼</i><span>Besides faraway things(멀리 떨어진 것들 외에도) = 앞의 우주 이야기를 이어받아요</span></div><div class=\"ck-step\"><span class=\"lab\">2번 문장 · 앞의 근거</span><div class=\"en\">When you look into space, you are looking into <mark>an ancient past</mark>.</div><p class=\"ko\">당신이 우주를 들여다볼 때, 당신은 <mark>아주 오래된 과거를</mark> 들여다보고 있는 것이다.</p></div><div class=\"ck-via\"><i>▼</i></div><div class=\"ck-step\"><div class=\"ck-chips\"><span><em>3번</em>이미 죽은 별도 이동해 오는 빛 때문에 아직 보임</span><span><em>5번</em>6,000만 광년 떨어진 별에서 지구를 보면 공룡이 보임</span><span><em>6번</em>우주의 끝을 보면 우주의 시작이 보일지도 모름</span></div><div class=\"ck-eq\">⇒ 세 장면의 공통점 = 빛이 오는 동안 시간이 흘러서, 보이는 건 늘 과거의 모습</div></div><div class=\"ck-via\"><i>▼</i><span>because(~ 때문에) 뒤 이유: 가까워도 빛이 오는 데 시간이 걸려요</span></div><div class=\"ck-step key\"><span class=\"lab\">7번 문장 · 결정적 단서</span><div class=\"en\">because there is still a <mark>time lag</mark> for the reflection of light to reach our eyes.</div><p class=\"ko\">이는 빛의 반사가 우리 눈에 도달하는 데 (걸리는) <mark>시간상의 차이(시차)</mark>가 여전히 존재하기 때문이다.</p></div><div class=\"ck-via\"><i>▼</i><span>그래서 정답</span></div><div class=\"ck-ans\"><span class=\"n\">③</span><span class=\"t\">all afterimages of the past 모두 과거의 잔상들<small>2번 an ancient past(아주 오래된 과거) + 7번 time lag(시차)를 한 말로 묶었어요</small></span></div><div class=\"xs\">이래서 오답</div><div class=\"xr\"><span class=\"n\">①</span><span><span class=\"t\">results of the big bang 빅뱅의 결과들</span><span class=\"why\">6번에 우주의 beginning(시작)이 나와서 끌리지만, 그건 ‘과거가 보인다’는 예시일 뿐이에요. 7번 because(~ 때문에) 뒤 이유는 빅뱅이 아니라 빛의 time lag(시차)예요.</span></span></div><div class=\"xr\"><span class=\"n\">②</span><span><span class=\"t\">derived from exploration 탐험에서 얻어진</span><span class=\"why\">지문에 탐험 이야기는 없어요. 7번은 물체를 직접 찾아가는 게 아니라 빛이 우리 눈에 도달하는 시간을 말해요.</span></span></div><div class=\"xr\"><span class=\"n\">④</span><span><span class=\"t\">mixes of light(빛), colors(색), and shading(음영) 빛·색·음영의 혼합</span><span class=\"why\">light(빛)라는 단어만 같아요. 7번은 빛이 섞이는 게 아니라 빛이 오는 데 걸리는 time lag(시차)가 핵심이에요.</span></span></div><div class=\"xr\"><span class=\"n\">⑤</span><span><span class=\"t\">signs directly encoded in our genes 유전자에 직접 새겨진 신호</span><span class=\"why\">유전자 이야기는 지문에 없어요. 8번 감각도 유전자가 아니라 정보가 뇌로 전달되기를 기다려야 한다는 시간 이야기예요.</span></span></div></div></div><details class=\"rd\" open><summary>직독직해 + 자연스러운 해석 + 결국 이 얘기</summary><div class=\"rdb\"><button type=\"button\" class=\"stbtn\">이야기로 이어 읽기</button><div class=\"rds\" data-ord=\"1\"><span class=\"rn\">1번</span><div class=\"rc\"><div class=\"e\">Science can only tell us</div><div class=\"k\">과학은 우리에게 말해줄 수 있을 뿐이고</div></div><div class=\"rc\"><div class=\"e\">how the world appears to us,</div><div class=\"k\">세상이 우리에게 어떻게 보이는지를,</div></div><div class=\"rc\"><div class=\"e\">not how it is independent of our observation of it,</div><div class=\"k\">그것이(= 세상) 우리의 관찰과 별개로 어떤지가 아니라,</div></div><div class=\"rc\"><div class=\"e\">and therefore right now will always elude science.</div><div class=\"k\">그렇기 때문에 '지금 현재'는 항상 과학을 교묘히 피해갈 것이다.</div></div><div class=\"rnat\">과학은 세상이 우리가 관찰하는 것과 별개로 어떤지가 아니라, 다만 세상이 우리에게 어떻게 보이는지만을 말해줄 수 있으며, 그렇기 때문에 '지금 이 순간'은 항상 과학을 교묘히 벗어날 것이다.</div><div class=\"rst\">친구들과 캠핑 가서 밤하늘을 봐요. 과학은 ‘우리 눈에 어떻게 보이는지’만 알려 줘서, 진짜 ‘<b>지금 이 순간</b>’은 늘 놓친대요. = 지문 1번이에요.</div></div><div class=\"rds\" data-ord=\"2\"><span class=\"rn\">2번</span><div class=\"rc\"><div class=\"e\">When you look into space,</div><div class=\"k\">당신이 우주를 들여다볼 때,</div></div><div class=\"rc ckc\"><div class=\"e\">you are looking into <span class=\"cw\">an ancient past.</span></div><div class=\"k\">당신은 <span class=\"cw\">아주 오래된 과거를</span> 들여다보고 있는 것이다.</div></div><div class=\"rnat\">당신이 우주를 들여다볼 때, 당신은 아주 오래된 과거를 들여다보고 있는 것이다.</div><div class=\"rst\">망원경으로 별을 보는 건 사실 <b>아주 오래된 과거</b>를 보는 거예요. = 지문 2번, 우주를 보면 옛날을 보는 셈이에요.</div></div><div class=\"rds\" data-ord=\"3\"><span class=\"rn\">3번</span><div class=\"rc\"><div class=\"e\">Some of the stars are already long dead</div><div class=\"k\">몇몇 별들은 이미 오랫동안 생명(빛)을 잃은 상태이지만</div></div><div class=\"rc\"><div class=\"e\">yet we still see them</div><div class=\"k\">그럼에도 불구하고 우리는 여전히 그것들을(= 별들) 본다</div></div><div class=\"rc\"><div class=\"e\">because of their traveling light.</div><div class=\"k\">그것들의(= 별들의) 이동하는 빛 때문에.</div></div><div class=\"rnat\">몇몇 별들은 이미 오래전에 죽었지만, 우리는 그것들이 보낸 빛이 이동해 오고 있기 때문에 여전히 그것들을 본다.</div><div class=\"rst\">지금 반짝이는 별 중엔 이미 사라진 별도 있어요. 그 별이 보낸 빛이 아직 오는 중이라 보이는 거예요. = 지문 3번이에요.</div></div><div class=\"rds\" data-ord=\"4\"><span class=\"rn\">4번</span><div class=\"rc\"><div class=\"e\">Let's say that we are on one of those stars</div><div class=\"k\">우리가 그런 별들 중 하나에 있다고 해보자</div></div><div class=\"rc\"><div class=\"e\">situated roughly sixty million light-years away.</div><div class=\"k\">대략 6,000만 광년쯤 떨어져 위치한.</div></div><div class=\"rnat\">우리가 대략 6,000만 광년 떨어진 곳에 위치한 그러한 별들 중 하나에 있다고 해보자.</div><div class=\"rst\">이번엔 거꾸로, 우리가 6,000만 광년 떨어진 별 위에 서 있다고 상상해 봐요. = 지문 4번이에요.</div></div><div class=\"rds\" data-ord=\"5\"><span class=\"rn\">5번</span><div class=\"rc\"><div class=\"e\">If we had a really awesome telescope pointed at the earth,</div><div class=\"k\">만일 우리가 지구를 향하고 있는 정말 기막히게 좋은 망원경을 가지고 있다면,</div></div><div class=\"rc\"><div class=\"e\">we would see the dinosaurs walking around.</div><div class=\"k\">우리는 공룡들이 걸어 다니는 것을 볼 수 있을 것이다.</div></div><div class=\"rnat\">만약 우리가 지구를 향한 정말 굉장한 망원경을 가지고 있다면, 우리는 공룡들이 돌아다니는 것을 볼 수 있을 것이다.</div><div class=\"rst\">거기서 엄청 좋은 망원경으로 지구를 보면 공룡이 걸어 다니는 게 보여요. 빛이 그만큼 늦게 도착하니까요. = 지문 5번이에요.</div></div><div class=\"rds\" data-ord=\"6\"><span class=\"rn\">6번</span><div class=\"rc\"><div class=\"e\">The end of the universe is probably so old</div><div class=\"k\">우주의 끝은 아마도 너무 오래되어서</div></div><div class=\"rc\"><div class=\"e\">that if we had that telescope,</div><div class=\"k\">만일 우리가 그러한 망원경을 가지고 있다면,</div></div><div class=\"rc\"><div class=\"e\">we might be able to see the beginning.</div><div class=\"k\">우리는 그 (우주의) 시작을 볼 수 있을지도 모른다.</div></div><div class=\"rnat\">우주의 끝은 아마도 너무 오래되어서 만약 우리가 그러한 망원경을 가지고 있다면, 우리는 그 우주의 시작을 볼 수 있을지도 모른다.</div><div class=\"rst\">우주의 끝은 너무 오래돼서, 그 망원경이면 우주의 시작까지 보일지도 몰라요. = 지문 6번, 멀수록 더 옛날이 보여요.</div></div><div class=\"rds key\" data-ord=\"7\"><span class=\"rn\">7번 · 단서</span><div class=\"rc\"><div class=\"e\">Besides faraway things,</div><div class=\"k\">멀리 떨어진 것들 외에도,</div></div><div class=\"rc\"><div class=\"e\">even the immediate objects around us are</div><div class=\"k\">심지어 우리 주변에 아주 가까이 있는 물체들조차</div></div><div class=\"rc ckc\"><div class=\"e\"><span class=\"cw\">all afterimages of the past</span></div><div class=\"k\"><span class=\"cw\">모두 과거의(과거에 존재했던 것의) 잔상들인데,</span> ※ 문제지엔 빈칸</div></div><div class=\"rc ckc\"><div class=\"e\">because there is still a <span class=\"cw\">time lag</span></div><div class=\"k\">이는 여전히 <span class=\"cw\">시간상의 차이(시차)</span>가 존재하기 때문이다</div></div><div class=\"rc\"><div class=\"e\">for the reflection of light to reach our eyes.</div><div class=\"k\">빛의 반사가 우리 눈에 도달하는 데 (걸리는).</div></div><div class=\"rnat\">멀리 떨어진 것들 외에도, 심지어 우리 주변에 아주 가까이 있는 물체들조차도 모두 과거의 잔상인데, 이는 빛의 반사가 우리 눈에 도달하기까지 여전히 시차가 존재하기 때문이다.</div><div class=\"rst\">옆에 앉은 친구 얼굴도 빛이 눈에 오는 <b>시차</b>(time lag)가 있어서, 아주 잠깐 전 모습이에요. 그래서 빈칸은 <b>모두 과거의 잔상</b>이에요.</div></div><div class=\"rds\" data-ord=\"8\"><span class=\"rn\">8번</span><div class=\"rc\"><div class=\"e\">Every sensation our body feels</div><div class=\"k\">우리 몸이 느끼는 모든 감각은</div></div><div class=\"rc\"><div class=\"e\">has to wait</div><div class=\"k\">기다려야만 한다</div></div><div class=\"rc\"><div class=\"e\">for the information to be carried to the brain.</div><div class=\"k\">그 (감각) 정보가 뇌에 전달되기까지.</div></div><div class=\"rnat\">우리 몸이 느끼는 모든 감각은 그 정보가 뇌에 전달되기까지 기다려야만 한다.</div><div class=\"rst\">친구가 내 어깨를 툭 쳐도, 그 느낌이 뇌에 닿을 때까지 <b>기다려야</b> 해요. = 지문 8번, 감각도 늘 조금 늦게 온다는 말이에요.</div></div></div></details><div class=\"qh\">단어 </div><div class=\"wds\"><button type=\"button\" class=\"wdb\" data-w=\"elude\" data-m=\"교묘히 벗어나다\"><b>elude</b>교묘히 벗어나다</button><button type=\"button\" class=\"wdb\" data-w=\"ancient\" data-m=\"아주 오래된, 고대의\"><b>ancient</b>아주 오래된, 고대의</button><button type=\"button\" class=\"wdb\" data-w=\"light-year\" data-m=\"광년\"><b>light-year</b>광년</button><button type=\"button\" class=\"wdb\" data-w=\"immediate\" data-m=\"아주 가까이 있는, 바로 옆의\"><b>immediate</b>아주 가까이 있는, 바로 옆의</button><button type=\"button\" class=\"wdb\" data-w=\"time lag\" data-m=\"시차, 시간상의 차이\"><b>time lag</b>시차, 시간상의 차이</button><button type=\"button\" class=\"wdb\" data-w=\"reflection\" data-m=\"반사\"><b>reflection</b>반사</button></div>"};
+document.addEventListener('click',function(e){
+ var b=e.target.closest('.stbtn');
+ if(b){var box=b.closest('.rdb'),on=!box.classList.contains('story');box.classList.toggle('story',on);
+  var L=[].slice.call(box.querySelectorAll('.rds'));L.forEach(function(x){x.classList.remove('lastv');x.style.order='';});
+  if(on){L.sort(function(a,c){return (+a.dataset.ord)-(+c.dataset.ord);});L.forEach(function(x,i){x.style.order=i+1;});L[L.length-1].classList.add('lastv');}
+  b.textContent=on?'문장별로 보기':'이야기로 이어 읽기';return;}
+ var w=e.target.closest('.wdb');
+ if(w){var on2=!w.classList.contains('on');w.classList.toggle('on',on2);
+  try{if(window.WN){if(on2)WN.add([{w:w.dataset.w,m:w.dataset.m,src:'미니모고',how:'별표',ask:true}]);else if(WN.del)WN.del(w.dataset.w,'미니모고');}}catch(err){}
+  var t=document.getElementById('wnt');if(!t){t=document.createElement('div');t.id='wnt';t.style.cssText='position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#222;color:#fff;font-size:14px;font-weight:700;padding:9px 16px;border-radius:20px;z-index:9;pointer-events:none;transition:opacity .25s';document.body.appendChild(t);}
+  t.textContent=on2?'오답노트장에 담았어요':'오답노트장에서 뺐어요';t.style.opacity='1';clearTimeout(t._h);t._h=setTimeout(function(){t.style.opacity='0'},1600);}
+});
+
+/* ---- 해설 ---- */
+function qHtml(i,a){
+  const esc=String;
+  const d=D[i],ok=isRight(i,a);
+  const cq=CF.qs.find(x=>x.q===d.no);
+  if(!cq)return '';
+  let h='<details class="qd" id="qd'+i+'" data-q="'+d.no+'" '+(ok?'':'open')+'><summary>'+esc(cq.q)+'번 · '+esc(cq.type)+'<small>'+esc(cq.src)+'</small><span class="res2 '+(ok?'o':'x')+'">'+(ok?'○ 정답':'✕ 오답')+'</span></summary><div class="qx">';
+  h+='<p class="ansline"><b>정답 '+esc(cq.ans)+'</b>'+(ok?'':' &nbsp;<span style="color:var(--bad)">내 답 '+CIRC[a-1]+'</span>')+'</p>';
+  if(EXP[cq.q]){h+=EXP[cq.q]+'<button class="toq" data-i="'+i+'">빠른 정답으로</button>';return h+'</div></details>';}
+  h+='<details class="sub2"><summary>전문 해석</summary><ol class="trs" style="list-style:none">'+cq.tr.map(t=>'<li><span class="n">'+(t[0]==null?'':esc(t[0]))+'</span>'+t[1]+'</li>').join('')+'</ol></details>';
+  h+='<div class="sec">답의 근거 · '+esc(cq.evh)+'</div><div class="evx">';
+  cq.ev.forEach(p=>{h+=p.en?'<p class="en">'+p.h+'</p>':'<p>'+p.h+'</p>';});
+  h+='</div><div class="sec">선택지 하나씩</div>';
+  cq.opts.forEach(o=>{
+    h+='<div class="opx '+(o.a?'a':'')+'"><div class="ot"><span class="mk">'+esc(o.n)+'</span>'+o.t+(o.a?'<span class="bd g">정답</span>':'')+(o.trap?'<span class="bd t">가장 많이 걸리는 오답</span>':'')+'</div>'+(o.e?'<p>'+(o.x?'<span class="xm">✕</span>':'')+o.e+'</p>':'')+'</div>';
+  });
+  if(cq.w.length){h+='<div class="sec">단어</div><div class="wds">'+cq.w.map(w=>'<span><b>'+esc(w[0])+'</b>'+esc(w[1])+'</span>').join('')+'</div>';}
+  h+='<button class="toq" data-i="'+i+'">빠른 정답으로</button>';
+  return h+'</div></details>';
+}
+function renderExp(){
+  const rec=S.sub;
+  let h=hdr()+band(4)+'<div class="wrap">';
+  h+='<div class="score">'+rec.s+' <small>/ '+N+'</small></div><h2 id="quick">빠른 정답</h2><div class="qc">';
+  for(let i=0;i<N;i++){const ok=isRight(i,rec.a[i]);h+='<button class="qchip '+(ok?'o':'x')+'" data-i="'+i+'"><small>'+esc(D[i].no)+'번</small>'+ansText(i)+' '+(ok?'○':'✕')+'</button>';}
+  h+='</div><h2>해설</h2>';
+  for(let i=0;i<N;i++)h+=qHtml(i,rec.a[i]);
+  h+='</div><div class="bar"><div class="wrap"><a class="btn" style="text-decoration:none;display:flex;align-items:center;justify-content:center" href="index.html">목록</a>'+(NEXT?'<a class="btn pri" style="text-decoration:none;display:flex;align-items:center;justify-content:center" href="'+NEXT+'">다음 세트</a>':'')+'</div></div>';
+  app.innerHTML=h;
+  mmInit();
+}
+/* 해설 확인완료 → REC (미니모고) */
+function mmInit(){
+  try{
+    var lv='미니모고 '+(GCODE==='h2'?'고2':'고1'),m=String(FILE).match(/^(\d\d)([ab])$/),day=m?(+m[1])*2-(m[2]==='a'?1:0):0;
+    if(!day||!window.WN)return;
+    var seen=S.seen||(S.seen={});
+    if(S.sub&&!S.mmS){S.mmS=1;S.mmP=1;save();WN.hw(lv,day,S.sub.s+'/'+N+(S.mmD?' ✓':''));}else if(!S.sub&&!S.mmP&&!S.mmD){S.mmP=1;save();WN.hw(lv,day,'진행중');}
+    var ds=document.querySelectorAll('details.qd'),w=document.querySelector('.bar .wrap');
+    if(!w||!ds.length)return;
+    var b=document.createElement('button');b.className='btn pri';b.id='mmdone';
+    w.insertBefore(b,w.firstChild);
+    function upd(){
+      var k=0;ds.forEach(function(d,i){if(seen[i])k++;});
+      if(S.mmD){b.textContent='확인완료 ✓';b.disabled=true;return;}
+      var all=k>=ds.length;
+      b.textContent=all?'확인완료':'해설 확인 '+k+' / '+ds.length;
+      b.disabled=!all;
+    }
+    ds.forEach(function(d,i){
+      if(d.open)seen[i]=1;
+      d.addEventListener('toggle',function(){if(d.open&&!seen[i]){seen[i]=1;save();upd();}});
+    });
+    save();upd();
+    b.onclick=function(){
+      if(S.mmD)return;
+      S.mmD=1;save();upd();
+      WN.hw(lv,day,S.sub?S.sub.s+'/'+N+' ✓':'확인완료');
+    };
+  }catch(e){}
+}
+/* 위임 이벤트 */
+document.addEventListener('click',e=>{
+  const qchip=e.target.closest('.qchip');
+  if(qchip){const dd=document.getElementById('qd'+qchip.dataset.i);if(dd){dd.open=true;dd.scrollIntoView({block:'start'});}return;}
+  const toq=e.target.closest('.toq');
+  if(toq){const qq=document.getElementById('quick');if(qq)qq.scrollIntoView({block:'start'});return;}
+  const tb=e.target.closest('.tab,.hcard,.gohome');
+  if(tb&&!tb.disabled){view=tb.dataset.v;armed=null;render();return;}
+  const ch=e.target.closest('.ch');
+  const hd=e.target.closest('.sc-h');
+  if(hd){const sc=hd.closest('.sc'),o=!sc.classList.contains('open');sc.classList.toggle('open',o);sc.querySelectorAll('.ch').forEach(c=>c.classList.toggle('open',o));sc.querySelectorAll('.lay').forEach(l=>l.classList.toggle('on',o));return;}
+  const st=null;
+  if(st){
+    const s=st.closest('.s,.sc'),lays=[...s.querySelectorAll('.lay')],names=st.dataset.names.split('|');
+    const shown=lays.filter(l=>l.classList.contains('on')).length;
+    if(shown<lays.length){lays[shown].classList.add('on');st.textContent=shown+1<lays.length?names[shown+1]:'접기';}
+    else{lays.forEach(l=>l.classList.remove('on'));st.textContent=names[0];}
+    return;
+  }
+  const al=e.target.closest('.tbtn');
+  if(al){
+    const open=al.dataset.all==='1',body=al.closest('.dkbody');
+    body.querySelectorAll('.ch').forEach(c=>c.classList.toggle('open',open));body.querySelectorAll('.sc').forEach(c=>c.classList.toggle('open',open));
+    body.querySelectorAll('.s,.sc').forEach(s=>{
+      const lays=s.querySelectorAll('.lay'),b=s.querySelector('.stg');
+      lays.forEach(l=>l.classList.toggle('on',open));
+      if(b){const names=b.dataset.names.split('|');b.textContent=open?'접기':names[0];}
+    });
+  }
+});
+render();
+</script>
+</body>
+</html>
